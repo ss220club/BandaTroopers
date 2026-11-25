@@ -231,7 +231,7 @@
 	if(wielded_item && wielded_item.zoom) //Adding this here while we're at it
 		wielded_item.zoom(src)
 	..()
-	if(hud_used?.l_hand_hud_object && hud_used.r_hand_hud_object)
+	if(hud_used.l_hand_hud_object && hud_used.r_hand_hud_object)
 		if(hand) //This being 1 means the left hand is in use
 			hud_used.l_hand_hud_object.icon_state = "hand_active"
 			hud_used.r_hand_hud_object.icon_state = "hand_inactive"
@@ -377,12 +377,6 @@
 			return
 		visible_message(SPAN_WARNING("[src] has thrown [thrown_thing]."), null, null, 5)
 
-		var/list/throw_modifiers = list(
-			"range_modifier" = 0,
-			"speed_modifier" = 0,
-		)
-		SEND_SIGNAL(src, COMSIG_MOB_THROW, target, thrown_thing, throw_modifiers)
-
 		if(!lastarea)
 			lastarea = get_area(src.loc)
 		if(istype(loc, /turf/open/space))
@@ -395,10 +389,10 @@
 				to_chat(src, SPAN_WARNING("You need to set up the high toss!"))
 				return
 			drop_inv_item_on_ground(I, TRUE)
-			thrown_thing.throw_atom(target, thrown_thing.throw_range + throw_modifiers["range_modifier"], SPEED_SLOW, src, spin_throw, HIGH_LAUNCH)
+			thrown_thing.throw_atom(target, thrown_thing.throw_range, SPEED_SLOW, src, spin_throw, HIGH_LAUNCH)
 		else
 			drop_inv_item_on_ground(I, TRUE)
-			thrown_thing.throw_atom(target, thrown_thing.throw_range + throw_modifiers["range_modifier"], max(1, thrown_thing.throw_speed + throw_modifiers["speed_modifier"]), src, spin_throw)
+			thrown_thing.throw_atom(target, thrown_thing.throw_range, thrown_thing.throw_speed, src, spin_throw)
 
 /mob/living/carbon/fire_act(exposed_temperature, exposed_volume)
 	..()

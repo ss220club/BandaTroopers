@@ -3,8 +3,8 @@
 	var/save_slot_name = "ERROR - СООБЩИТЕ РАЗРАБОТЧИКУ"
 	var/icon_choice
 	var/icon_choice_state
-	var/list/selectable_factions = list(FACTION_MARINE, FACTION_UNSC, FACTION_UPP, FACTION_WY, FACTION_CLF, FACTION_FREELANCER, FACTION_TWE, FACTION_COVENANT)
-	var/list/selectable_icons = list(
+	var/selectable_factions = list(FACTION_MARINE, FACTION_UPP, FACTION_WY, FACTION_CLF, FACTION_FREELANCER, FACTION_TWE)
+	var/selectable_icons = list(
 		"marine",
 		"marine_2",
 		"requisition",
@@ -38,27 +38,6 @@
 	var/title
 	var/text
 
-/datum/screen_alert_save/proc/get_faction_display_name(faction_name)
-	if(faction_name == FACTION_MARINE)
-		return "Marine"
-	if(faction_name == FACTION_UNSC)
-		return "UNSC"
-	return faction_name
-
-/datum/screen_alert_save/proc/get_selectable_factions_ui()
-	var/list/faction_options = selectable_factions.Copy()
-	for(var/faction_name in selectable_factions)
-		var/faction_index = faction_options.Find(faction_name)
-		if(faction_index)
-			faction_options[faction_index] = get_faction_display_name(faction_name)
-	return faction_options
-
-/datum/screen_alert_save/proc/normalize_selected_faction(faction_name)
-	for(var/selectable_faction in selectable_factions)
-		if(faction_name == get_faction_display_name(selectable_faction))
-			return selectable_faction
-	return faction_name
-
 /datum/screen_alert_save/proc/choose_or_use_save(client/C)
 	var/option_text = "Отправить текст сохранения"
 	var/option_repeat = "Повтор последнего сообщения"
@@ -76,7 +55,7 @@
 	var/choice_save_description = "Настроить слот сохранения перед использованием."
 	if(alert_type)
 		choice_save_description = "Использовать сохранение слота или перезаписать его? \
-			Текущие настройки: [get_faction_display_name(faction_to_send)] [name] - [alert_type] ([icon_choice_state])"
+			Текущие настройки: [faction_to_send] [name] - [alert_type] ([icon_choice_state])"
 	var/choice_save = tgui_input_list(C, choice_save_description, "Настройка - [save_slot_name]", choose_list)
 	switch(choice_save)
 		if("Отправить текст сохранения")
@@ -93,7 +72,7 @@
 			input_type(C)
 
 /datum/screen_alert_save/proc/input_type(client/C)
-	faction_to_send = normalize_selected_faction(tgui_input_list(C, "Выберите, какой фракции будет отправлено это сообщение; оставьте поле пустым, чтобы отправить всем.", "Faction Type", get_selectable_factions_ui()))
+	faction_to_send = tgui_input_list(C, "Выберите, какой фракции будет отправлено это сообщение; оставьте поле пустым, чтобы отправить всем.", "Faction Type", selectable_factions)
 
 	alert_type = tgui_input_list(C, "Выберите тип уведомления на экране, которое вы хотите отправить.", "Alert Type", list("Standard","Portrait"))
 
@@ -134,7 +113,7 @@
 	for(var/mob/living/carbon/human/human as anything in GLOB.alive_human_list)
 		if(!faction_to_send)
 			alert_receivers += human
-		else if(human.matches_faction_announcement_target(faction_to_send, FALSE))
+		else if(faction_to_send == human.faction)
 			alert_receivers += human
 	alert_receivers += GLOB.observer_list
 	for(var/mob/mob_receiver in alert_receivers)

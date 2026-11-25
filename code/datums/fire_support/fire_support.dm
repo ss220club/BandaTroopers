@@ -26,17 +26,13 @@
 	///How much delay between visual effect of impacts
 	var/visual_impact_delay = 0.15 SECONDS
 	///Chat message when initiating fire support
-	var/initiate_chat_message = "ЦЕЛЬ ПОДТВЕРЖДЕНА. ОГНЕВАЯ ПОДДЕРЖКА В ПУТИ."
+	var/initiate_chat_message = "TARGET ACQUIRED. FIRE SUPPORT INBOUND."
 	///screentext message when initiating fire support
-	var/list/initiate_screen_message = list("огневая поддержка в пути")
+	var/list/initiate_screen_message = list("fire support inbound")
 	///Screentext message title
 	var/initiate_title = "Falcon-1"
 	///Portrait used for screentext message
 	var/portrait_type = "pilot_3_green"
-	/// Optional key used to throttle repeated screen-text announcements.
-	var/announcement_throttle_key = null
-	/// Minimum delay between repeated screen-text announcements with the same key.
-	var/announcement_throttle_duration = 0
 	///Initiating sound effect
 	var/initiate_sound = 'sound/weapons/dropship_sonic_boom.ogg'
 	///Delay between initiation and impact
@@ -55,18 +51,6 @@
 /datum/fire_support/New()
 	name = "[name] ([cost])"
 
-/datum/fire_support/proc/can_emit_screen_announcement()
-	if(!announcement_throttle_duration || !announcement_throttle_key)
-		return TRUE
-
-	var/static/list/announcement_cooldown_until_by_key = list()
-	var/cooldown_until = announcement_cooldown_until_by_key[announcement_throttle_key]
-	if(cooldown_until && cooldown_until > world.time)
-		return FALSE
-
-	announcement_cooldown_until_by_key[announcement_throttle_key] = world.time + announcement_throttle_duration
-	return TRUE
-
 ///Enables the firesupport option
 /datum/fire_support/proc/enable_firesupport()
 	fire_support_flags |= FIRESUPPORT_AVAILABLE
@@ -76,9 +60,9 @@
 	fire_support_flags &= ~FIRESUPPORT_AVAILABLE
 
 ///Initiates fire support proc chain
-/datum/fire_support/proc/initiate_fire_support(turf/target_turf, mob/user, ignore_availability = FALSE)
-	if(!ignore_availability && !(fire_support_flags & FIRESUPPORT_AVAILABLE))
-		to_chat(user, SPAN_NOTICE("ОГНЕВАЯ ПОДДЕРЖКА НЕДОСТУПНА"))
+/datum/fire_support/proc/initiate_fire_support(turf/target_turf, mob/user)
+	if(!(fire_support_flags & FIRESUPPORT_AVAILABLE))
+		to_chat(user, SPAN_NOTICE("FIRE SUPPORT UNAVAILABLE"))
 		return
 	addtimer(CALLBACK(src, PROC_REF(start_fire_support), target_turf), delay_to_impact)
 
@@ -88,7 +72,7 @@
 		playsound(target_turf, initiate_sound, 100)
 	if(initiate_chat_message)
 		to_chat(user, SPAN_NOTICE(initiate_chat_message))
-	if(!(MODE_HAS_TOGGLEABLE_FLAG(MODE_DISABLE_FS_PORTRAIT)) && can_emit_screen_announcement())
+	if(!(MODE_HAS_TOGGLEABLE_FLAG(MODE_DISABLE_FS_PORTRAIT)))
 		if(portrait_type && initiate_title && initiate_screen_message)
 			var/list/alert_receivers = list()
 			var/picked_screen_message = pick(initiate_screen_message)

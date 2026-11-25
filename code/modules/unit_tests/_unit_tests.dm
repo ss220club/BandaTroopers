@@ -81,7 +81,6 @@
 #include "create_and_destroy.dm"
 #include "emote_panels.dm"
 #include "game_rule_panel.dm" // SS220 EDIT: include Game Rule Panel unit tests
-#include "gc_regressions.dm"
 #include "missing_icons.dm"
 #include "resist.dm"
 #include "spawn_humans.dm"

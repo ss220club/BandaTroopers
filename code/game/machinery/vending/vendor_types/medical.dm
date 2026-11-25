@@ -398,7 +398,7 @@
 				to_chat(user, SPAN_WARNING("Access denied."))
 				return
 
-			if(LAZYLEN(vendor_role) && !vendor_role_matches(user.job)) // SS220 EDIT: medical vendor gating uses canonical squad-role matching
+			if(LAZYLEN(vendor_role) && !vendor_role.Find(user.job))
 				to_chat(user, SPAN_WARNING("This machine isn't for you."))
 				return
 
@@ -428,7 +428,7 @@
 			cart_restock(grabbed.grabbed_thing, user)
 			return
 
-	if(hacked || (allowed(user) && (!LAZYLEN(vendor_role) || vendor_role_matches(user.job)))) // SS220 EDIT: medical vendor gating uses canonical squad-role matching
+	if(hacked || (allowed(user) && (!LAZYLEN(vendor_role) || vendor_role.Find(user.job))))
 		if(stock(I, user))
 			return
 
@@ -769,7 +769,7 @@
 
 /obj/structure/machinery/cm_vending/sorted/medical/blood
 	name = "\improper MM Blood Dispenser"
-	desc = "Охлаждаемая система хранения пакетов крови со встроенным учётом, помогающим следить за сроком годности." // SS220 EDIT: HALO flavor migrated from modular late override
+	desc = "The MarineMed brand blood dispensary is the premier, top-of-the-line blood dispenser of 2105! Get yours today!" //Don't update this year, the joke is it's old.
 	icon_state = "blood"
 	wrenchable = TRUE
 	hackable = TRUE

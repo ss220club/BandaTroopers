@@ -54,11 +54,6 @@
 	var/list/xenos = list()
 	var/list/infected = list()
 	var/list/ert_members = list()
-	// SS220 EDIT - START: CM-PVE #1289 Observer Faction Categories — Army/Navy/UACG lists
-	var/list/army = list()
-	var/list/navy = list()
-	var/list/uacg = list()
-	// SS220 EDIT - END
 	var/list/upp = list()
 	var/list/clf = list()
 	var/list/wy = list()
@@ -174,14 +169,6 @@
 					predators += list(serialized)
 				else if(human.faction in FACTION_LIST_ERT_OTHER)
 					ert_members += list(serialized)
-				// SS220 EDIT - START: CM-PVE #1289 Observer Faction Categories — Army/Navy/UACG routing
-				else if(human.faction in FACTION_LIST_ARMY)
-					army += list(serialized)
-				else if(human.faction in FACTION_LIST_NAVY)
-					navy += list(serialized)
-				else if(human.faction in FACTION_LIST_UACG)
-					uacg += list(serialized)
-				// SS220 EDIT - END
 				else if(human.faction in FACTION_LIST_UPP)
 					upp += list(serialized)
 				else if(human.faction in FACTION_LIST_CLF)
@@ -198,7 +185,7 @@
 					marshal += list(serialized)
 				else if(human.faction in FACTION_LIST_DUTCH)
 					dutch += list(serialized)
-				else if((human.faction in FACTION_LIST_UA) || GLOB.RoleAuthority?.is_marine_equivalent_role(human.job)) //SS220 EDIT
+				else if(human.faction in FACTION_LIST_UA)
 					marines += list(serialized)
 				else if(issurvivorjob(human.job))
 					survivors += list(serialized)
@@ -214,11 +201,6 @@
 	data["xenos"] = xenos
 	data["infected"] = infected
 	data["ert_members"] = ert_members
-	// SS220 EDIT - START: CM-PVE #1289 Observer Faction Categories — Army/Navy/UACG data
-	data["army"] = army
-	data["navy"] = navy
-	data["uacg"] = uacg
-	// SS220 EDIT - END
 	data["upp"] = upp
 	data["clf"] = clf
 	data["wy"] = wy

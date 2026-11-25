@@ -167,8 +167,6 @@
 // SPECIES TRAITS
 /// Knowledge of Yautja technology
 #define TRAIT_YAUTJA_TECH "t_yautja_tech"
-/// Knowledge of Covenant technology
-#define TRAIT_COV_TECH "t_cov_tech" // SS220 EDIT: HALO species trait
 /// Absolutely RIPPED. Can do misc. heavyweight stuff others can't. (Yautja, Synths)
 #define TRAIT_SUPER_STRONG "t_super_strong"
 /// Foreign biology. Basic medHUDs won't show the mob. (Yautja, Zombies)
@@ -247,8 +245,6 @@
 #define TRAIT_IRON_TEETH "t_iron_teeth"
 /// When the mob is hiding near a wall
 #define TRAIT_WALL_HIDING "t_wall_hiding"
-/// When someone is in an open-topped vehicle.
-#define TRAIT_IN_OPEN_VEHICLE "t_in_open_vehicle"
 
 // -- ability traits --
 /// Xenos with this trait cannot have plasma transfered to them
@@ -314,7 +310,6 @@
 //List of all traits
 GLOBAL_LIST_INIT(mob_traits, list(
 	TRAIT_YAUTJA_TECH,
-	TRAIT_COV_TECH, // SS220 EDIT: HALO species trait registry
 	TRAIT_SUPER_STRONG,
 	TRAIT_FOREIGN_BIO,
 	TRAIT_INTENT_EYES,
@@ -330,7 +325,6 @@ GLOBAL_LIST_INIT(mob_traits, list(
 	TRAIT_IN_TUTORIAL,
 	TRAIT_SPEC_KIT,
 	TRAIT_SPEC_VENDOR,
-	TRAIT_IN_OPEN_VEHICLE,
 ))
 
 /*
@@ -347,7 +341,6 @@ GLOBAL_LIST_INIT(traits_by_type, list(
 		"TRAIT_DAZED" = TRAIT_DAZED,
 		"TRAIT_UNDENSE" = TRAIT_UNDENSE,
 		"TRAIT_YAUTJA_TECH" = TRAIT_YAUTJA_TECH,
-		"TRAIT_COV_TECH" = TRAIT_COV_TECH, // SS220 EDIT: HALO species trait registry
 		"TRAIT_SUPER_STRONG" = TRAIT_SUPER_STRONG,
 		"TRAIT_FOREIGN_BIO" = TRAIT_FOREIGN_BIO,
 		"TRAIT_INTENT_EYES" = TRAIT_INTENT_EYES,
@@ -373,7 +366,6 @@ GLOBAL_LIST_INIT(traits_by_type, list(
 		"TRAIT_CLOAKED" = TRAIT_CLOAKED,
 		"TRAIT_SPEC_KIT" = TRAIT_SPEC_KIT,
 		"TRAIT_SPEC_VENDOR" = TRAIT_SPEC_VENDOR,
-		"TRAIT_IN_OPEN_VEHICLE" = TRAIT_IN_OPEN_VEHICLE,
 	),
 //	/mob/living/carbon/human = list(
 //	),

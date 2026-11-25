@@ -14,16 +14,25 @@
 	var/last_name
 	//gender checks
 	if(new_human.gender == MALE)
-		first_name = "[pick(GLOB.first_names_male_upp)]" // SS220 EDIT: use direct localized UPP personal-name banks
+		if(prob(40))
+			first_name = "[capitalize(randomly_generate_chinese_word(1))]"
+		else
+			first_name = "[pick(GLOB.first_names_male_upp)]"
 		new_human.f_style = pick("3 O'clock Shadow", "3 O'clock Moustache", "5 O'clock Shadow", "5 O'clock Moustache")
 	else
-		first_name = "[pick(GLOB.first_names_female_upp)]" // SS220 EDIT: use direct localized UPP personal-name banks
+		if(prob(40))
+			first_name = "[capitalize(randomly_generate_chinese_word(1))]"
+		else
+			first_name = "[pick(GLOB.first_names_female_upp)]"
 	//surname
-	last_name = "[pick(GLOB.last_names_upp)]" // SS220 EDIT: use direct localized UPP personal-name banks
+	if(prob(35))
+		last_name = "[capitalize(randomly_generate_chinese_word(pick(20;1, 80;2)))]"
+	else
+		last_name = "[pick(GLOB.last_names_upp)]"
 	//put them together
 	random_name = "[first_name] [last_name]"
 
-	new_human.change_real_name(new_human, random_name) // SS220 EDIT: direct localized banks already provide the runtime name
+	new_human.change_real_name(new_human, random_name)
 	new_human.age = rand(17,35)
 	var/static/list/colors = list("BLACK" = list(15, 15, 10), "BROWN" = list(48, 38, 18), "BROWN" = list(48, 38, 18),"BLUE" = list(29, 51, 65), "GREEN" = list(40, 61, 39), "STEEL" = list(46, 59, 54))
 	var/static/list/hair_colors = list("BLACK" = list(15, 15, 10), "BROWN" = list(48, 38, 18), "AUBURN" = list(77, 48, 36), "BLONDE" = list(95, 76, 44))
@@ -877,9 +886,9 @@
 	paygrades = list(PAY_SHORT_UO2 = JOB_PLAYTIME_TIER_0)
 
 /datum/equipment_preset/upp/officer/kapitan
-	name = "UPP Captain"
+	name = "UPP Kapitan"
 	assignment = JOB_UPP_KPT_OFFICER
-	role_comm_title = "CPT"
+	role_comm_title = "KPT"
 	rank = JOB_UPP_KPT_OFFICER
 	paygrades = list(PAY_SHORT_UO3 = JOB_PLAYTIME_TIER_0)
 	skills = /datum/skills/upp/kapitan
@@ -887,22 +896,22 @@
 /datum/equipment_preset/upp/officer/major
 	name = "UPP Major"
 	assignment = JOB_UPP_MAY_OFFICER
-	role_comm_title = "MAJ"
+	role_comm_title = "MAY"
 	rank = JOB_UPP_MAY_OFFICER
 	paygrades = list(PAY_SHORT_UO4 = JOB_PLAYTIME_TIER_0)
 	skills = /datum/skills/upp/commander
 
 /datum/equipment_preset/upp/officer/lt_kolonel
-	name = "UPP Lieutenant Colonel"
+	name = "UPP Leytenant Kolonel"
 	assignment = JOB_UPP_LTKOL_OFFICER
-	role_comm_title = "LTCOL"
+	role_comm_title = "LTKOL"
 	rank = JOB_UPP_LTKOL_OFFICER
 	paygrades = list(PAY_SHORT_UO5 = JOB_PLAYTIME_TIER_0)
 
 /datum/equipment_preset/upp/officer/kolonel
 	name = "UPP Kolonel"
 	assignment = JOB_UPP_KOL_OFFICER
-	role_comm_title = "COL"
+	role_comm_title = "KOL"
 	rank = JOB_UPP_KOL_OFFICER
 	paygrades = list(PAY_SHORT_UO6 = JOB_PLAYTIME_TIER_0)
 
@@ -986,7 +995,7 @@
 	var/datum/preferences/A = new()
 	A.randomize_appearance(new_human)
 
-	new_human.change_real_name(new_human, ss220_build_commando_synth_name()) // SS220 EDIT: synth serial prefixes now come from explicit localized data
+	new_human.change_real_name(new_human, "Commando #[rand(250)]")
 	new_human.age = rand(18,35)
 	var/static/list/colors = list("BLACK" = list(15, 15, 10), "BROWN" = list(48, 38, 18), "BROWN" = list(48, 38, 18),"BLUE" = list(29, 51, 65), "GREEN" = list(40, 61, 39), "STEEL" = list(46, 59, 54))
 	var/static/list/hair_colors = list("BLACK" = list(15, 15, 10), "BROWN" = list(48, 38, 18), "AUBURN" = list(77, 48, 36), "BLONDE" = list(95, 76, 44))
@@ -1054,17 +1063,20 @@
 	access = list(ACCESS_UPP_GENERAL, ACCESS_UPP_SECURITY, ACCESS_UPP_ARMORY, ACCESS_UPP_FLIGHT, ACCESS_UPP_SQUAD_ONE, ACCESS_UPP_SQUAD_TWO, ACCESS_UPP_LEADERSHIP, ACCESS_UPP_SENIOR_LEAD, ACCESS_UPP_MEDPREP, ACCESS_UPP_TLPREP)
 
 /datum/equipment_preset/upp/commando/load_gear(mob/living/carbon/human/new_human)
+	//TODO: add backpacks and satchels
 
 	new_human.undershirt = "Naval Infantry Telnyashka"
 	//back
 	new_human.equip_to_slot_or_del(new /obj/item/storage/backpack/marine/satchel/scout_cloak/upp, WEAR_BACK)
 	new_human.equip_to_slot_or_del(new /obj/item/explosive/plastic/breaching_charge, WEAR_IN_BACK)
-	new_human.equip_to_slot_or_del(new /obj/item/explosive/plastic, WEAR_IN_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/explosive/plastic/breaching_charge, WEAR_IN_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/storage/box/packet/high_explosive/upp, WEAR_IN_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/storage/box/packet/high_explosive/upp, WEAR_IN_BACK)
+	new_human.equip_to_slot_or_del(new /obj/item/restraint/handcuffs/zip, WEAR_IN_BACK)
 	new_human.equip_to_slot_or_del(new /obj/item/restraint/handcuffs/zip, WEAR_IN_BACK)
 	new_human.equip_to_slot_or_del(new /obj/item/restraint/handcuffs/zip, WEAR_IN_BACK)
 	new_human.equip_to_slot_or_del(new /obj/item/storage/box/mre/upp, WEAR_IN_BACK)
 	new_human.equip_to_slot_or_del(new /obj/item/storage/box/mre/upp, WEAR_IN_BACK)
-	new_human.equip_to_slot_or_del(new /obj/item/tool/crowbar/tactical, WEAR_IN_BACK)
 	//face
 	new_human.equip_to_slot_or_del(new /obj/item/device/radio/headset/distress/UPP/kdo, WEAR_L_EAR)
 	new_human.equip_to_slot_or_del(new /obj/item/clothing/mask/gas/pmc/upp, WEAR_FACE)
@@ -1079,17 +1091,18 @@
 	new_human.equip_to_slot_or_del(new /obj/item/weapon/gun/pistol/np92/suppressed, WEAR_IN_ACCESSORY)
 	new_human.equip_to_slot_or_del(new /obj/item/ammo_magazine/pistol/np92, WEAR_IN_ACCESSORY)
 	new_human.equip_to_slot_or_del(new /obj/item/ammo_magazine/pistol/np92, WEAR_IN_ACCESSORY)
-	new_human.equip_to_slot_or_del(new /obj/item/ammo_magazine/pistol/np92, WEAR_IN_ACCESSORY)
+
 	//jacket
 	new_human.equip_to_slot_or_del(new /obj/item/clothing/suit/marine/faction/UPP/light, WEAR_JACKET)
+	new_human.equip_to_slot_or_del(new /obj/item/tool/crowbar/tactical, WEAR_IN_JACKET)
 	new_human.equip_to_slot_or_del(new /obj/item/weapon/gun/rifle/type71/carbine, WEAR_J_STORE)
 	//waist
-	new_human.equip_to_slot_or_del(new /obj/item/storage/belt/marine/upp/scarce, WEAR_WAIST)
+	new_human.equip_to_slot_or_del(new /obj/item/storage/belt/marine/upp/full, WEAR_WAIST)
 	//limbs
 	new_human.equip_to_slot_or_del(new /obj/item/clothing/shoes/marine/upp, WEAR_FEET)
 	new_human.equip_to_slot_or_del(new /obj/item/clothing/gloves/marine, WEAR_HANDS)
 	//pockets
-	new_human.equip_to_slot_or_del(new /obj/item/storage/pouch/explosive/upp, WEAR_L_STORE)
+	new_human.equip_to_slot_or_del(new /obj/item/storage/pouch/autoinjector/full, WEAR_L_STORE)
 	new_human.equip_to_slot_or_del(new /obj/item/storage/pouch/firstaid/full/alternate, WEAR_R_STORE)
 
 //*****************************************************************************************************/
@@ -1171,8 +1184,8 @@
 /datum/equipment_preset/upp/mildoctor
 	name = "UPP Military Doctor"
 	flags = EQUIPMENT_PRESET_EXTRA
-	assignment = "Lieutenant Doctor"
-	role_comm_title = "LTDOC"
+	assignment = "Leytenant Doktor"
+	role_comm_title = "LTDOK"
 	rank = JOB_UPP_LT_DOKTOR
 	paygrades = list(PAY_SHORT_UO1 = JOB_PLAYTIME_TIER_0)
 	skills = /datum/skills/doctor

@@ -1,13 +1,17 @@
 # DECISIONS
 
-## D-001: Use one normalized workflow instead of additive exceptions
-- Decision: rewrite the affected instruction sections so approved-plan execution has one order and one set of blocking statuses.
-- Why: adding extra warnings without removing old thresholds left escape hatches such as "small hotfix", "tests passed", and "not a large task".
+## D-001: Корневой `AGENTS.md` остается каноническим entrypoint
+- Решение: добавить routing-only `AGENTS.md` в корне репозитория.
+- Почему: это дает Codex стандартную точку входа без дублирования полной agent-базы в корне.
 
-## D-002: Treat task-state edits as the allowed planning mutation
-- Decision: after read-only discovery, updating `PLAN/TODO/DECISIONS/EVIDENCE` is the only mutation allowed before implementation edits.
-- Why: the previous wording required task-state updates before mutating edits while also classifying every file edit as mutating.
+## D-002: Agent hub живет в `modular/__agents/.AI_AGENT/`
+- Решение: разместить все stable docs и task-state именно в `modular/__agents/.AI_AGENT/`.
+- Почему: это соответствует выбранному layout и держит SS220/BandaTroopers-specific агентную инфраструктуру рядом с модульным слоем.
 
-## D-003: Verification is separate from plan fidelity
-- Decision: tests and compile checks remain expected evidence, but they cannot close `MUST/KEEP/REJECT` items by themselves.
-- Why: the user's current priority is adherence to approved plans; verification should not become a substitute for requested architecture work.
+## D-003: Task-state tracked в git
+- Решение: `PLAN.md`, `TODO.md`, `DECISIONS.md`, `EVIDENCE.md` коммитятся в репозиторий, а сырые логи выносятся в ignored `logs/`.
+- Почему: это повторяет модель источника и делает текущее состояние задачи явным для следующих сессий.
+
+## D-004: `SS220_DEVELOPMENT_RULES.md` становится overlay
+- Решение: [`../../__docs/SS220_DEVELOPMENT_RULES.md`](../../__docs/SS220_DEVELOPMENT_RULES.md) больше не является главным документом и описывает только BandaTroopers/SS220-specific правила над общей agent-базой.
+- Почему: repo-specific политика по modular/upstream split и `SS220 EDIT` должна жить отдельным overlay, а не дублировать stable guidance.

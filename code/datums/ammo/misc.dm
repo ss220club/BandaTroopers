@@ -391,7 +391,6 @@
 	damage_type = BRUTE
 	shrapnel_type = /obj/item/sharp
 	flags_ammo_behavior = AMMO_SPECIAL_EMBED|AMMO_NO_DEFLECT|AMMO_STRIKES_SURFACE_ONLY|AMMO_HITS_TARGET_TURF
-	icon = 'icons/obj/items/weapons/1218_projectiles.dmi'
 	icon_state = "sharp_explosive_dart"
 	handful_state = "sharp_explosive"
 	var/embed_object = /obj/item/sharp/explosive
@@ -486,7 +485,7 @@
 
 /datum/ammo/rifle/sharp/incendiary
 	name = "9X-I sticky incendiary dart"
-	icon_state = "sonicharpoon"
+	icon_state = "sharp_incendiary_dart"
 	handful_state = "sharp_incendiary"
 	embed_object = /obj/item/sharp/incendiary
 
@@ -632,6 +631,5 @@
 /datum/ammo/anti_air/on_hit_turf(turf/turf, obj/projectile/projectile)
 	return
 
-// SS220 EDIT: CM-PVE #1288 Anti Air GM Choice — do_at_max_range commented out (handled by GM callback)
-// /datum/ammo/anti_air/do_at_max_range(obj/projectile/projectile)
-// 	return
+/datum/ammo/anti_air/do_at_max_range(obj/projectile/projectile)
+	return

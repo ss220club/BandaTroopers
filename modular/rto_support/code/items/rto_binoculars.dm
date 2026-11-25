@@ -13,30 +13,6 @@
 	var/live_marker_active = FALSE
 	var/live_marker_refresh_timer_id = null
 
-/obj/item/device/binoculars/rto/proc/get_support_profile()
-	return "uscm"
-
-/obj/item/device/binoculars/rto/halo
-	name = "UNSC RTO binoculars"
-	desc = "A UNSC-issue RTO binocular set adapted to the modular support workflow."
-
-/obj/item/device/binoculars/rto/halo/get_support_profile()
-	return "halo"
-
-/obj/item/device/binoculars/rto/halo/unsc
-	name = "UNSC RTO binoculars"
-	desc = "A UNSC RTO binocular set adapted to the modular support workflow."
-
-/obj/item/device/binoculars/rto/halo/unsc/get_support_profile()
-	return "unsc"
-
-/obj/item/device/binoculars/rto/halo/odst
-	name = "ODST RTO binoculars"
-	desc = "An ODST RTO binocular set adapted to the modular support workflow."
-
-/obj/item/device/binoculars/rto/halo/odst/get_support_profile()
-	return "odst"
-
 /obj/item/device/binoculars/rto/Destroy()
 	stop_live_marker(null, TRUE)
 	if(paired_pouch?.paired_binocular == src)
@@ -114,65 +90,21 @@
 	. += SPAN_NOTICE("Кнопка 'Координаты': постоянный режим получения координат без лазера.")
 	. += SPAN_NOTICE("Кнопка 'Лазерная отметка': постоянный режим живой лазерной подсветки через бинокль.")
 
-	var/list/selected_templates = controller.get_selected_templates()
-	var/max_selected_templates = controller.get_max_selected_templates()
-	var/reset_delay_minutes = controller.get_selection_reset_delay_minutes()
-	if(length(selected_templates))
-		var/list/template_names = list()
-		for(var/datum/rto_support_template/template as anything in selected_templates)
-			template_names += template.name
-		. += SPAN_NOTICE("Выбранные пакеты: [jointext(template_names, ", ")].")
+	if(controller.active_template)
+		. += SPAN_NOTICE("Текущий пакет: [controller.active_template.name].")
 	else
-		. += SPAN_NOTICE("Пакеты поддержки ещё не выбраны.")
-	. += SPAN_NOTICE("Лимит слотов пакетов: [max_selected_templates]. Полный сброс становится доступен через [reset_delay_minutes] мин. от первого выбора.")
+		. += SPAN_NOTICE("Пакет поддержки ещё не выбран.")
 
-	for(var/datum/rto_support_template/template as anything in selected_templates)
-		if(!controller.template_uses_support_pool(template))
-			continue
-
-		var/current_charges = controller.get_support_pool_current_charges(template)
-		var/capacity = controller.get_support_pool_capacity(template)
-		var/next_recharge_in = controller.get_support_pool_next_recharge_in(template)
-
-		if(controller.is_support_pool_manual_only(template))
-			. += SPAN_NOTICE("[template.name]: заряды [current_charges]/[capacity], пополнение только вручную.")
-			continue
-
-		if(!controller.is_support_pool_auto_recharge_enabled(template))
-			. += SPAN_NOTICE("[template.name]: заряды [current_charges]/[capacity], автопополнение отключено.")
-			continue
-
-		if(next_recharge_in > 0 && current_charges < capacity)
-			. += SPAN_NOTICE("[template.name]: заряды [current_charges]/[capacity], следующее пополнение через [round(next_recharge_in / 10)] сек.")
-		else
-			. += SPAN_NOTICE("[template.name]: заряды [current_charges]/[capacity].")
-
-	if(length(selected_templates) == 1)
-		var/datum/rto_support_template/solo_template = selected_templates[1]
-		if(controller.uses_single_template_zone_discount(solo_template))
-			. += SPAN_NOTICE("Пока выбран только один боевой пакет, кулдаун его сектора снижен в 2 раза.")
-
-	var/reset_ready_in = controller.get_selection_reset_ready_in()
-	if(length(selected_templates))
-		if(reset_ready_in > 0)
-			. += SPAN_NOTICE("Полный сброс слотов будет доступен через [round(reset_ready_in / 10)] сек.")
-		else
-			. += SPAN_NOTICE("Слоты пакетов можно полностью сбросить и выбрать заново.")
-
-	var/datum/rto_support_template/zone_owner_template = controller.get_zone_owner_template()
-	if(zone_owner_template)
-		. += SPAN_NOTICE("Активный сектор: [zone_owner_template.name], ещё [round(controller.get_zone_expires_in(zone_owner_template.template_id) / 10)] сек.")
-	else if(controller.get_remaining_zone_shared_cooldown() > 0)
-		. += SPAN_NOTICE("Общий кулдаун секторов: [round(controller.get_remaining_zone_shared_cooldown() / 10)] сек.")
-	else
-		for(var/datum/rto_support_template/template as anything in selected_templates)
-			if(!controller.template_requires_zone(template.template_id))
-				continue
-			var/template_zone_ready_in = controller.get_zone_ready_in(template.template_id)
-			if(template_zone_ready_in > 0)
-				. += SPAN_NOTICE("[template.name]: личный кулдаун сектора [round(template_zone_ready_in / 10)] сек.")
-			else
-				. += SPAN_NOTICE("[template.name]: сектор готов к развёртыванию.")
+	switch(controller.get_zone_state())
+		if(RTO_SUPPORT_ZONE_STATE_ACTIVE)
+			. += SPAN_NOTICE("Сектор наведения активен: [round(controller.get_zone_expires_in() / 10)] сек.")
+		if(RTO_SUPPORT_ZONE_STATE_COOLDOWN)
+			. += SPAN_NOTICE("Сектор наведения перезаряжается: [round(controller.get_zone_ready_in() / 10)] сек.")
+		if(RTO_SUPPORT_ZONE_STATE_READY)
+			. += SPAN_NOTICE("Сектор наведения готов к развёртыванию.")
+		if(RTO_SUPPORT_ZONE_STATE_UNSUPPORTED)
+			if(controller.active_template)
+				. += SPAN_NOTICE("Текущий пакет работает без сектора наведения.")
 
 	var/armed_mode_name = controller.get_armed_mode_name()
 	if(armed_mode_name)
@@ -205,7 +137,7 @@
 	if(!ishuman(user))
 		return FALSE
 	var/mob/living/carbon/human/human_user = user
-	if(GET_DEFAULT_ROLE(human_user.job) != JOB_SQUAD_RTO)
+	if(human_user.job != JOB_SQUAD_RTO)
 		return FALSE
 	var/datum/rto_support_controller/controller = human_user.get_rto_support_controller()
 	if(!controller)

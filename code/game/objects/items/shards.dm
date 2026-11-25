@@ -134,7 +134,7 @@
 /obj/item/large_shrapnel/at_rocket_dud/launch_impact(atom/hit_atom)
 	. = ..()
 	var/datum/launch_metadata/LM = src.launch_metadata
-	var/mob/user = istype(LM) && ismob(LM.thrower) ? LM.thrower : null // SS220 EDIT: explosion-thrown UXO can impact without an owning mob
+	var/user = LM.thrower
 	if(!detonating && prob(impact_sensitivity))
 		cause = "manually triggered"
 		visible_message(SPAN_DANGER("You hear the click of a mechanism triggering inside \the [src]. Uh oh."))
@@ -265,7 +265,7 @@
 /obj/item/sharp
 	name = "sharp dart shrapnel"
 	desc = "It looks like a used 9X-E Sticky Explosive Dart, useless now."
-	icon = 'icons/obj/items/weapons/1218_projectiles.dmi'
+	icon = 'icons/obj/items/weapons/projectiles.dmi'
 	icon_state = "sharp_explosive_dart"
 	sharp = IS_SHARP_ITEM_BIG
 	w_class = SIZE_SMALL
@@ -309,7 +309,7 @@
 /obj/item/sharp/incendiary
 	name = "\improper 9X-I Sticky Incendiary Dart"
 	desc = "It looks like a used 9X-T Sticky Incendiary Dart, useless now."
-	icon_state = "sonicharpoon"
+	icon_state = "sharp_incendiary_dart"
 
 /obj/item/sharp/track
 	name = "\improper 9X-T sticky tracker dart"
@@ -319,7 +319,8 @@
 /obj/item/sharp/flechette
 	name = "\improper 9X-F flechette dart"
 	desc = "It looks like a used 9X-F Flechette Dart, useless now."
-	icon_state = "sonicharpoon_flechette"
+	icon_state = "sharp_flechette_dart"
 
 /obj/item/shard/shrapnel/tutorial
 	damage_on_move = 0
+

@@ -9,56 +9,13 @@
 	var/lead_icon
 	var/sub_squad
 	var/sub_leader
-	var/list/role_rank_tokens // SS220 EDIT: squad-owned rank icon contract replaces marine-specific runtime switch
-	var/list/role_comm_restore_titles // SS220 EDIT: squad-owned comm-title restoration contract avoids hardcoded marine strings
-
-// SS220 EDIT - START: HALO role lockers track claims on the player, not on a single locker instance
-/datum/mind // SS220 EDIT: HALO role lockers must persist a per-player claim across multiple lockers
-	var/tmp/halo_job_locker_claimed = FALSE
-
-/mob/living/carbon/human // SS220 EDIT: fallback locker claim holder when a HALO player temporarily has no mind datum
-	var/tmp/halo_job_locker_claimed = FALSE
-
-/mob/living/carbon/human/proc/get_halo_job_locker_claim_holder()
-	return mind || src
-
-/mob/living/carbon/human/proc/has_claimed_halo_job_locker()
-	if(mind)
-		return !!mind.halo_job_locker_claimed
-	return !!halo_job_locker_claimed
-
-/mob/living/carbon/human/proc/claim_halo_job_locker()
-	halo_job_locker_claimed = TRUE
-	if(mind)
-		mind.halo_job_locker_claimed = TRUE
-	return TRUE
-// SS220 EDIT - END
 
 /datum/squad_type/marine_squad
 	name = "Section"
 	lead_name = "Squad Leader" // SS220 EDIT
 	lead_icon = "leader"
-	sub_squad = "Group" // SS220 EDIT: marine fireteams are exposed as groups in runtime labels
-	sub_leader = "Group Leader" // SS220 EDIT: marine team-lead display contract uses Group Leader
-	role_rank_tokens = list(
-		JOB_SQUAD_MARINE = "Mar",
-		JOB_SQUAD_ENGI = "Eng",
-		JOB_SQUAD_MEDIC = "HM",
-		JOB_SQUAD_SMARTGUN = "SG",
-		JOB_SQUAD_SPECIALIST = "Spc",
-		JOB_SQUAD_TEAM_LEADER = "GrpLdr",
-		JOB_SQUAD_LEADER = "SqLdr",
-		JOB_SQUAD_RTO = "RTO",
-	)
-	role_comm_restore_titles = list(
-		JOB_SQUAD_SPECIALIST = "Spc",
-		JOB_SQUAD_ENGI = "ComEng",
-		JOB_SQUAD_MEDIC = "HM",
-		JOB_SQUAD_TEAM_LEADER = "GrpLdr",
-		JOB_SQUAD_SMARTGUN = "SG",
-		JOB_SQUAD_LEADER = "SqLdr",
-		JOB_SQUAD_RTO = "RTO",
-	)
+	sub_squad = "Squad"
+	sub_leader = "Squad NCO"
 
 /datum/squad_type/marsoc_team
 	name = "Team"
@@ -80,7 +37,6 @@
 	lead_icon = "leader"
 	sub_squad = "Squad"
 	sub_leader = "Squad Sergeant"
-	role_rank_tokens = list(JOB_SQUAD_LEADER = "SctSgt")
 
 /datum/squad_type/pmc_squad
 	name = "Taskforce"
@@ -141,9 +97,6 @@
 	/// Which faction the squad is in
 	var/faction = FACTION_MARINE
 
-	/// Runtime label profile for display strings and tracker labels
-	var/squad_type_datum = /datum/squad_type/marine_squad
-
 	/// What will the assistant squad leader be called
 	var/squad_type = "Section" //Referenced for aSL details. Squad/Team/Cell etc.
 	/// Squad leaders icon
@@ -201,7 +154,6 @@
 	active = TRUE
 	faction = FACTION_MARINE
 	lead_icon = "leader"
-	squad_type_datum = /datum/squad_type/marine_squad
 
 /datum/squad/marine/alpha
 	name = SQUAD_MARINE_1
@@ -212,18 +164,6 @@
 	minimap_color = MINIMAP_SQUAD_ALPHA
 	use_stripe_overlay = FALSE
 	usable = TRUE
-
-// SS220 EDIT - START: PR #1283 Movie-ish Sections — Marine Movie squad
-/datum/squad/marine/movie
-	name = SQUAD_MARINE_MOVIE
-	equipment_color = "#4148c8"
-	chat_color = "#828cff"
-	access = list(ACCESS_MARINE_ALPHA)
-	radio_freq = ALPHA_FREQ
-	minimap_color = MINIMAP_SQUAD_ALPHA
-	use_stripe_overlay = FALSE
-	usable = TRUE
-// SS220 EDIT - END
 
 /datum/squad/marine/upp
 	name = SQUAD_UPP
@@ -236,29 +176,13 @@
 	usable = TRUE
 	faction = FACTION_UPP
 	squad_type = "Platoon"
-	squad_type_datum = /datum/squad_type/upp_squad
 	squad_one_access = ACCESS_UPP_SQUAD_ONE
 	squad_two_access = ACCESS_UPP_SQUAD_TWO
 
 /datum/squad/marine/upp/New()
 	. = ..()
-	RegisterSignal(SSdcs, COMSIG_GLOB_PLATOON_NAME_CHANGE, PROC_REF(rename_platoon))
 
-// SS220 EDIT - START: PR #1283 Movie-ish Sections — UPP Movie squad
-/datum/squad/marine/upp/movie
-	name = SQUAD_UPP_MOVIE
-	equipment_color = "#8B0000"
-	chat_color = "#B22222"
-	access = list(ACCESS_UPP_GENERAL)
-	radio_freq = UPP_FREQ
-	minimap_color = MINIMAP_SQUAD_UPP
-	use_stripe_overlay = FALSE
-	usable = TRUE
-	faction = FACTION_UPP
-	squad_type = "Platoon"
-	squad_one_access = ACCESS_UPP_SQUAD_ONE
-	squad_two_access = ACCESS_UPP_SQUAD_TWO
-// SS220 EDIT - END
+	RegisterSignal(SSdcs, COMSIG_GLOB_PLATOON_NAME_CHANGE, PROC_REF(rename_platoon))
 
 /datum/squad/marine/upp/secondary
 	name = SQUAD_UPP_2
@@ -281,7 +205,6 @@
 	minimap_color = "#32CD32"
 	usable = TRUE
 	squad_type = "Squad"
-	squad_type_datum = /datum/squad_type/forecon_squad
 
 /datum/squad/marine/upp/forecon
 	name = SQUAD_SISSI
@@ -295,16 +218,6 @@
 	usable = TRUE
 	faction = FACTION_UPP
 
-/datum/squad/marine/odst
-	name = SQUAD_ODST // SS220 EDIT: HALO ODST squad
-	access = list(ACCESS_MARINE_ALPHA)
-	radio_freq = ODST_FREQ
-	faction = FACTION_UNSC
-	use_stripe_overlay = FALSE
-	equipment_color = "#32CD32"
-	chat_color = "#32CD32"
-	minimap_color = "#32CD32"
-	usable = TRUE
 /datum/squad/marine/bravo
 	name = SQUAD_MARINE_2
 	equipment_color = "#ffc32d"
@@ -380,7 +293,6 @@
 	chat_color = "#400000"
 	radio_freq = SOF_FREQ
 	squad_type = "Team"
-	squad_type_datum = /datum/squad_type/marsoc_team
 	lead_icon = "soctl"
 	minimap_color = MINIMAP_SQUAD_SOF
 
@@ -395,7 +307,6 @@
 	chat_color = "#8f5e30"
 	minimap_color = "#8f5e30"
 	squad_type = "Squad"
-	squad_type_datum = /datum/squad_type/forecon_squad
 	access = list(ACCESS_MARINE_ALPHA)
 	usable = FALSE
 	locked = FALSE
@@ -441,7 +352,6 @@
 	usable = TRUE
 	omni_squad_vendor = TRUE
 	faction = FACTION_UPP
-	squad_type_datum = /datum/squad_type/upp_squad
 
 /datum/squad/upp/one
 	name = "UPPS1"
@@ -477,7 +387,6 @@
 	faction = FACTION_PMC
 	usable = TRUE
 	omni_squad_vendor = TRUE
-	squad_type_datum = /datum/squad_type/pmc_squad
 
 /datum/squad/pmc/one
 	name = "Team Upsilon"
@@ -507,7 +416,6 @@
 	squad_two_access = ACCESS_PMC_SQUAD_TWO
 	faction = FACTION_PMC
 	squad_type = "Taskforce"
-	squad_type_datum = /datum/squad_type/pmc_squad
 
 /datum/squad/marine/pmc/secondary
 	name = SQUAD_PMCPLT_2
@@ -537,7 +445,6 @@
 	squad_one_access = ACCESS_TWE_SQUAD_ONE
 	squad_two_access = ACCESS_TWE_SQUAD_TWO
 	faction = FACTION_TWE
-	squad_type_datum = /datum/squad_type/rmc_troop
 
 /datum/squad/marine/rmc/New()
 	. = ..()
@@ -575,96 +482,6 @@
 	update_all_squad_info()
 
 	RegisterSignal(SSdcs, COMSIG_GLOB_MODE_POSTSETUP, PROC_REF(setup_supply_drop_list))
-
-/datum/squad/proc/get_squad_type_profile()
-	if(!squad_type_datum)
-		return null
-
-	var/static/list/profile_cache = list()
-	if(!profile_cache[squad_type_datum])
-		profile_cache[squad_type_datum] = new squad_type_datum
-	return profile_cache[squad_type_datum]
-
-/datum/squad/proc/get_default_squad_type_profile()
-	var/static/datum/squad_type/marine_squad/default_profile
-	if(!default_profile)
-		default_profile = new
-	return default_profile
-
-/datum/squad/proc/get_unit_label()
-	var/datum/squad_type/profile = get_squad_type_profile()
-	return profile?.name || squad_type || "Section"
-
-/datum/squad/proc/get_sub_squad_label()
-	var/datum/squad_type/profile = get_squad_type_profile()
-	return profile?.sub_squad || "Group"
-
-/datum/squad/proc/get_role_label(canonical_role)
-	var/datum/squad_type/profile = get_squad_type_profile()
-	switch(canonical_role)
-		if(JOB_SQUAD_LEADER)
-			return profile?.lead_name || "Squad Leader"
-		if(JOB_SQUAD_TEAM_LEADER)
-			return profile?.sub_leader || "Group Leader"
-	return canonical_role
-
-/datum/squad/proc/get_tracker_label(tracker_id, prefixed = FALSE)
-	var/label
-	switch(tracker_id)
-		if(TRACKER_SL, TRACKER_ASL, TRACKER_BSL, TRACKER_CSL, TRACKER_DSL, TRACKER_ESL, TRACKER_FSL)
-			label = get_role_label(JOB_SQUAD_LEADER)
-		if(TRACKER_FTL)
-			label = get_role_label(JOB_SQUAD_TEAM_LEADER)
-		else
-			return null
-
-	if(!prefixed)
-		return label
-
-	var/prefix
-	switch(tracker_id)
-		if(TRACKER_ASL)
-			prefix = "A"
-		if(TRACKER_BSL)
-			prefix = "B"
-		if(TRACKER_CSL)
-			prefix = "C"
-		if(TRACKER_DSL)
-			prefix = "D"
-		if(TRACKER_ESL)
-			prefix = "E"
-		if(TRACKER_FSL)
-			prefix = "F"
-
-	return prefix ? "[prefix]-[label]" : label
-
-/datum/squad/proc/get_role_rank_token(canonical_role)
-	var/datum/squad_type/profile = get_squad_type_profile()
-	if(profile?.role_rank_tokens)
-		return profile.role_rank_tokens[canonical_role]
-	return null
-
-/datum/squad/proc/get_squad_info_rank_token(canonical_role)
-	var/rank_token = get_role_rank_token(canonical_role) // SS220 EDIT: squad-info icon token resolves from the squad-owned role contract
-	if(!isnull(rank_token))
-		return rank_token
-
-	var/datum/squad_type/marine_squad/default_profile = get_default_squad_type_profile()
-	return default_profile.role_rank_tokens[canonical_role] || ""
-
-/datum/squad/proc/get_role_comm_restore_title(canonical_role, leader_killed = FALSE)
-	if(canonical_role == JOB_SQUAD_LEADER && leader_killed)
-		return null
-
-	var/datum/squad_type/profile = get_squad_type_profile()
-	var/comm_title = null
-	if(profile?.role_comm_restore_titles)
-		comm_title = profile.role_comm_restore_titles[canonical_role]
-	if(!isnull(comm_title))
-		return comm_title
-
-	var/datum/squad_type/marine_squad/default_profile = get_default_squad_type_profile()
-	return default_profile.role_comm_restore_titles[canonical_role]
 
 /datum/squad/marine/alpha/New()
 	. = ..()
@@ -867,16 +684,9 @@
 			assignment = JOB_SQUAD_MEDIC
 			num_medics++
 			C.claimedgear = FALSE
-			// SS220 EDIT: HALO medics need a fireteam assignment so squad-scoped vendors and access checks resolve correctly.
-			var/squad_number = (num_medics > 2) ? pick(1, 2) : num_medics
-			assign_fireteam("SQ[squad_number]", M)
 		if(JOB_SQUAD_SPECIALIST)
 			assignment = JOB_SQUAD_SPECIALIST
 			num_specialists++
-			// SS220 EDIT - START
-			var/squad_number = (num_specialists > 2) ? pick(1, 2) : num_specialists
-			assign_fireteam("SQ[squad_number]", M)
-			// SS220 EDIT - END
 		if(JOB_SQUAD_TEAM_LEADER)
 			assignment = JOB_SQUAD_TEAM_LEADER
 			num_tl++
@@ -894,7 +704,7 @@
 				var/old_lead = squad_leader
 				demote_squad_leader() //replaced by the real one
 				SStracking.start_tracking(tracking_id, old_lead)
-			assignment = get_role_label(JOB_SQUAD_LEADER)
+			assignment = squad_type + " Sergeant"
 			squad_leader = M
 			SStracking.set_leader(tracking_id, M)
 			SStracking.start_tracking("marine_sl", M)
@@ -990,23 +800,13 @@
 
 	marines_list += M
 	M.assigned_squad = src //Add them to the squad
-	var/datum/squad_name_manager/squad_name_manager = GLOB.squad_name_manager
-	// Проверяем, является ли должность сквадлидером
-	if(GET_DEFAULT_ROLE(M.job) == JOB_SQUAD_LEADER)
-		// SS220 EDIT - START
-		if(squad_name_manager)
-			INVOKE_NEXT_TICK(squad_name_manager, TYPE_PROC_REF(/datum/squad_name_manager, try_apply_leader_preference), M)
-		// SS220 EDIT - END
+	if(GET_DEFAULT_ROLE(M.job) == JOB_SQUAD_LEADER) // SS220 EDIT
+		squad_name_try_apply_leader_preference(M)
 	C.access += (src.access + extra_access) //Add their squad access to their ID
-	// SS220 EDIT - START
-	var/modular_assignment = squad_name_manager?.get_member_assignment(src, M)
-	if(modular_assignment)
-		C.assignment = modular_assignment
-	else if(prepend_squad_name_to_assignment)
+	if(prepend_squad_name_to_assignment)
 		C.assignment = "[name] [id_assignment]"
 	else
 		C.assignment = id_assignment
-	// SS220 EDIT - END
 
 	SEND_SIGNAL(M, COMSIG_SET_SQUAD)
 
@@ -1088,21 +888,20 @@
 	squad_leader = null
 	switch(GET_DEFAULT_ROLE(old_lead.job))
 		if(JOB_SQUAD_SPECIALIST)
-			old_lead.comm_title = get_role_comm_restore_title(JOB_SQUAD_SPECIALIST) || "Spc"
+			old_lead.comm_title = "Spc"
 		if(JOB_SQUAD_ENGI)
-			old_lead.comm_title = get_role_comm_restore_title(JOB_SQUAD_ENGI) || "ComEng"
+			old_lead.comm_title = "ComEng"
 		if(JOB_SQUAD_MEDIC)
-			old_lead.comm_title = get_role_comm_restore_title(JOB_SQUAD_MEDIC) || "HM"
+			old_lead.comm_title = "HM"
 		if(JOB_SQUAD_TEAM_LEADER)
-			old_lead.comm_title = get_role_comm_restore_title(JOB_SQUAD_TEAM_LEADER) || "GrpLdr"
+			old_lead.comm_title = "SqLdr"
 		if(JOB_SQUAD_SMARTGUN)
-			old_lead.comm_title = get_role_comm_restore_title(JOB_SQUAD_SMARTGUN) || "SG"
+			old_lead.comm_title = "SG"
 		if(JOB_SQUAD_LEADER)
-			var/leader_comm_title = get_role_comm_restore_title(JOB_SQUAD_LEADER, leader_killed)
-			if(leader_comm_title)
-				old_lead.comm_title = leader_comm_title
+			if(!leader_killed)
+				old_lead.comm_title = "SctSgt"
 		if(JOB_SQUAD_RTO)
-			old_lead.comm_title = get_role_comm_restore_title(JOB_SQUAD_RTO) || "RTO"
+			old_lead.comm_title = "RTO"
 		if(JOB_MARINE_RAIDER)
 			old_lead.comm_title = "Op."
 		if(JOB_MARINE_RAIDER_SL)
@@ -1126,7 +925,7 @@
 	old_lead.hud_set_squad()
 	old_lead.update_inv_head() //updating marine helmet leader overlays
 	old_lead.update_inv_wear_suit()
-	to_chat(old_lead, FONT_SIZE_BIG(SPAN_BLUE("You're no longer the [get_role_label(JOB_SQUAD_LEADER)] for [src]!")))
+	to_chat(old_lead, FONT_SIZE_BIG(SPAN_BLUE("You're no longer the [squad_type] Leader for [src]!")))
 
 //Not a safe proc. Returns null if squads or jobs aren't set up.
 //Mostly used in the marine squad console in marine_consoles.dm.
@@ -1171,7 +970,7 @@
 		if(fireteam_leaders[fireteam]) //if TL exists -> FT group, otherwise -> SL group
 			SStracking.start_tracking(fireteam, H)
 			if(H.stat == CONSCIOUS)
-				to_chat(H, FONT_SIZE_HUGE(SPAN_BLUE("You were assigned to [fireteam]. Report to your [get_role_label(JOB_SQUAD_TEAM_LEADER)] ASAP.")))
+				to_chat(H, FONT_SIZE_HUGE(SPAN_BLUE("You were assigned to [fireteam]. Report to your Fireteam Leader ASAP.")))
 			to_chat(fireteam_leaders[fireteam], FONT_SIZE_BIG(SPAN_BLUE("[H.mind ? H.comm_title : ""] [H] was assigned to your fireteam.")))
 		else
 			SStracking.start_tracking(tracking_id, H)
@@ -1186,7 +985,7 @@
 			SStracking.stop_tracking(tracking_id, H) //remove from previous FT group
 			SStracking.start_tracking(fireteam, H)
 			if(H.stat == CONSCIOUS)
-				to_chat(H, FONT_SIZE_HUGE(SPAN_BLUE("You were assigned to [fireteam]. Report to your [get_role_label(JOB_SQUAD_TEAM_LEADER)] ASAP.")))
+				to_chat(H, FONT_SIZE_HUGE(SPAN_BLUE("You were assigned to [fireteam]. Report to your Fireteam Leader ASAP.")))
 			to_chat(fireteam_leaders[fireteam], FONT_SIZE_BIG(SPAN_BLUE("[H.mind ? H.comm_title : ""] [H] was assigned to your fireteam.")))
 		if(H.stat == CONSCIOUS)
 			to_chat(H, FONT_SIZE_HUGE(SPAN_BLUE("You were assigned to [fireteam].")))
@@ -1201,8 +1000,10 @@
 			id.access += squad_two_access
 
 	for(var/obj/item/device/radio/headset/cycled_headset in H)
-		if(!cycled_headset.set_tracker_target(TRACKER_FTL))
+		if(!("Squad Leader" in cycled_headset.tracking_options))
 			continue
+
+		cycled_headset.locate_setting = cycled_headset.tracking_options["Squad Leader"]
 
 /datum/squad/proc/unassign_fireteam(mob/living/carbon/human/H, upd_ui = TRUE)
 	fireteams[H.assigned_fireteam].Remove(H)
@@ -1223,8 +1024,10 @@
 		id.access.Remove(squad_one_access, squad_two_access)
 
 	for(var/obj/item/device/radio/headset/cycled_headset in H)
-		if(!cycled_headset.set_tracker_target(TRACKER_SL))
+		if(!("Section Sergeant" in cycled_headset.tracking_options))
 			continue
+
+		cycled_headset.locate_setting = cycled_headset.tracking_options["Section Sergeant"]
 
 /datum/squad/proc/assign_ft_leader(fireteam, mob/living/carbon/human/H, upd_ui = TRUE)
 	if(fireteam_leaders[fireteam])
@@ -1235,11 +1038,13 @@
 	SStracking.set_leader(H.assigned_fireteam, H) //Set FT leader as leader of this group
 	SStracking.start_tracking("marine_sl", H)
 	if(H.stat == CONSCIOUS)
-		to_chat(H, FONT_SIZE_HUGE(SPAN_BLUE("You were assigned as [fireteam] [get_role_label(JOB_SQUAD_TEAM_LEADER)].")))
+		to_chat(H, FONT_SIZE_HUGE(SPAN_BLUE("You were assigned as [fireteam] Team Leader.")))
 
 	for(var/obj/item/device/radio/headset/cycled_headset in H)
-		if(!cycled_headset.set_tracker_target(TRACKER_SL))
+		if(!("Section Sergeant" in cycled_headset.tracking_options))
 			continue
+
+		cycled_headset.locate_setting = cycled_headset.tracking_options["Section Sergeant"]
 
 /datum/squad/proc/unassign_ft_leader(fireteam, clear_group_id, upd_ui = TRUE)
 	if(!fireteam_leaders[fireteam])
@@ -1251,7 +1056,7 @@
 		reassign_ft_tracker_group(fireteam, H.assigned_fireteam, tracking_id) //transfer whole FT to SL group
 		update_fireteam(fireteam)
 	if(!H.stat)
-		to_chat(H, FONT_SIZE_HUGE(SPAN_BLUE("You were unassigned as [fireteam] [get_role_label(JOB_SQUAD_TEAM_LEADER)].")))
+		to_chat(H, FONT_SIZE_HUGE(SPAN_BLUE("You were unassigned as [fireteam] Team Leader.")))
 
 /datum/squad/proc/reassign_ft_tracker_group(fireteam, old_id, new_id)
 	for(var/mob/living/carbon/human/H in fireteams[fireteam])

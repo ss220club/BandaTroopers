@@ -244,14 +244,7 @@
 			highest_priority_job = job
 			highest_priority = job_preference_list[job]
 
-	var/preview_role_title = GLOB.RoleAuthority?.get_active_role_title_for_preference_bucket(highest_priority_job) || highest_priority_job // SS220 EDIT: preview resolves canonical bucket to the active ship-mode role title
-	// SS220 EDIT: modular preview routing
-	var/modular_preview_preset = GLOB.RoleAuthority?.get_modular_job_pref_to_gear_preset(preview_role_title)
-	if(modular_preview_preset)
-		return modular_preview_preset
-	// SS220 EDIT - END
-
-	switch(preview_role_title)
+	switch(highest_priority_job)
 //USCM Section
 		if(JOB_SQUAD_MARINE)
 			return /datum/equipment_preset/uscm/private_equipped
@@ -358,9 +351,5 @@
 	return /datum/equipment_preset/uscm/private_equipped
 
 /datum/preferences/proc/clear_equipment()
-	if(!preview_dummy)
-		return
-
-	for(var/obj/item/I in preview_dummy.contents.Copy())
-		preview_dummy.temp_drop_inv_item(I, TRUE)
+	for(var/obj/item/I in preview_dummy)
 		qdel(I)

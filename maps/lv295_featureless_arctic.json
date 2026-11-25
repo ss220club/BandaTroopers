@@ -1,7 +1,0 @@
-{
-	"map_name": "LV-295 Featureless Arctic",
-	"map_path": "map_files/LV295_Featureless_Arctic",
-	"map_file": "LV295_Featureless_Arctic.dmm",
-    "weather_holder": "/datum/weather_ss_map_holder/lv295_blacksite",
-    "camouflage": "snow"
-}

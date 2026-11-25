@@ -111,9 +111,6 @@
 				if(id)
 					var/paygrade = get_paygrades(id.paygrade, FALSE, human_user.gender)
 					signed = "[paygrade] [id.registered_name]"
-				if(!human_user.matches_faction_announcement_target(announcement_faction, FALSE)) // SS220 EDIT: command tablets follow the human-owned faction-routing contract
-					to_chat(user, SPAN_DANGER("Access denied."))
-					return FALSE
 
 			marine_announcement(input, announcement_title, faction_to_display = announcement_faction, add_PMCs = add_pmcs, signature = signed)
 			message_admins("[key_name(user)] has made a command announcement.")
@@ -201,17 +198,3 @@
 	announcement_faction = FACTION_TWE
 	req_access = list(ACCESS_TWE_LEADERSHIP)
 	minimap_type = MINIMAP_FLAG_TWE
-
-// SS220 EDIT - START: HALO Minimap Fix - UNSC Field Officer Tablet
-/obj/item/device/cotablet/unsc
-
-	desc = "A special device used by field UNSC Officers."
-
-	tablet_name = "UNSC Field Officer's Tablet"
-
-	announcement_title = UNSC_COMMAND_ANNOUNCE
-	announcement_faction = FACTION_LIST_UNSC
-	req_access = null
-
-	minimap_type = MINIMAP_FLAG_UNSC
-// SS220 EDIT - END

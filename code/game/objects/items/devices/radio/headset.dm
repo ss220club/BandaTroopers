@@ -22,8 +22,8 @@
 
 	var/list/inbuilt_tracking_options = list(
 		"Platoon Commander" = TRACKER_PLTCO,
-		"Squad Leader" = TRACKER_SL, // SS220 EDIT: marine lead tracker label follows runtime squad contract
-		"Group Leader" = TRACKER_FTL, // SS220 EDIT: marine sublead tracker label follows runtime squad contract
+		"Section Sergeant" = TRACKER_SL,
+		"Squad Leader" = TRACKER_FTL,
 		"Landing Zone" = TRACKER_LZ
 	)
 	var/list/tracking_options = list()
@@ -75,15 +75,12 @@
 	if(SQUAD_MARINE_1 == default_freq && SQUAD_MARINE_1 != GLOB.main_platoon_name)
 		rename_platoon(null, GLOB.main_platoon_name, SQUAD_MARINE_1)
 
-	var/datum/squad_name_manager/squad_name_manager = GLOB.squad_name_manager
 	for(var/static_squad_name in list(SQUAD_MARINE_1, SQUAD_MARINE_2, SQUAD_MARINE_3, SQUAD_MARINE_4)) // SS220 EDIT
-		var/runtime_squad_name = squad_name_manager ? squad_name_manager.get_runtime_name(static_squad_name) : static_squad_name
+		var/runtime_squad_name = squad_name_get_runtime(static_squad_name)
 		if(!isnull(channels[static_squad_name]) && static_squad_name != runtime_squad_name)
 			var/channel_state = channels[static_squad_name]
 			channels -= static_squad_name
 			channels[runtime_squad_name] = channel_state
-
-	refresh_managed_squad_headset_label()
 
 /obj/item/device/radio/headset/proc/rename_platoon(datum/source, new_name, old_name)
 	SIGNAL_HANDLER
@@ -94,70 +91,6 @@
 	SIGNAL_HANDLER
 
 	rename_platoon(source, new_name, old_name)
-	var/datum/squad_name_manager/squad_name_manager = GLOB.squad_name_manager
-	var/static_squad_name = squad_name_manager ? squad_name_manager.get_static_name_for_squad(target_squad) : target_squad?.name
-	if(static_squad_name == get_managed_squad_headset_static_name())
-		refresh_managed_squad_headset_label(new_name)
-
-/obj/item/device/radio/headset/proc/get_managed_squad_headset_static_name()
-	if(istype(src, /obj/item/device/radio/headset/almayer/marine/alpha))
-		return SQUAD_MARINE_1
-	if(istype(src, /obj/item/device/radio/headset/almayer/marine/bravo))
-		return SQUAD_MARINE_2
-	if(istype(src, /obj/item/device/radio/headset/almayer/marine/charlie))
-		return SQUAD_MARINE_3
-	if(istype(src, /obj/item/device/radio/headset/almayer/marine/delta))
-		return SQUAD_MARINE_4
-	return null
-
-/obj/item/device/radio/headset/proc/get_managed_squad_headset_icon_state(static_squad_name)
-	switch(static_squad_name)
-		if(SQUAD_MARINE_1)
-			return "alpha_headset"
-		if(SQUAD_MARINE_2)
-			return "bravo_headset"
-		if(SQUAD_MARINE_3)
-			return "charlie_headset"
-		if(SQUAD_MARINE_4)
-			return "delta_headset"
-	return icon_state
-
-/obj/item/device/radio/headset/proc/refresh_managed_squad_headset_label(runtime_name = null)
-	var/static_squad_name = get_managed_squad_headset_static_name()
-	if(!static_squad_name)
-		return
-
-	if(!runtime_name)
-		var/datum/squad_name_manager/squad_name_manager = GLOB.squad_name_manager
-		runtime_name = squad_name_manager ? squad_name_manager.get_runtime_name(static_squad_name) : static_squad_name
-	if(!runtime_name)
-		runtime_name = static_squad_name
-
-	var/runtime_name_lower = lowertext(runtime_name)
-	icon_state = get_managed_squad_headset_icon_state(static_squad_name)
-
-	if(istype(src, /obj/item/device/radio/headset/almayer/marine/alpha/lead) || istype(src, /obj/item/device/radio/headset/almayer/marine/bravo/lead) || istype(src, /obj/item/device/radio/headset/almayer/marine/charlie/lead) || istype(src, /obj/item/device/radio/headset/almayer/marine/delta/lead))
-		name = "marine [runtime_name_lower] leader radio headset"
-		desc = "This is used by the marine [runtime_name] squad leader. Channels are as follows: :v - marine command, :j - JTAC. When worn, grants access to Squad Leader tracker. Click tracker with empty hand to open Squad Info window."
-		return
-
-	if(istype(src, /obj/item/device/radio/headset/almayer/marine/alpha/tl) || istype(src, /obj/item/device/radio/headset/almayer/marine/bravo/tl) || istype(src, /obj/item/device/radio/headset/almayer/marine/charlie/tl) || istype(src, /obj/item/device/radio/headset/almayer/marine/delta/tl))
-		name = "marine [runtime_name_lower] group leader radio headset"
-		desc = "This is used by the marine [runtime_name] group leader. Channels are as follows: :u - requisitions, :j - JTAC. When worn, grants access to Squad Leader tracker. Click tracker with empty hand to open Squad Info window."
-		return
-
-	if(istype(src, /obj/item/device/radio/headset/almayer/marine/alpha/engi) || istype(src, /obj/item/device/radio/headset/almayer/marine/bravo/engi) || istype(src, /obj/item/device/radio/headset/almayer/marine/charlie/engi) || istype(src, /obj/item/device/radio/headset/almayer/marine/delta/engi))
-		name = "marine [runtime_name_lower] engineer radio headset"
-		desc = "This is used by the marine [runtime_name] combat engineers. To access the engineering channel, use :n. When worn, grants access to Squad Leader tracker. Click tracker with empty hand to open Squad Info window."
-		return
-
-	if(istype(src, /obj/item/device/radio/headset/almayer/marine/alpha/med) || istype(src, /obj/item/device/radio/headset/almayer/marine/bravo/med) || istype(src, /obj/item/device/radio/headset/almayer/marine/charlie/med) || istype(src, /obj/item/device/radio/headset/almayer/marine/delta/med))
-		name = "marine [runtime_name_lower] corpsman radio headset"
-		desc = "This is used by the marine [runtime_name] combat medics. To access the medical channel, use :m. When worn, grants access to Squad Leader tracker. Click tracker with empty hand to open Squad Info window."
-		return
-
-	name = "marine [runtime_name_lower] radio headset"
-	desc = "This is used by [runtime_name] squad members. When worn, grants access to Squad Leader tracker. Click tracker with empty hand to open Squad Info window."
 
 /obj/item/device/radio/headset/Destroy()
 	wearer = null
@@ -340,8 +273,6 @@
 		if(headset_hud_on)
 			for(var/type in hud_type)
 				var/datum/mob_hud/H = GLOB.huds[type]
-				if(!H)
-					continue
 				H.add_hud_to(user, src)
 			//squad leader locator is no longer invisible on our player HUD.
 			if(user.mind && (user.assigned_squad || misc_tracking) && user.hud_used && user.hud_used.locate_leader)
@@ -362,8 +293,6 @@
 	if(istype(user) && user.has_item_in_ears(src)) //dropped() is called before the inventory reference is update.
 		for(var/type in hud_type)
 			var/datum/mob_hud/H = GLOB.huds[type]
-			if(!H)
-				continue
 			H.remove_hud_from(user, src)
 		//squad leader locator is invisible again
 		if(user.hud_used && user.hud_used.locate_leader)
@@ -389,8 +318,7 @@
 	else
 		for(var/type in hud_type)
 			var/datum/mob_hud/H = GLOB.huds[type]
-			if(H)
-				H.add_hud_to(usr, src)
+			H.add_hud_to(usr, src)
 
 /obj/item/device/radio/headset/proc/toggle_squadhud()
 	set name = "Toggle Headset HUD"
@@ -405,8 +333,6 @@
 		if(user.has_item_in_ears(src)) //worn
 			for(var/type in hud_type)
 				var/datum/mob_hud/H = GLOB.huds[type]
-				if(!H)
-					continue
 				if(headset_hud_on)
 					H.add_hud_to(usr, src)
 					if(user.mind && (misc_tracking || user.assigned_squad) && user.hud_used?.locate_leader)
@@ -433,18 +359,6 @@
 		return
 
 	handle_switching_tracker_target(usr)
-
-/obj/item/device/radio/headset/proc/has_tracker_target(tracker_id)
-	for(var/tracking_label in tracking_options)
-		if(tracking_options[tracking_label] == tracker_id)
-			return TRUE
-	return FALSE
-
-/obj/item/device/radio/headset/proc/set_tracker_target(tracker_id)
-	if(!has_tracker_target(tracker_id))
-		return FALSE
-	locate_setting = tracker_id
-	return TRUE
 
 /obj/item/device/radio/headset/proc/handle_switching_tracker_target(mob/living/carbon/human/user)
 	var/new_track = tgui_input_list(user, "Choose a new tracking target.", "Tracking Selection", tracking_options)
@@ -483,12 +397,6 @@
 			marker_flags = MINIMAP_FLAG_CLF
 		else if(hud_type == MOB_HUD_FACTION_FIL)
 			marker_flags = MINIMAP_FLAG_CLF
-		// SS220 EDIT - START: HALO Minimap Fix - UNSC and Covenant minimap tracking
-		else if(hud_type == MOB_HUD_FACTION_UNSC)
-			marker_flags = MINIMAP_FLAG_UNSC
-		else if(hud_type == MOB_HUD_FACTION_COVENANT)
-			marker_flags = MINIMAP_FLAG_COVENANT
-		// SS220 EDIT - END
 
 	if(wearer.undefibbable)
 		set_undefibbable_on_minimap(z_level, marker_flags)
@@ -542,10 +450,12 @@
 /obj/item/device/radio/headset/almayer/equipped(mob/living/carbon/human/user, slot)
 	. = ..()
 
-	if((user == user.assigned_squad?.fireteam_leaders["SQ1"] || user == user.assigned_squad?.fireteam_leaders["SQ2"]) && set_tracker_target(TRACKER_SL))
+	if((user == user.assigned_squad?.fireteam_leaders["SQ1"] || user == user.assigned_squad?.fireteam_leaders["SQ2"]) && ("Section Sergeant" in tracking_options))
+		locate_setting = tracking_options["Section Sergeant"]
 		return
 
-	if(((user in user.assigned_squad?.fireteams["SQ1"]) || (user in user.assigned_squad?.fireteams["SQ2"])) && set_tracker_target(TRACKER_FTL))
+	if(((user in user.assigned_squad?.fireteams["SQ1"]) || (user in user.assigned_squad?.fireteams["SQ2"])) && ("Squad Leader" in tracking_options))
+		locate_setting = tracking_options["Squad Leader"]
 		return
 
 /obj/item/device/radio/headset/almayer/verb/give_medal_recommendation()
@@ -744,8 +654,8 @@
 
 	inbuilt_tracking_options = list(
 		"Platoon Commander" = TRACKER_PLTCO,
-		"A-Squad Leader" = TRACKER_ASL, // SS220 EDIT: synth tracker labels match runtime squad contract
-		"B-Squad Leader" = TRACKER_BSL, // SS220 EDIT: synth tracker labels match runtime squad contract
+		"A-Section Sergeant" = TRACKER_ASL,
+		"B-Section Sergeant" = TRACKER_BSL,
 		"Landing Zone" = TRACKER_LZ
 	)
 
@@ -778,22 +688,8 @@
 /obj/item/device/radio/headset/almayer/marine/solardevils/seclead
 	initial_keys = list(/obj/item/device/encryptionkey/squadlead)
 
-	inbuilt_tracking_options = list(
-		"Platoon Commander" = TRACKER_PLTCO,
-		"A-Section Sergeant" = TRACKER_ASL,
-		"B-Section Sergeant" = TRACKER_BSL,
-		"Landing Zone" = TRACKER_LZ
-	)
-
 /obj/item/device/radio/headset/almayer/marine/solardevils/pltco
 	initial_keys = list(/obj/item/device/encryptionkey/mcom/alt/squads, /obj/item/device/encryptionkey/squadlead) // SS220 EDIT - squads
-
-	inbuilt_tracking_options = list(
-		"Platoon Commander" = TRACKER_PLTCO,
-		"A-Section Sergeant" = TRACKER_ASL,
-		"B-Section Sergeant" = TRACKER_BSL,
-		"Landing Zone" = TRACKER_LZ
-	)
 
 /obj/item/device/radio/headset/almayer/marine/solardevils/forecon
 	name = "USCM SOF headset"
@@ -831,11 +727,6 @@
 		"Section/Team Leader" = TRACKER_FTL,
 	)
 	locate_setting = TRACKER_RMCSL
-
-/obj/item/device/radio/headset/almayer/marine/solardevils/rmc/hq
-	name = "Royal Marine Commando command headset"
-	desc = "A special headset used by the commanders of the TWE's elite Royal Marine Commandos."
-	initial_keys = list(/obj/item/device/encryptionkey/command)
 
 /obj/item/device/radio/headset/almayer/marine/solardevils/foxtrot
 	frequency = CRYO_FREQ
@@ -936,8 +827,8 @@
 	volume = RADIO_VOLUME_CRITICAL
 
 /obj/item/device/radio/headset/almayer/marine/alpha/tl
-	name = "marine alpha group leader radio headset"
-	desc = "This is used by the marine Alpha group leader. Channels are as follows: :u - requisitions, :j - JTAC. When worn, grants access to Squad Leader tracker. Click tracker with empty hand to open Squad Info window."
+	name = "marine alpha team leader radio headset"
+	desc = "This is used by the marine Alpha team leader. Channels are as follows: :u - requisitions, :j - JTAC. When worn, grants access to Squad Leader tracker. Click tracker with empty hand to open Squad Info window."
 	initial_keys = list(/obj/item/device/encryptionkey/public, /obj/item/device/encryptionkey/jtac)
 	volume = RADIO_VOLUME_RAISED
 
@@ -965,8 +856,8 @@
 	volume = RADIO_VOLUME_CRITICAL
 
 /obj/item/device/radio/headset/almayer/marine/bravo/tl
-	name = "marine bravo group leader radio headset"
-	desc = "This is used by the marine Bravo group leader. Channels are as follows: :u - requisitions, :j - JTAC. When worn, grants access to Squad Leader tracker. Click tracker with empty hand to open Squad Info window."
+	name = "marine bravo team leader radio headset"
+	desc = "This is used by the marine Bravo team leader. Channels are as follows: :u - requisitions, :j - JTAC. When worn, grants access to Squad Leader tracker. Click tracker with empty hand to open Squad Info window."
 	initial_keys = list(/obj/item/device/encryptionkey/public, /obj/item/device/encryptionkey/jtac)
 	volume = RADIO_VOLUME_RAISED
 
@@ -994,8 +885,8 @@
 	volume = RADIO_VOLUME_CRITICAL
 
 /obj/item/device/radio/headset/almayer/marine/charlie/tl
-	name = "marine charlie group leader radio headset"
-	desc = "This is used by the marine Charlie group leader. Channels are as follows: :u - requisitions, :j - JTAC. When worn, grants access to Squad Leader tracker. Click tracker with empty hand to open Squad Info window."
+	name = "marine charlie team leader radio headset"
+	desc = "This is used by the marine Charlie team leader. Channels are as follows: :u - requisitions, :j - JTAC. When worn, grants access to Squad Leader tracker. Click tracker with empty hand to open Squad Info window."
 	initial_keys = list(/obj/item/device/encryptionkey/public, /obj/item/device/encryptionkey/jtac)
 	volume = RADIO_VOLUME_RAISED
 
@@ -1023,8 +914,8 @@
 	volume = RADIO_VOLUME_CRITICAL
 
 /obj/item/device/radio/headset/almayer/marine/delta/tl
-	name = "marine delta group leader radio headset"
-	desc = "This is used by the marine Delta group leader. Channels are as follows: :u - requisitions, :j - JTAC. When worn, grants access to Squad Leader tracker. Click tracker with empty hand to open Squad Info window."
+	name = "marine delta team leader radio headset"
+	desc = "This is used by the marine Delta team leader. Channels are as follows: :u - requisitions, :j - JTAC. When worn, grants access to Squad Leader tracker. Click tracker with empty hand to open Squad Info window."
 	initial_keys = list(/obj/item/device/encryptionkey/public, /obj/item/device/encryptionkey/jtac)
 	volume = RADIO_VOLUME_RAISED
 
@@ -1052,8 +943,8 @@
 	volume = RADIO_VOLUME_CRITICAL
 
 /obj/item/device/radio/headset/almayer/marine/echo/tl
-	name = "marine echo group leader radio headset"
-	desc = "This is used by the marine Echo group leader. Channels are as follows: :u - requisitions, :j - JTAC. When worn, grants access to Squad Leader tracker. Click tracker with empty hand to open Squad Info window."
+	name = "marine echo team leader radio headset"
+	desc = "This is used by the marine Echo team leader. Channels are as follows: :u - requisitions, :j - JTAC. When worn, grants access to Squad Leader tracker. Click tracker with empty hand to open Squad Info window."
 	initial_keys = list(/obj/item/device/encryptionkey/public, /obj/item/device/encryptionkey/jtac)
 	volume = RADIO_VOLUME_RAISED
 
@@ -1082,8 +973,8 @@
 	volume = RADIO_VOLUME_CRITICAL
 
 /obj/item/device/radio/headset/almayer/marine/cryo/tl
-	name = "marine foxtrot group leader radio headset"
-	desc = "This is used by the marine Foxtrot group leader. Channels are as follows: :u - requisitions, :j - JTAC. When worn, grants access to Squad Leader tracker. Click tracker with empty hand to open Squad Info window."
+	name = "marine foxtrot team leader radio headset"
+	desc = "This is used by the marine Foxtrot team leader. Channels are as follows: :u - requisitions, :j - JTAC. When worn, grants access to Squad Leader tracker. Click tracker with empty hand to open Squad Info window."
 	initial_keys = list(/obj/item/device/encryptionkey/public, /obj/item/device/encryptionkey/jtac)
 	volume = RADIO_VOLUME_RAISED
 
@@ -1113,28 +1004,20 @@
 	var/mob/living/carbon/human/H = loc
 	if(istype(H, /mob/living/carbon/human))
 		if(H.assigned_squad)
-			var/runtime_squad_name = H.assigned_squad.name
-			var/datum/squad_name_manager/squad_name_manager = GLOB.squad_name_manager
-			var/static_squad_name = squad_name_manager ? squad_name_manager.get_static_name(runtime_squad_name) : runtime_squad_name
-			switch(static_squad_name)
-				if(SQUAD_MARINE_1)
-					name = "[runtime_squad_name] radio headset"
-					desc = "This is used by [runtime_squad_name] squad members."
-					icon_state = "alpha_headset"
-					frequency = ALPHA_FREQ
+			switch(H.assigned_squad.name)
 				if(SQUAD_MARINE_2)
-					name = "[runtime_squad_name] radio headset"
-					desc = "This is used by [runtime_squad_name] squad members."
+					name = "[SQUAD_MARINE_2] radio headset"
+					desc = "This is used by [SQUAD_MARINE_2] squad members."
 					icon_state = "bravo_headset"
 					frequency = BRAVO_FREQ
 				if(SQUAD_MARINE_3)
-					name = "[runtime_squad_name] radio headset"
-					desc = "This is used by [runtime_squad_name] squad members."
+					name = "[SQUAD_MARINE_3] radio headset"
+					desc = "This is used by [SQUAD_MARINE_3] squad members."
 					icon_state = "charlie_headset"
 					frequency = CHARLIE_FREQ
 				if(SQUAD_MARINE_4)
-					name = "[runtime_squad_name] radio headset"
-					desc = "This is used by [runtime_squad_name] squad members."
+					name = "[SQUAD_MARINE_4] radio headset"
+					desc = "This is used by [SQUAD_MARINE_4] squad members."
 					icon_state = "delta_headset"
 					frequency = DELTA_FREQ
 				if(SQUAD_MARINE_5)
@@ -1145,6 +1028,12 @@
 					name = "[SQUAD_MARINE_CRYO] radio headset"
 					desc = "This is used by [SQUAD_MARINE_CRYO] squad members."
 					frequency = CRYO_FREQ
+
+			if(H.assigned_squad.name == GLOB.main_platoon_name)
+				name = "[GLOB.main_platoon_name] radio headset"
+				desc = "This is used by [GLOB.main_platoon_name] squad members."
+				icon_state = "alpha_headset"
+				frequency = ALPHA_FREQ
 
 			switch(GET_DEFAULT_ROLE(H.job))
 				if(JOB_SQUAD_LEADER)
@@ -1158,7 +1047,7 @@
 					name = "marine combat technician " + name
 					keys += new /obj/item/device/encryptionkey/engi(src)
 				if(JOB_SQUAD_TEAM_LEADER)
-					name = "marine group leader " + name
+					name = "marine fireteam leader " + name
 					keys += new /obj/item/device/encryptionkey/jtac(src)
 				else
 					name = "marine " + name
@@ -1251,7 +1140,6 @@
 	inbuilt_tracking_options = list(
 		"Overwatch" = TRACKER_PLTCO,
 		"AZURE 15 Operation Leader" = TRACKER_PSL,
-		"VIRIDIAN 22 Operation Leader" = TRACKER_P2SL,
 		"AZURE 16 Strike Operation Leader" = TRACKER_PSSL,
 		"Landing Zone" = TRACKER_LZ
 	)
@@ -1262,14 +1150,6 @@
 	item_state = "rmc_headset"
 	desc = "A special headset & HUD unit used to PMC Overwatch. Channels are as follows: #p - general, #y - WY,  #z - command, #f - medical, #e - engineering, #o - JTAC."
 	initial_keys = list(/obj/item/device/encryptionkey/pmc/command)
-
-	inbuilt_tracking_options = list(
-		"Overwatch" = TRACKER_PLTCO,
-		"AZURE 15 Operation Leader" = TRACKER_PSL,
-		"VIRIDIAN 22 Operation Leader" = TRACKER_P2SL,
-		"AZURE 16 Strike Operation Leader" = TRACKER_PSSL,
-		"Landing Zone" = TRACKER_LZ
-	)
 
 /obj/item/device/radio/headset/distress/cbrn
 	name = "\improper CBRN headset"

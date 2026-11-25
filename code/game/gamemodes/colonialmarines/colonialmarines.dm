@@ -31,8 +31,7 @@
 	to_chat_spaced(world, type = MESSAGE_TYPE_SYSTEM, html = SPAN_ROUNDHEADER("The current map is - [SSmapping.configs[GROUND_MAP].map_name]!"))
 
 /datum/game_mode/colonialmarines/get_roles_list()
-	// return GLOB.ROLES_DISTRESS_SIGNAL
-	return GLOB.RoleAuthority?.get_main_ship_distress_roles() || GLOB.ROLES_DISTRESS_SIGNAL // SS220 EDIT: ship-side distress roster resolves through modular platoon helpers when RoleAuthority is available
+	return GLOB.ROLES_DISTRESS_SIGNAL
 
 ////////////////////////////////////////////////////////////////////////////////////////
 //Temporary, until we sort this out properly.
@@ -80,12 +79,6 @@
 	QDEL_LIST(GLOB.hunter_secondaries)
 	QDEL_LIST(GLOB.crap_items)
 	QDEL_LIST(GLOB.good_items)
-	var/datum/authority/branch/role/role_authority = GLOB.RoleAuthority
-	if(role_authority) // SS220 EDIT: ship-side roster and squad family are selected through modular platoon helpers
-		role_authority.sync_pending_same_ship_platoon_for_round_start() // SS220 EDIT: Start Round on the already loaded ship must still apply same-map platoon overrides from next_ship.json
-		role_mappings = role_authority.get_main_ship_role_mappings()
-		role_authority.handle_main_ship_mode_changed()
-		role_authority.filter_role_authority_squads_to_types(role_authority.get_main_ship_primary_family_types(), TRUE)
 
 	// Spawn gamemode-specific map items
 	if(SSmapping.configs[GROUND_MAP].map_item_type)
@@ -127,7 +120,7 @@
 	if(SSmapping.configs[GROUND_MAP].environment_traits[ZTRAIT_BASIC_RT])
 		flags_round_type |= MODE_BASIC_RT
 
-	addtimer(CALLBACK(src, PROC_REF(voyager_online)), 5 SECONDS) // SS220 EDIT: HALO upstream PR #164 Titan→Voyager rename
+	addtimer(CALLBACK(src, PROC_REF(titan_online)), 5 SECONDS)
 	addtimer(CALLBACK(src, PROC_REF(map_announcement)), 40 SECONDS)
 	//addtimer(CALLBACK(src, PROC_REF(start_lz_hazards)), LZ_HAZARD_START)
 
@@ -389,11 +382,6 @@
 	addtimer(CALLBACK(src, PROC_REF(intro_sequence)), DROPSHIP_DROP_MSG_DELAY)
 	add_current_round_status_to_end_results("First Drop")
 
-// SS220 EDIT - START - HALO upstream PR #155 ODST Drop Pod Intro Blurb
-/datum/game_mode/colonialmarines/pod_first_drop(/obj/structure/halo_droppod)
-	addtimer(CALLBACK(src, PROC_REF(intro_sequence)), DROPSHIP_DROP_MSG_DELAY)
-	add_current_round_status_to_end_results("First Drop")
-// SS220 EDIT - END
 /datum/game_mode/colonialmarines/proc/intro_sequence()
 	for(var/mob/living/carbon/human/human as anything in GLOB.alive_human_list)
 		if(human.z != ZTRAIT_GROUND)
@@ -412,13 +400,6 @@
 					human.play_screen_text("<span class='maptext' style=text-align:left valign='top'><u>[uppertext(GLOB.round_statistics.round_name)]</u></span><br>" + "[SSmapping.configs[GROUND_MAP].map_name]<br>" + "[worldtime2text("hh:mm")], [time2text(REALTIMEOFDAY, "DD-MMM-[GLOB.game_year]")]<br>" + "Azure-15<br>" + "[human.job], [human]<br>", /atom/movable/screen/text/screen_text/picture/azure) // SS220 FONTS FIX
 				if(FACTION_TWE)
 					human.play_screen_text("<span class='maptext' style=text-align:left valign='top'><u>[uppertext(GLOB.round_statistics.round_name)]</u></span><br>" + "[SSmapping.configs[GROUND_MAP].map_name]<br>" + "[worldtime2text("hh:mm")], [time2text(REALTIMEOFDAY, "DD-MMM-[GLOB.game_year]")]<br>" + "Gamma Troop<br>" + "[human.job], [human]<br>", /atom/movable/screen/text/screen_text/picture/gamma_troop) // SS220 FONTS FIX
-				if(FACTION_UNSC) // SS220 EDIT: HALO UNSC intro branch
-					// SS220 EDIT - START: platoon label and art now come from the active ship display profile
-					var/list/ship_profile = GLOB.RoleAuthority?.get_main_ship_display_profile()
-					var/set_squad = ship_profile ? ship_profile["label"] : ""
-					var/intro_picture = ship_profile ? ship_profile["intro_picture"] : /atom/movable/screen/text/screen_text/picture/dark_was_the_night
-					human.play_screen_text("<span class='maptext' style=text-align:left valign='top'><u>[uppertext(GLOB.round_statistics.round_name)]</u></span><br>" + "[SSmapping.configs[GROUND_MAP].map_name]<br>" + "[worldtime2text("hh:mm")], [time2text(REALTIMEOFDAY, "DD-MMM-[GLOB.game_year]")]<br>" + "[set_squad]<br>" + "[human.job], [human]<br>", intro_picture)
-					// SS220 EDIT - END
 			var/admin_names
 			for(var/client/admin in GLOB.admins)
 				admin_names += "[admin.ckey]<br>"
@@ -575,10 +556,6 @@
 
 /datum/game_mode/colonialmarines/proc/add_current_round_status_to_end_results(special_round_status as text)
 	var/players = GLOB.clients
-	var/datum/authority/branch/role/role_authority = GLOB.RoleAuthority
-	var/list/active_marine_roles = role_authority ? role_authority.get_marine_equivalent_role_titles(TRUE) : GLOB.ROLES_MARINES
-	var/list/active_auxiliary_roles = role_authority ? role_authority.get_non_marine_shipside_role_titles(TRUE) : (GLOB.ROLES_USCM - GLOB.ROLES_MARINES)
-	var/main_ship_faction = role_authority?.get_main_ship_faction() || FACTION_MARINE
 	var/list/counted_humans = list(
 		"Squad Marines" = list(),
 		"Auxiliary Marines" = list(),
@@ -586,9 +563,9 @@
 	)
 
 	//organize our jobs in a readable and standard way
-	for(var/job in active_marine_roles)
+	for(var/job in GLOB.ROLES_MARINES)
 		counted_humans["Squad Marines"][job] = 0
-	for(var/job in active_auxiliary_roles)
+	for(var/job in GLOB.ROLES_USCM - GLOB.ROLES_MARINES)
 		counted_humans["Auxiliary Marines"][job] = 0
 	for(var/job in GLOB.ROLES_SPECIAL)
 		counted_humans["Non-Standard Humans"][job] = 0
@@ -608,8 +585,8 @@
 	for(var/client/player_client in players)
 		if(player_client.mob && player_client.mob.stat != DEAD)
 			if(ishuman(player_client.mob))
-				if(player_client.mob.faction == main_ship_faction)
-					if(role_authority ? role_authority.is_marine_equivalent_role(player_client.mob.job, TRUE) : (player_client.mob.job in GLOB.ROLES_MARINES))
+				if(player_client.mob.faction == FACTION_MARINE)
+					if(player_client.mob.job in (GLOB.ROLES_MARINES))
 						counted_humans["Squad Marines"][player_client.mob.job]++
 					else
 						counted_humans["Auxiliary Marines"][player_client.mob.job]++

@@ -32,66 +32,6 @@ export const GameMasterFireSupportMenu = (props, context) => {
             </Stack.Item>
           </Stack>
 
-          <Collapsible content="Covenant">
-            {data.covenant_ordnance_options.map((ordnance, i) => (
-              <Button
-                selected={data.selected_ordnance === ordnance}
-                key={i}
-                width={'140px'}
-                onClick={() => {
-                  act('set_selected_ordnance', { ordnance });
-                }}
-              >
-                {ordnance}
-              </Button>
-            ))}
-          </Collapsible>
-
-          <Collapsible content="Glassing Beams">
-            {data.glassing_beam_options.map((ordnance, i) => (
-              <Button
-                selected={data.selected_ordnance === ordnance}
-                key={i}
-                width={'140px'}
-                onClick={() => {
-                  act('set_selected_ordnance', { ordnance });
-                }}
-              >
-                {ordnance}
-              </Button>
-            ))}
-          </Collapsible>
-
-          <Collapsible content="UNSC">
-            {data.unsc_ordnance_options.map((ordnance, i) => (
-              <Button
-                selected={data.selected_ordnance === ordnance}
-                key={i}
-                width={'140px'}
-                onClick={() => {
-                  act('set_selected_ordnance', { ordnance });
-                }}
-              >
-                {ordnance}
-              </Button>
-            ))}
-          </Collapsible>
-
-          <Collapsible content="UNSC - Naval">
-            {data.naval_ordnance_options.map((ordnance, i) => (
-              <Button
-                selected={data.selected_ordnance === ordnance}
-                key={i}
-                width={'140px'}
-                onClick={() => {
-                  act('set_selected_ordnance', { ordnance });
-                }}
-              >
-                {ordnance}
-              </Button>
-            ))}
-          </Collapsible>
-
           <Collapsible content="Missiles">
             {data.missile_ordnance_options.map((ordnance, i) => (
               <Button
@@ -173,38 +113,6 @@ export const GameMasterFireSupportMenu = (props, context) => {
                 selected={data.selected_ordnance === ordnance}
                 key={i}
                 width={'100px'}
-                onClick={() => {
-                  act('set_selected_ordnance', { ordnance });
-                }}
-              >
-                {ordnance}
-              </Button>
-            ))}
-          </Collapsible>
-
-          {(data.custom_ordnance_sections || []).map((section) => (
-            <Collapsible content={section.title} key={section.id}>
-              {(section.options || []).map((ordnance, i) => (
-                <Button
-                  selected={data.selected_ordnance === ordnance}
-                  key={`${section.id}-${i}`}
-                  width={'140px'}
-                  onClick={() => {
-                    act('set_selected_ordnance', { ordnance });
-                  }}
-                >
-                  {ordnance}
-                </Button>
-              ))}
-            </Collapsible>
-          ))}
-
-          <Collapsible content="Flyby Effects">
-            {data.flyby_ordnance_options.map((ordnance, i) => (
-              <Button
-                selected={data.selected_ordnance === ordnance}
-                key={i}
-                width={'120px'}
                 onClick={() => {
                   act('set_selected_ordnance', { ordnance });
                 }}

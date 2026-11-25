@@ -111,21 +111,6 @@ endmap
 map oread_garrison
 endmap
 
-map lv818_featureless_jungle
-endmap
-
-map featureless_space
-endmap
-
-map lv295_featureless_arctic
-endmap
-
-map lv818_featureless_desert
-endmap
-
-map lv522_featureless_barrens
-endmap
-
 map redemption_valley
 endmap
 
@@ -140,39 +125,3 @@ endmap
 
 map derelict_almayer_infested
 endmap
-
-# SS220 EDIT - START: HALO ground map rotation
-map halo_new_irvine
-	default # SS220 EDIT
-endmap
-
-map halo_new_irvine_covenant
-endmap
-
-map oni_shield_base
-endmap
-
-map valorous_chant
-endmap
-
-map 686_regretful_flame
-endmap
-
-map mackay_station
-endmap
-
-map oni_digsite_451
-endmap
-
-map traxus_gamma_zone
-endmap
-
-map jungle_delta
-endmap
-
-map prospector_canyon
-endmap
-
-map arctic_valley
-endmap
-# SS220 EDIT - END

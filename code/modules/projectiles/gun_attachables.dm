@@ -29,7 +29,6 @@ Defined in conflicts.dm of the #defines folder.
 	var/attach_icon //the sprite to show when the attachment is attached when we want it different from the icon_state.
 	var/pixel_shift_x = 16 //Determines the amount of pixels to move the icon state for the overlay.
 	var/pixel_shift_y = 16 //Uses the bottom left corner of the item.
-	var/layer_addition = 0 // SS220 EDIT: allow per-attachment overlay layer tuning for HALO content
 
 	flags_atom =  FPRINT|CONDUCT
 	matter = list("metal" = 100)
@@ -269,7 +268,6 @@ Defined in conflicts.dm of the #defines folder.
 	attach_icon = "suppressor_a"
 	hud_offset_mod = -3
 	gun_traits = list(TRAIT_GUN_SILENCED)
-	var/new_fire_sound = "gun_silenced" // SS220 EDIT: support suppressor-specific silenced shot keys
 
 /obj/item/attachable/suppressor/New()
 	..()
@@ -572,11 +570,6 @@ Defined in conflicts.dm of the #defines folder.
 	..()
 	accuracy_mod = HIT_ACCURACY_MULT_TIER_3
 	scatter_mod = -SCATTER_AMOUNT_TIER_8
-
-/obj/item/attachable/m60barrel/m38 // SS220 EDIT: M38 barrel for Dog War
-	name = "M38 barrel"
-	icon_state = "m38_barrel"
-	hud_offset_mod = -6
 
 /obj/item/attachable/supsniperbarrel
 	name = "suppressed sniper barrel"
@@ -944,26 +937,6 @@ Defined in conflicts.dm of the #defines folder.
 		qdel(src) //Delete da old flashlight
 	else
 		. = ..()
-
-// SS220 EDIT - START: Tactical flashlight and M20A flashlight for Dog War
-/obj/item/attachable/flashlight/tactical
-	name = "tactical flashlight"
-	desc = "Robust and handy tactical flashlight, produced by WiseFire Inc."
-	icon_state = "flashlight_tactical"
-	attach_icon = "flashlight_tactical_a"
-	original_state = "flashlight_tactical"
-	original_attach = "flashlight_tactical_a"
-
-/obj/item/attachable/flashlight/m20a
-	name = "integrated flashlight"
-	desc = "shouldnt be seeing this. . ."
-	icon = 'icons/obj/items/weapons/guns/attachments/under.dmi'
-	icon_state = "m20a_flashlight"
-	slot = "special"
-	attach_icon = "m20a_flashlight_a"
-	original_state = "m20a_flashlight"
-	original_attach = "m20a_flashlight_a"
-// SS220 EDIT - END
 
 /obj/item/attachable/flashlight/grip //Grip Light is here because it is a child object. Having it further down might cause a future coder a headache.
 	name = "underbarrel flashlight grip"
@@ -2959,10 +2932,6 @@ Defined in conflicts.dm of the #defines folder.
 	melee_mod = 15
 	size_mod = 0
 
-/obj/item/attachable/stock/m60/m38 // SS220 EDIT: M38 stock for Dog War
-	name = "M38 stock"
-	icon_state = "m38_stock"
-	attach_icon = "m38_stock"
 
 /obj/item/attachable/stock/ppsh
 	name = "PPSh-17b stock"
@@ -3514,7 +3483,7 @@ Defined in conflicts.dm of the #defines folder.
 	log_game("[key_name_admin(user)] used an underslung grenade launcher.")
 
 
-// SS220 EDIT: CM-PVE PR #182 — canister nades explode immediately and don't leave the barrel of the weapon.
+// canister nades explode immediately and don't leave the barrel of the weapon.
 	if(istype(G, /obj/item/explosive/grenade/high_explosive/airburst/canister))
 		var/obj/item/explosive/grenade/high_explosive/airburst/canister/canister_round = G
 		canister_round.canister_fire(user, target)
@@ -3666,7 +3635,7 @@ Defined in conflicts.dm of the #defines folder.
 	msg_admin_attack("[key_name_admin(user)] fired an underslung grenade launcher [ADMIN_JMP_USER(user)]")
 	log_game("[key_name_admin(user)] used an underslung grenade launcher.")
 
-// SS220 EDIT: CM-PVE PR #182 — canister nades explode immediately and don't leave the barrel of the weapon.
+// canister nades explode immediately and don't leave the barrel of the weapon.
 	if(istype(G, /obj/item/explosive/grenade/high_explosive/airburst/canister))
 		var/obj/item/explosive/grenade/high_explosive/airburst/canister/canister_round = G
 		canister_round.canister_fire(user, target)
@@ -3761,21 +3730,6 @@ Defined in conflicts.dm of the #defines folder.
 	. = ..()
 	current_rounds = 1
 	loaded_grenades = list(new/obj/item/explosive/grenade/high_explosive/impact/upp(src))
-
-// SS220 EDIT: M20 integrated grenade launcher for Dog War
-/obj/item/attachable/attached_gun/grenade/m20a
-	name = "\improper M20 integrated grenade launcher"
-	desc = "Unorthodox design, this single-round grenade launchers was made specifically for use with Type 71 pulse rifles. It can be quickly connected to electronic firing mechanism of the rifle, albeit wiring is prone to failures."
-	icon_state = "m20a"
-	attach_icon = "m20a"
-	caliber = "20mm"
-	current_rounds = 0
-	max_rounds = 3
-	max_range = 14
-	attachment_firing_delay = 5
-	pixel_shift_x = 20
-	pixel_shift_y = 13
-	has_breech = FALSE
 
 //"ammo/flamethrower" is a bullet, but the actual process is handled through fire_attachment, linked through Fire().
 /obj/item/attachable/attached_gun/flamer
@@ -4550,9 +4504,6 @@ Defined in conflicts.dm of the #defines folder.
 	attach_icon = "bipod_m60_a"
 
 	flags_attach_features = ATTACH_ACTIVATION
-
-/obj/item/attachable/bipod/m60/m38 // SS220 EDIT: M38 bipod for Dog War
-	attach_icon = "bipod_m38_a"
 
 /obj/item/attachable/bipod/r81
 	name = "R81M1D bipod"

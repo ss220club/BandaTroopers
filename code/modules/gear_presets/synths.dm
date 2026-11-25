@@ -18,11 +18,11 @@
 	new_human.set_species(SYNTH_GEN_THREE)
 
 /datum/equipment_preset/synth/load_name(mob/living/carbon/human/new_human, randomise)
-	var/final_name = ss220_pick_synth_default_name() // SS220 EDIT: synth fallback names now come from explicit localized data
+	var/final_name = "David"
 	if(new_human.client && new_human.client.prefs)
 		final_name = new_human.client.prefs.synthetic_name
 		if(!final_name || final_name == "Undefined")
-			final_name = ss220_pick_synth_default_name() // SS220 EDIT: synth fallback names now come from explicit localized data
+			final_name = "David"
 	new_human.change_real_name(new_human, final_name)
 
 /datum/equipment_preset/synth/load_skills(mob/living/carbon/human/new_human)
@@ -683,7 +683,10 @@
 	new_human.bubble_icon = "syndibot"
 
 /datum/equipment_preset/synth/working_joe/load_name(mob/living/carbon/human/new_human, randomise)
-	new_human.change_real_name(new_human, ss220_build_working_joe_name(faction)) // SS220 EDIT: synth serial prefixes now come from explicit localized data
+	if(faction == FACTION_UPP)
+		new_human.change_real_name(new_human, "Dzho Automaton №[rand(9)][rand(9)][ascii2text(rand(65, 90))][ascii2text(rand(65, 90))]")
+	else
+		new_human.change_real_name(new_human, "Working Joe #[rand(100)][rand(100)]")
 //*****************************************************************************************************/
 
 /datum/equipment_preset/synth/survivor/cultist_synth
@@ -740,9 +743,13 @@
 
 
 /datum/equipment_preset/synth/survivor/midwife/load_name(mob/living/carbon/human/new_human, randomise)
-	var/final_name = ss220_pick_synth_midwife_prefix() // SS220 EDIT: synth title prefixes now come from explicit localized data
+	var/final_name = "Midwife Joe"
 	if(new_human.client && new_human.client.prefs)
-		final_name = ss220_build_midwife_synth_name(new_human.client.prefs.synthetic_name) // SS220 EDIT: build the displayed midwife title from explicit localized data
+		final_name = new_human.client.prefs.synthetic_name
+		if(!final_name || final_name == "Undefined") //In case they don't have a name set or no prefs, there's a name.
+			final_name = "Midwife Joe"
+		else
+			final_name = "Midwife [new_human.real_name]"
 	new_human.change_real_name(new_human, final_name)
 
 //*****************************************************************************************************/
@@ -890,7 +897,7 @@
 		new_human.equip_to_slot_or_del(new /obj/item/clothing/mask/rebreather/scarf, WEAR_FACE)
 
 /datum/equipment_preset/synth/working_joe/security_android/load_name(mob/living/carbon/human/new_human, randomise)
-	new_human.change_real_name(new_human, ss220_build_security_android_name()) // SS220 EDIT: synth serial prefixes now come from explicit localized data
+	new_human.change_real_name(new_human, "Security Android #[rand(100)][rand(100)]")
 
 /datum/equipment_preset/synth/working_joe/upp/combat
 	name = "UPP Dzho Automaton - Combat"
@@ -933,7 +940,7 @@
 
 
 /datum/equipment_preset/synth/working_joe/upp/combat/load_name(mob/living/carbon/human/new_human, randomise)
-	new_human.change_real_name(new_human, "[ss220_pick_synth_upp_joe_prefix()] #[rand(100)][rand(100)]") // SS220 EDIT: synth serial prefixes now come from explicit localized data
+	new_human.change_real_name(new_human, "Dzho Automaton #[rand(100)][rand(100)]")
 
 /datum/equipment_preset/synth/working_joe/upp/combat/load_race(mob/living/carbon/human/new_human)
 	. = ..()
@@ -1247,42 +1254,3 @@
 	name = "Synthetic - Security Android - Malfunction"
 	faction = FACTION_MALF_SYNTH
 	faction_group = list(FACTION_MALF_SYNTH)
-
-// SS220 EDIT — Hybrid preset (Auriga's Folly PR#1265)
-/datum/equipment_preset/synth/hybrid
-	name = "Xeno-Human Hybrid"
-	flags = EQUIPMENT_PRESET_EXTRA
-	faction = FACTION_COLONIST
-	assignment = JOB_COLONIST
-	rank = JOB_COLONIST
-	skills = /datum/skills/infiltrator_synthetic
-	idtype = /obj/item/card/id/lanyard
-	languages = list(LANGUAGE_ENGLISH, LANGUAGE_JAPANESE, LANGUAGE_SPANISH, LANGUAGE_XENOMORPH)
-	paygrades = list(PAY_SHORT_CIV = JOB_PLAYTIME_TIER_0)
-
-/datum/equipment_preset/synth/hybrid/New()
-	. = ..()
-	access = get_access(ACCESS_LIST_GLOBAL)
-
-/datum/equipment_preset/synth/hybrid/load_race(mob/living/carbon/human/new_human)
-	new_human.set_species("Hybrid")
-	new_human.h_style = pick("Undercut, Top", "CIA", "Mulder", "Pixie Cut Left", "Pixie Cut Right", "Scully", "Pvt. Redding", "Bun", "Short Bangs")
-
-/datum/equipment_preset/synth/hybrid/load_skills(mob/living/carbon/human/new_human)
-	new_human.set_skills(/datum/skills/infiltrator_synthetic)
-	new_human.allow_gun_usage = TRUE
-
-/datum/equipment_preset/synth/hybrid/load_gear(mob/living/carbon/human/new_human)
-	add_random_synth_infiltrator_equipment(new_human)
-	new_human.equip_to_slot_or_del(new /obj/item/storage/backpack/satchel(new_human), WEAR_BACK)
-	new_human.equip_to_slot_or_del(new /obj/item/device/radio/headset(new_human), WEAR_L_EAR)
-	new_human.equip_to_slot_or_del(new /obj/item/storage/pouch/first_responder(new_human), WEAR_R_STORE)
-	new_human.equip_to_slot_or_del(new /obj/item/stack/medical/advanced/bruise_pack/predator(new_human), WEAR_IN_R_STORE)
-	new_human.equip_to_slot_or_del(new /obj/item/stack/medical/advanced/bruise_pack/predator(new_human), WEAR_IN_R_STORE)
-	new_human.equip_to_slot_or_del(new /obj/item/stack/medical/advanced/ointment/predator(new_human), WEAR_IN_R_STORE)
-	new_human.equip_to_slot_or_del(new /obj/item/stack/medical/splint/nano(new_human), WEAR_IN_R_STORE)
-	new_human.equip_to_slot_or_del(new /obj/item/storage/pouch/general/large(new_human), WEAR_L_STORE)
-	new_human.equip_to_slot_or_del(new /obj/item/weapon/butterfly(new_human), WEAR_IN_L_STORE)
-	new_human.equip_to_slot_or_del(new /obj/item/device/flashlight(new_human), WEAR_IN_L_STORE)
-	new_human.equip_to_slot_or_del(new /obj/item/weapon/chloroform(new_human), WEAR_IN_L_STORE)
-// SS220 EDIT END

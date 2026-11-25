@@ -74,7 +74,7 @@
 //Marine service & tanker jacket + MP themed variants
 /obj/item/clothing/suit/storage/jacket/marine/service
 	name = "marine service jacket"
-	desc = "Служебный китель ККОН. Благодаря качественному пошиву он на удивление прочен." // SS220 EDIT: HALO flavor migrated from modular late override
+	desc = "A USCMC service jacket, usually officer issue. While technically armored to frag/handgun ammunition, it's best if you don't try your luck."
 	has_buttons = TRUE
 	flags_atom = NO_SNOW_TYPE
 	icon_state = "coat_officer"
@@ -367,12 +367,6 @@
 	icon_state = "corporate_brown"
 	item_state = "corporate_brown"
 	has_buttons = FALSE
-
-// SS220 EDIT - START: PR #1283 Movie-ish Sections — brown leather jacket
-/obj/item/clothing/suit/storage/jacket/marine/corporate/brown/leather
-	name = "brown leather jacket"
-	desc = "A brown leather jacket, for the individual who has some experience in living and working amidst the heavens."
-// SS220 EDIT - END
 
 /obj/item/clothing/suit/storage/jacket/marine/corporate/blue
 	name = "blue suit jacket"

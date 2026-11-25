@@ -11,12 +11,7 @@ Thumbs.db
 *.db
 *.db-shm
 *.db-wal
-data/*
-!data/world_edit/
-data/world_edit/*
-!data/world_edit/blueprints/
-data/world_edit/blueprints/*
-!data/world_edit/blueprints/*.json
+data/
 cfg/
 !cfg/.keep
 tmp/
@@ -44,18 +39,3 @@ libprof.so
 
 # OpenDream compatibility stuff
 colonialmarines.json
-/.claude
-modular/__agents/.AI_AGENT/DECISIONS.md
-modular/__agents/.AI_AGENT/EVIDENCE.md
-modular/__agents/.AI_AGENT/PLAN.md
-modular/__agents/.AI_AGENT/TODO.md
-/.codex-tmp
-/.tmp
-$null  
-diff_check.txt  
-final_diff.txt 
-modular/__agents/.AI_AGENT/TODO.md
-modular/__agents/.AI_AGENT/PLAN.md
-modular/__agents/.AI_AGENT/EVIDENCE.md
-modular/__agents/.AI_AGENT/DECISIONS.md
-/.codex_tmp

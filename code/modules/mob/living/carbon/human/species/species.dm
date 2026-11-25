@@ -8,8 +8,6 @@
 
 	var/name  // Species name.
 	var/name_plural
-	var/display_name // SS220 EDIT: separate player-facing species labels from canonical species.name keys
-	var/display_name_plural // SS220 EDIT: keep localized plural labels without breaking species lookup ids
 
 	var/icobase = 'icons/mob/humans/species/r_human.dmi' // Normal icon set.
 	var/deform = 'icons/mob/humans/species/r_def_human.dmi' // Mutated icon set.
@@ -394,12 +392,6 @@
 	add_inherent_verbs(H)
 	apply_signals(H)
 
-// SS220 EDIT - START
-/// Reapply species-owned intrinsic items after shared cleanup paths (for example, Create AI strips).
-/datum/species/proc/refresh_intrinsic_equipment(mob/living/carbon/human/H)
-	return
-// SS220 EDIT - END
-
 /// Apply signals to the human
 /datum/species/proc/apply_signals(mob/living/carbon/human/H)
 	return
@@ -467,14 +459,6 @@
 
 /datum/species/proc/get_bodytype(mob/living/carbon/human/H)
 	return name
-
-// SS220 EDIT - START: explicit display-name hooks keep localized species labels out of canonical name/group contracts
-/datum/species/proc/get_display_name()
-	return display_name || name
-
-/datum/species/proc/get_display_name_plural()
-	return display_name_plural || name_plural || "[get_display_name()]s"
-// SS220 EDIT - END
 
 /datum/species/proc/get_tail(mob/living/carbon/human/H)
 	return tail

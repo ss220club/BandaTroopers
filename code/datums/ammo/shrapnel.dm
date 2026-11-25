@@ -15,8 +15,7 @@
 	damage = 25
 	damage_var_low = -PROJECTILE_VARIANCE_TIER_6
 	damage_var_high = PROJECTILE_VARIANCE_TIER_6
-	// penetration = ARMOR_PENETRATION_TIER_4
-	penetration = ARMOR_PENETRATION_TIER_1 // SS220 EDIT: sync upstream HALO shrapnel rework penetration baseline.
+	penetration = ARMOR_PENETRATION_TIER_4
 	shell_speed = AMMO_SPEED_TIER_2
 	shrapnel_chance = 5
 
@@ -25,60 +24,6 @@
 		var/obj/structure/barricade/B = O
 		B.health -= rand(2, 5)
 		B.update_health(1)
-
-/datum/ammo/bullet/shrapnel/landmine
-	name = "landmine shrapnel"
-	icon_state = "buckshot"
-	accurate_range_min = 0
-	flags_ammo_behavior = AMMO_BALLISTIC|AMMO_STOPPED_BY_COVER
-
-	accuracy = HIT_ACCURACY_TIER_2
-	accurate_range = 3
-	max_range = 6
-	damage = 10
-	damage_var_low = -PROJECTILE_VARIANCE_TIER_6
-	damage_var_high = PROJECTILE_VARIANCE_TIER_6
-	penetration = -ARMOR_PENETRATION_TIER_1
-	shell_speed = AMMO_SPEED_TIER_2
-	shrapnel_chance = 0
-
-/datum/ammo/bullet/shrapnel/landmine/strong
-	damage = 30
-	accuracy = HIT_ACCURACY_TIER_4
-	shrapnel_chance = 5
-
-//shrapnel for M5 boundmine
-/datum/ammo/bullet/shrapnel/landmine/bounding
-	name = "airburst shrapnel"
-	icon_state = "buckshot"
-	flags_ammo_behavior = AMMO_BALLISTIC|AMMO_STOPPED_BY_COVER|AMMO_PRONETARGET
-
-	accuracy = HIT_ACCURACY_TIER_3
-	accurate_range = 2
-	max_range = 5
-	damage = 10
-	damage_falloff = DAMAGE_FALLOFF_TIER_6
-	damage_var_low = -PROJECTILE_VARIANCE_TIER_6
-	damage_var_high = PROJECTILE_VARIANCE_TIER_6
-	penetration = 0
-	shell_speed = AMMO_SPEED_TIER_2
-	shrapnel_chance = 0
-
-/datum/ammo/bullet/shrapnel/landmine/bounding/strong
-	damage = 20
-	penetration = 0
-	shrapnel_chance = 5
-	flags_ammo_behavior = AMMO_BALLISTIC|AMMO_STOPPED_BY_COVER
-
-//shrapnel for TN13 mine
-/datum/ammo/bullet/shrapnel/landmine/light
-	name = "jagged landmine fragmentation"
-	damage = 5
-	penetration = -ARMOR_PENETRATION_TIER_1
-	shrapnel_chance = 0
-
-/datum/ammo/bullet/shrapnel/landmine/light/strong
-	damage = 15
 
 /datum/ammo/bullet/shrapnel/rubber
 	name = "rubber pellets"
@@ -89,7 +34,6 @@
 	stamina_damage = 25
 	shrapnel_chance = 0
 
-// SS220 EDIT: legacy 40mm canister shrapnel ammo. M108 uses shotgun buckshot canister ammo.
 /datum/ammo/bullet/shrapnel/canister
 	name = "low velocity canister shot"
 	icon_state = "buckshot"
@@ -163,8 +107,7 @@
 
 //player-given claymore shrapnel
 /datum/ammo/bullet/shrapnel/claymore/strong
-	damage = 40
-	damage_falloff = DAMAGE_FALLOFF_TIER_8
+	damage = 35
 	shrapnel_chance = 15
 
 /datum/ammo/bullet/shrapnel/claymore/strong/on_hit_mob(mob/entity, obj/projectile/bullet)

@@ -1,8 +1,0 @@
-{
-    "map_name": "LV818 Featureless Jungle",
-    "map_path": "map_files/LV818_Featureless_Jungle",
-    "map_file": "LV818_Featureless_Jungle.dmm",
-    "weather_holder": "/datum/weather_ss_map_holder/lv624",
-    "traits": [{ "Ground": true }],
-    "camouflage": "jungle"
-}

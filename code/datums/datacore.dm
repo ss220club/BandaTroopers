@@ -29,11 +29,9 @@ GLOBAL_DATUM_INIT(data_core, /datum/datacore, new)
 	var/list/eng = GLOB.ROLES_ENGINEERING.Copy()
 	var/list/req = GLOB.ROLES_REQUISITION.Copy()
 	var/list/med = GLOB.ROLES_MEDICAL.Copy()
-	var/datum/authority/branch/role/role_authority = GLOB.RoleAuthority
-	var/list/active_marine_roles = role_authority ? role_authority.get_marine_equivalent_role_titles(TRUE) : GLOB.ROLES_MARINES
 	var/list/marines_by_squad = GLOB.ROLES_SQUAD_ALL.Copy()
 	for(var/squad_name in marines_by_squad)
-		marines_by_squad[squad_name] = active_marine_roles.Copy()
+		marines_by_squad[squad_name] = GLOB.ROLES_MARINES.Copy()
 	var/list/isactive = new()
 
 // If we need not the HTML table, but list
@@ -48,7 +46,7 @@ GLOBAL_DATUM_INIT(data_core, /datum/datacore, new)
 		)
 		departments += marines_by_squad
 		var/list/manifest_out = list()
-		var/datum/squad/marine/main_ship_platoon = GLOB.RoleAuthority?.get_active_ship_platoon_type() || MAIN_SHIP_PLATOON || text2path(MAIN_SHIP_DEFAULT_PLATOON) // SS220 EDIT: manifest faction follows active ship platoon resolver with vanilla fallback
+		var/datum/squad/marine/main_ship_platoon = MAIN_SHIP_PLATOON
 		for(var/datum/data/record/record_entry in GLOB.data_core.general)
 			if(record_entry.fields["mob_faction"] != main_ship_platoon.faction) //we process only humans of the same faction as the ship forces
 				continue
@@ -77,7 +75,7 @@ GLOBAL_DATUM_INIT(data_core, /datum/datacore, new)
 					// SS220 EDIT - START
 					var/manifest_department = department
 					if(department in GLOB.ROLES_SQUAD_ALL)
-						manifest_department = manager ? manager.get_runtime_name(department) : department
+						manifest_department = squad_name_get_runtime(department)
 					// if(!manifest_out[department])
 					if(!manifest_out[manifest_department])
 						// manifest_out[department] = list()
@@ -119,7 +117,7 @@ GLOBAL_DATUM_INIT(data_core, /datum/datacore, new)
 	var/dept_flags = NO_FLAGS //Is there anybody in the department?.
 	var/list/squad_sublists = GLOB.ROLES_SQUAD_ALL.Copy() //Are there any marines in the squad?
 
-	var/datum/squad/marine/main_ship_platoon = GLOB.RoleAuthority?.get_active_ship_platoon_type() || MAIN_SHIP_PLATOON || text2path(MAIN_SHIP_DEFAULT_PLATOON) // SS220 EDIT: datacore faction filters use active ship platoon resolver with vanilla fallback
+	var/datum/squad/marine/main_ship_platoon = MAIN_SHIP_PLATOON
 	for(var/datum/data/record/record_entry in GLOB.data_core.general)
 		if(record_entry.fields["mob_faction"] != main_ship_platoon.faction) //we process only humans of the same faction as the ship forces
 			continue
@@ -164,7 +162,7 @@ GLOBAL_DATUM_INIT(data_core, /datum/datacore, new)
 		else if(real_rank in GLOB.ROLES_MEDICAL)
 			dept_flags |= FLAG_SHOW_MEDICAL
 			LAZYSET(med[real_rank], name, rank)
-		else if(role_authority ? role_authority.is_marine_equivalent_role(real_rank, TRUE) : (real_rank in GLOB.ROLES_MARINES))
+		else if(real_rank in GLOB.ROLES_MARINES)
 			if(isnull(squad_name))
 				continue
 			// SS220 EDIT - START
@@ -205,7 +203,7 @@ GLOBAL_DATUM_INIT(data_core, /datum/datacore, new)
 				continue
 			// SS220 EDIT - START
 			// dat += "<tr><th colspan=3>[squad_name]</th></tr>"
-			var/display_squad_name = GLOB.squad_name_manager ? GLOB.squad_name_manager.get_runtime_name(squad_name) : squad_name
+			var/display_squad_name = squad_name_get_runtime(squad_name)
 			dat += "<tr><th colspan=3>[display_squad_name]</th></tr>"
 			// SS220 EDIT - END
 			for(real_rank in marines_by_squad[squad_name])
@@ -254,8 +252,7 @@ GLOBAL_DATUM_INIT(data_core, /datum/datacore, new)
 		if(!nosleep)
 			sleep(40)
 
-		var/datum/authority/branch/role/role_authority = GLOB.RoleAuthority
-		var/list/jobs_to_check = GLOB.ROLES_CIC + GLOB.ROLES_AUXIL_SUPPORT + GLOB.ROLES_MISC + GLOB.ROLES_POLICE + GLOB.ROLES_ENGINEERING + GLOB.ROLES_REQUISITION + GLOB.ROLES_MEDICAL + (role_authority ? role_authority.get_marine_equivalent_role_titles(TRUE) : GLOB.ROLES_MARINES)
+		var/list/jobs_to_check = GLOB.ROLES_CIC + GLOB.ROLES_AUXIL_SUPPORT + GLOB.ROLES_MISC + GLOB.ROLES_POLICE + GLOB.ROLES_ENGINEERING + GLOB.ROLES_REQUISITION + GLOB.ROLES_MEDICAL + GLOB.ROLES_MARINES
 		for(var/mob/living/carbon/human/H as anything in GLOB.human_mob_list)
 			if(should_block_game_interaction(H))
 				continue

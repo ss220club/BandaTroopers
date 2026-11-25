@@ -1,6 +1,6 @@
 #define get_job_playtime(client, job) (client.player_data? LAZYACCESS(client.player_data.playtimes, job)? client.player_data.playtimes[job].total_minutes MINUTES_TO_DECISECOND : 0 : 0)
 #define GET_MAPPED_ROLE(title) (GLOB.RoleAuthority?.role_mappings[title] ? GLOB.RoleAuthority.role_mappings[title] : GLOB.RoleAuthority.roles_by_name[title])
-#define GET_DEFAULT_ROLE(title) (GLOB.RoleAuthority?.get_job_preference_bucket_key(title) || title) // SS220 EDIT: canonical role resolution includes ship-side title mappings
+#define GET_DEFAULT_ROLE(title) (GLOB.RoleAuthority?.default_roles[title] ? GLOB.RoleAuthority.default_roles[title] : title)
 
 // Squad name defines
 #define SQUAD_MARINE_1 "Alpha"
@@ -8,10 +8,10 @@
 #define SQUAD_MARINE_3 "Charlie"
 #define SQUAD_MARINE_4 "Delta"
 // SS220 EDIT - START
-#define SQUAD_MARINE_1_DEFAULT_NAME "Alpha Assault"
-#define SQUAD_MARINE_2_DEFAULT_NAME "Bravo Auxiliary" // Eng
-#define SQUAD_MARINE_3_DEFAULT_NAME "Charlie Auxiliary" // Med
-#define SQUAD_MARINE_4_DEFAULT_NAME "Delta Assault"
+#define SQUAD_MARINE_1_DEFAULT_NAME "Alpha Assault Sq"
+#define SQUAD_MARINE_2_DEFAULT_NAME "Bravo Aux. Eng-Sq"
+#define SQUAD_MARINE_3_DEFAULT_NAME "Charlie Aux. Med-Sq"
+#define SQUAD_MARINE_4_DEFAULT_NAME "Delta Assault Sq"
 // SS220 EDIT - END
 #define SQUAD_MARINE_5 "Echo"
 #define SQUAD_MARINE_CRYO "Foxtrot"
@@ -30,11 +30,6 @@
 #define SQUAD_LRRP "Snake Eaters"
 #define SQUAD_LRRP_2 "Ocelot Grapplers"
 #define SQUAD_SISSI "Fox Stalkers"
-
-// SS220 EDIT - START: PR #1283 Movie-ish Sections — movie squad defines
-#define SQUAD_MARINE_MOVIE "Sun Riders"
-#define SQUAD_UPP_MOVIE "Red Dawn"
-// SS220 EDIT - END
 
 // Job name defines
 #define JOB_SQUAD_MARINE "Rifleman"
@@ -73,9 +68,6 @@
 GLOBAL_LIST_INIT(job_squad_roles, JOB_SQUAD_ROLES_LIST)
 
 #define JOB_COLONIST "Colonist"
-// SS220 EDIT - START: PR #1283 Movie-ish Sections — Civilian Advisor job
-#define JOB_ADVISOR "Civilian Advisor"
-// SS220 EDIT - END
 #define JOB_PASSENGER "Passenger"
 #define JOB_SURVIVOR "Survivor"
 #define JOB_SYNTH_SURVIVOR "Synth Survivor"
@@ -248,9 +240,6 @@ GLOBAL_LIST_INIT(job_command_roles, JOB_COMMAND_ROLES_LIST)
 
 //-------- USASF --------//
 #define JOB_NAVY_CREWMAN "USASF Crewman"
-#define JOB_NAVY_MP "USASF Men At Arms"
-#define JOB_NAVY_SF "USASF Security Forces Rifleman"
-#define JOB_NAVY_SFL "USASF Security Forces Team Leader"
 #define JOB_NAVY_MEDIC "USASF Hospital Corpsman"
 #define JOB_NAVY_ENGI "USASF Engineering Technician"
 #define JOB_NAVY_SKITTLE "USASF Flight-Deck Crewman"
@@ -424,18 +413,11 @@ GLOBAL_LIST_INIT(job_command_roles, JOB_COMMAND_ROLES_LIST)
 #define JOB_UPP_LT_GENERAL "Lieutenant General"
 #define JOB_UPP_GENERAL "General"
 
-// SS220 EDIT - START: PR #1283 Movie-ish Sections — UPP advisor and agent jobs
-#define JOB_UPP_ADVISOR "Civilian Specialist"
-#define JOB_UPP_AGENT "MSS Agent"
-// SS220 EDIT - END
-
 #define JOB_UPP_COMBAT_SYNTH "Combat Synthetic"
 #define JOB_UPP_SUPPORT_SYNTH "Support Synthetic"
 #define JOB_UPP_JOE "Dzho Automaton"
 
-// SS220 EDIT - START: PR #1283 Movie-ish Sections — add JOB_UPP_AGENT to UPP_JOB_LIST
-#define UPP_JOB_LIST list(JOB_UPP, JOB_UPP_ENGI, JOB_UPP_MEDIC, JOB_UPP_SPECIALIST, JOB_UPP_LEADER, JOB_UPP_POLICE, JOB_UPP_LT_OFFICER, JOB_UPP_LT_DOKTOR, JOB_UPP_SRLT_OFFICER, JOB_UPP_KPT_OFFICER, JOB_UPP_KOL_OFFICER, JOB_UPP_COMBAT_SYNTH, JOB_UPP_JOE, JOB_UPP_AGENT)
-// SS220 EDIT - END
+#define UPP_JOB_LIST list(JOB_UPP, JOB_UPP_ENGI, JOB_UPP_MEDIC, JOB_UPP_SPECIALIST, JOB_UPP_LEADER, JOB_UPP_POLICE, JOB_UPP_LT_OFFICER, JOB_UPP_LT_DOKTOR, JOB_UPP_SRLT_OFFICER, JOB_UPP_KPT_OFFICER, JOB_UPP_KOL_OFFICER, JOB_UPP_COMBAT_SYNTH, JOB_UPP_JOE)
 #define UPP_JOB_GRUNT_LIST list(JOB_UPP, JOB_UPP_ENGI, JOB_UPP_MEDIC, JOB_UPP_SPECIALIST, JOB_UPP_LEADER, JOB_UPP_POLICE, JOB_UPP_CREWMAN)
 
 #define JOB_UPP_COMMANDO "Junior Kommando"

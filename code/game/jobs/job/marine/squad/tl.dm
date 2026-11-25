@@ -12,7 +12,7 @@
 	flags_startup_parameters = ROLE_ADD_TO_DEFAULT|ROLE_ADD_TO_SQUAD
 	gear_preset = /datum/equipment_preset/uscm/tl
 	gear_preset_secondary = /datum/equipment_preset/uscm/tl/corporal
-	entry_message_body = "You are the <a href='"+WIKI_PLACEHOLDER+"'>Group Leader.</a> Your task is leading the designated group and utilize available ordnance. If the squad leader dies, you are expected to lead in their place.<br><b>You remember that you've stored your personal gear and uniform are located in the dorm or locker rooms.</b>" // SS220 EDIT: marine TL onboarding uses the updated runtime squad labels
+	entry_message_body = "You are the <a href='"+WIKI_PLACEHOLDER+"'>Squad Leader.</a> Your task is leading the designated squad and utilize available ordnance. If the section sergeant dies, you are expected to lead in their place.<br><b>You remember that you've stored your personal gear and uniform are located in the dorm or locker rooms.</b>"
 
 	job_options = list(CPL_VARIANT = "CPL", SGT_VARIANT = "SGT")
 
@@ -47,11 +47,6 @@
 	icon_state = "tl_spawn_delta"
 	squad = SQUAD_MARINE_4
 
-// SS220 EDIT - START: PR #1283 Movie-ish Sections — movie squad TL landmarks
-/obj/effect/landmark/start/marine/tl/movie
-	squad = SQUAD_MARINE_MOVIE
-// SS220 EDIT - END
-
 /datum/job/marine/tl/ai
 	total_positions = 8 // SS220 EDIT
 	spawn_positions = 8 // SS220 EDIT
@@ -84,11 +79,6 @@
 	name = JOB_SQUAD_TEAM_LEADER_UPP
 	squad = SQUAD_UPP
 	job = /datum/job/marine/tl/ai/upp
-
-// SS220 EDIT - START: PR #1283 Movie-ish Sections — UPP movie squad TL landmark
-/obj/effect/landmark/start/marine/tl/upp/movie
-	squad = SQUAD_UPP_MOVIE
-// SS220 EDIT - END
 
 /datum/job/marine/tl/ai/upp/forecon
 	title = JOB_SQUAD_TEAM_LEADER_FORECON_UPP

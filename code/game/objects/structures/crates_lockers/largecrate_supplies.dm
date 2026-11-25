@@ -180,20 +180,15 @@
 	desc = "An ammunition case containing eight boxes of slugs, eight boxes of buckshot, and four boxes of flechette rounds."
 	supplies = list(/obj/item/ammo_magazine/shotgun/slugs = 8, /obj/item/ammo_magazine/shotgun/buckshot = 8, /obj/item/ammo_magazine/shotgun/flechette = 4)
 
-/obj/structure/largecrate/supply/ammo/shotgun/half
-	name = "12 Gauge ammunition crate (x3)"
-	desc = "An ammunition case containing three boxes of shotgun slugs."
-	supplies = list(/obj/item/ammo_magazine/shotgun/slugs = 3)
-
 /obj/structure/largecrate/supply/ammo/m39
 	name = "\improper M39 HV magazine case (x16)"
 	desc = "An ammunition case containing sixteen M39 HV magazines."
 	supplies = list(/obj/item/ammo_magazine/smg/m39 = 16)
 
 /obj/structure/largecrate/supply/ammo/m39/half
-	name = "\improper M39 HV magazine case (x6)"
-	desc = "An ammunition case containing six M39 HV magazines."
-	supplies = list(/obj/item/ammo_magazine/smg/m39 = 6)
+	name = "\improper M39 HV magazine case (x8)"
+	desc = "An ammunition case containing eight M39 HV magazines."
+	supplies = list(/obj/item/ammo_magazine/smg/m39 = 8)
 
 /obj/structure/largecrate/supply/ammo/pistol
 	name = "sidearm ammunition case (x40)"
@@ -201,9 +196,9 @@
 	supplies = list(/obj/item/ammo_magazine/revolver = 16, /obj/item/ammo_magazine/pistol = 24)
 
 /obj/structure/largecrate/supply/ammo/pistol/half
-	name = "sidearm ammunition case (x12)"
-	desc = "An ammunition case containing four M44 speedloaders and eight M4A3 magazines."
-	supplies = list(/obj/item/ammo_magazine/revolver = 4, /obj/item/ammo_magazine/pistol = 8)
+	name = "sidearm ammunition case (x20)"
+	desc = "An ammunition case containing eight M44 speedloaders, and twelve M4A3 magazines."
+	supplies = list(/obj/item/ammo_magazine/revolver = 8, /obj/item/ammo_magazine/pistol = 12)
 
 /obj/structure/largecrate/supply/ammo/sentry
 	name = "\improper UA 571-C ammunition drum case (x6)"
@@ -219,11 +214,6 @@
 	name = "\improper Type 71 magazine case (x20)"
 	desc = "An ammunition case containing 20 Type 71 magazines."
 	supplies = list(/obj/item/ammo_magazine/rifle/type71 = 20)
-
-/obj/structure/largecrate/supply/ammo/m20a // SS220 EDIT: M20A ammo crate for Dog War
-	name = "\improper M20A magazine case (x20)"
-	desc = "An ammunition case containing 20 M20A magazines."
-	supplies = list(/obj/item/ammo_magazine/rifle/m20a = 20)
 
 /obj/structure/largecrate/supply/ammo/nsg23
 	name = "\improper NSG L23A1 magazine case (x20)"
@@ -261,29 +251,9 @@
 	icon_state = "case_double"
 
 /obj/structure/largecrate/supply/explosives/mines
-	name = "M20A2 claymore bulk crate (x25)" // SS220 EDIT: sync HALO PR139 M20 mine crate wording.
-	desc = "A crate containing five cases of five M20A2 claymores." // SS220 EDIT: sync HALO PR139 M20 mine crate wording.
+	name = "\improper M20A2 claymore case (x25)"
+	desc = "A case containing five boxes of five M20A2 claymores."
 	supplies = list(/obj/item/storage/box/explosive_mines = 5)
-
-/obj/structure/largecrate/supply/explosives/mines/m760
-	name = "M760 landmine bulk crate (x25)"
-	desc = "A crate containing five cases of five M760 antipersonnel landmines."
-	supplies = list(/obj/item/storage/box/explosive_mines/m760ap = 5)
-
-/obj/structure/largecrate/supply/explosives/mines/m5a3betty
-	name = "M5A3 bounding mine bulk crate (x25)"
-	desc = "A crate containing five cases of five M5A3 antipersonnel landmines."
-	supplies = list(/obj/item/storage/box/explosive_mines/m5a3betty = 5)
-
-/obj/structure/largecrate/supply/explosives/mines/fzd91
-	name = "FZD-91 landmine bulk crate (x25)"
-	desc = "A crate containing five cases of five FZD-91 antipersonnel landmines."
-	supplies = list(/obj/item/storage/box/explosive_mines/fzd91 = 5)
-
-/obj/structure/largecrate/supply/explosives/mines/tn13
-	name = "TN-13 landmine bulk crate (x25)"
-	desc = "A crate containing five cases of five TN-13 antipersonnel landmines."
-	supplies = list(/obj/item/storage/box/explosive_mines/tn13 = 5)
 
 /obj/structure/largecrate/supply/explosives/grenades
 	name = "\improper M40 HEDP grenade case (x50)"

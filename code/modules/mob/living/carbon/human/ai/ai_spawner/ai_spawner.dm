@@ -100,10 +100,8 @@
 
 			//
 			selected_equipment = preset_data["selected_equipment"]
-			// selected_faction = preset_data["selected_faction"]
-			selected_faction = preset_data["faction"] // SS220 EDIT: restore the remembered faction key from the live preset payload
-			// species = preset_data["species_selected"]
-			species = preset_data["species"] // SS220 EDIT: preserve preset species names for GM click-spawn state rehydration
+			selected_faction = preset_data["selected_faction"]
+			species = preset_data["species_selected"]
 
 			break
 	data["viewing_faction"] = viewing_faction
@@ -203,172 +201,17 @@
 			var/datum/human_ai_equipment_preset/gotten_path = text2path(params["path"])
 			if(!gotten_path)
 				return
-			var/list/faction_list = lazy_ui_data[gotten_path.faction]
-			for(var/list/preset_data in faction_list)
-				if(preset_data["path"] == gotten_path)
-					preset_data["selected_equipment"] = params["selected_equipment"]
-					selected_equipment = params["selected_equipment"]
-					return TRUE
-		if("create_ai")
-			if(!params["path"])
-				return
 
-			if(spawn_click_intercept)
-				spawn_click_intercept = FALSE
-				current_click_intercept_action = FALSE
-				return
+			var/mob/living/carbon/human/ai_human = new()
+			ai_human.AddComponent(/datum/component/human_ai)
 
-			current_path = params["path"]
-			selected_equipment = params["selected_equipment"]
-			selected_faction = params["selected_faction"]
-			spawn_click_intercept = TRUE
-			current_click_intercept_action = SPAWN_CLICK_INTERCEPT_ACTION
-			usr.client.click_intercept = src
+			arm_equipment(ai_human, gotten_path::path, TRUE)
+
+			ai_human.face_dir(ui.user.dir)
+			ai_human.forceMove(get_turf(ui.user))
+
+			ai_human.get_ai_brain().appraise_inventory(armor = TRUE)
 			return TRUE
-		if("add_preset")
-			var/datum/equipment_preset/dresscode = tgui_input_list(ui.user, "Pick a Preset", "Equipment", GLOB.gear_name_presets_list)
-			dresscode = GLOB.gear_name_presets_list[dresscode]
-			add_preset(dresscode, update_ui = TRUE)
-			return TRUE
-		if("zombie_outer_wear")
-			zombie_outer_wear = !zombie_outer_wear
-		if("zombie_outer_wear_chance")
-			zombie_outer_wear_chance = params["zombie_outer_wear_chance"]
-			SStgui.try_update_ui(usr, src, ui)
-		if("zombie_delimb_multi")
-			var/delimb_multi = clamp(text2num(params["zombie_delimb_multi"]), -1, 20)
-			if(delimb_multi <= 0)
-				delimb_multi = -1
-			if(delimb_multi == 1)
-				delimb_multi = 1
-			GLOB.gm_set_zombie_delimb_multi = delimb_multi
-			zombie_delimb_multi = delimb_multi
-			SStgui.try_update_ui(usr, src, ui)
-		if("auto_clean")
-			zombie_outer_wear = !zombie_outer_wear
-			if(auto_clean)
-				GLOB.gm_set_zombie_disable_auto_clean = TRUE
-			else
-				GLOB.gm_set_zombie_disable_auto_clean = FALSE
-/datum/human_ai_spawner_menu/proc/InterceptClickOn(mob/user, params, atom/object)
-
-	var/list/modifiers = params2list(params)
-	if(spawn_click_intercept)
-		switch(current_click_intercept_action)
-			if(SPAWN_CLICK_INTERCEPT_ACTION)
-				if(LAZYACCESS(modifiers, MIDDLE_CLICK))
-					if(ishuman(object))
-						var/mob/living/carbon/human/ai_human = object
-						if(!ai_human.ckey)
-							qdel(ai_human)
-					return
-				if(LAZYACCESS(modifiers, ALT_CLICK))
-					if(ishuman(object))
-						var/mob/living/carbon/human/ai_human = object
-						if(ai_human.assigned_equipment_preset)
-							add_preset(ai_human.assigned_equipment_preset.type, "ALT added preset.", update_ui = TRUE)
-					return
-
-				var/datum/equipment_preset/gotten_path = text2path(current_path)
-				if(!gotten_path)
-					return
-				var/faction_of_preset = gotten_path::faction
-				var/randomise_appearance = TRUE
-				var/mob/living/carbon/human/ai_human
-
-				if(!outfit)
-					ai_human = new()
-				else
-					randomise_appearance = FALSE
-					if(!ishuman(object))
-						var/mob/living/carbon/human/selected = object
-						selected = selected.change_mob_type(/mob/living/carbon/human, null, null, TRUE, "Human")
-						object = selected
-						if(!ishuman(selected))
-							return
-					ai_human = object
-
-					for(var/item in ai_human.get_equipped_items(TRUE))
-						qdel(item)
-				arm_equipment(ai_human, gotten_path, randomise_appearance, FALSE, mob_client = ai_human.client)
-				var/datum/equipment_preset/assigned_preset = ai_human.assigned_equipment_preset
-				var/expected_species = assigned_preset?.expected_species
-				var/needs_species_intrinsic_refresh = FALSE // SS220 EDIT: restore owner-bound intrinsic equipment after shared Create AI cleanup
-				if(expected_species && ai_human.species?.group != expected_species && ai_human.species?.name != expected_species) // SS220 EDIT: accept canonical HALO species ids through group as well as species.name
-					ai_human.set_species(expected_species)
-				var/final_species = species || ai_human.species?.name // SS220 EDIT: only refresh intrinsic equipment when the finished species remains the same
-				if(selected_equipment == "No Weapons")
-					ai_human.strip_weapons()
-					needs_species_intrinsic_refresh = TRUE // SS220 EDIT: preserve species-owned weapons like zombie claws after shared weapon stripping
-				else if(selected_equipment == "Birthday Suit")
-					ai_human.strip_all()
-					needs_species_intrinsic_refresh = TRUE // SS220 EDIT: preserve species-owned intrinsics after full strip
-
-				ai_human.face_dir(user.dir)
-				ai_human.forceMove(get_turf(object))
-
-				if(paradrop)
-					ai_human.paradrop()
-				if(species == SPECIES_ZOMBIE) //setting species to zombie throws off all of these
-					var/keep_outer_wear = prob(zombie_outer_wear_chance) && zombie_outer_wear
-					ai_human.strip_weapons() // SS220 EDIT: keep zombie-specific cleanup, then restore zombie intrinsics via species hook below
-					needs_species_intrinsic_refresh = TRUE
-					if(!keep_outer_wear)
-						if(ai_human.head)
-							qdel(ai_human.head)
-					else if(!ai_human.head)
-						var/helmetpath = pick(
-							/obj/item/clothing/head/helmet/marine,
-							/obj/item/clothing/head/helmet/marine/reporter,
-							/obj/item/clothing/head/helmet/riot,
-							/obj/item/clothing/head/helmet/riot,
-							/obj/item/clothing/head/helmet/construction,
-							/obj/item/clothing/head/helmet/construction,
-							/obj/item/clothing/head/militia/bucket,
-							/obj/item/clothing/head/welding,
-							/obj/item/clothing/head/welding,
-							/obj/item/clothing/head/hardhat,
-							/obj/item/clothing/head/hardhat/dblue,
-							/obj/item/clothing/head/hardhat/red,
-							/obj/item/clothing/head/hardhat/white,
-						)
-						ai_human.equip_to_slot_or_del(new helmetpath(ai_human), WEAR_HEAD, TRUE)
-					if(ai_human.gloves)
-						qdel(ai_human.gloves)
-					if(ai_human.glasses && !istype(ai_human.glasses, /obj/item/clothing/glasses/zombie_eyes))
-						qdel(ai_human.glasses)
-					if(ai_human.wear_mask)
-						qdel(ai_human.wear_mask)
-				// if(species != ai_human.species?.name) //might be redundant
-				if(species && species != ai_human.species?.name) // SS220 EDIT: skip empty overrides so preset species do not fall back to Human
-					ai_human.set_species(species)
-					if(issynth(ai_human))
-						ai_human.set_skills(/datum/skills/synthetic)
-				if(needs_species_intrinsic_refresh && ai_human.species?.name == final_species)
-					ai_human.species.refresh_intrinsic_equipment(ai_human) // SS220 EDIT: reapply owner-bound intrinsic equipment after Create AI cleanup if the resulting species is unchanged
-				if(selected_faction != faction_of_preset)
-					ai_human.faction = selected_faction
-					var/obj/item/card/id/faction_tags = ai_human.wear_id
-					if(faction_tags)
-						faction_tags.faction = selected_faction
-					if(selected_faction in FACTION_LIST_UA)
-						ai_human.faction_group = FACTION_LIST_UA
-						if(faction_tags)
-							faction_tags.faction_group = FACTION_LIST_UA
-					else
-						if(selected_faction == FACTION_TWE)
-							ai_human.faction_group = FACTION_LIST_TWE
-							if(faction_tags)
-								faction_tags.faction_group = FACTION_LIST_TWE
-						else
-							ai_human.faction_group = list(selected_faction)
-							if(faction_tags)
-								faction_tags.faction_group = list(selected_faction)
-				if(spawn_ai && !ai_human.ckey)
-					var/datum/component/human_ai/ai_component = ai_human.GetComponent(/datum/component/human_ai) // ai human might not be AI. those who know
-					if(!ai_component)
-						ai_component = ai_human.AddComponent(/datum/component/human_ai)
-					ai_component?.ai_brain?.appraise_inventory(armor = TRUE)
 
 /client/proc/open_human_ai_spawner_panel()
 	set name = "Create Human AI"

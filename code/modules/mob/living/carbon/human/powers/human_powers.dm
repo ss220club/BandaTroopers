@@ -136,9 +136,7 @@
 		var/mob/living/M = G.grabbed_thing
 		if(!istype(M))
 			return //wut
-		// SS220 EDIT — gut damage 50→100 (Auriga's Folly PR#1265)
-		M.apply_damage(100,BRUTE)
-		// SS220 EDIT END
+		M.apply_damage(50,BRUTE)
 		if(M.stat == 2)
 			M.gib(create_cause_data("gutting", usr))
 
@@ -167,7 +165,7 @@
 	var/mob/M = targets[target]
 
 	if(istype(M, /mob/dead/observer) || M.stat == DEAD)
-		to_chat(src, "Not even a [species.get_display_name()] can speak to the dead.") // SS220 EDIT: keep localized species labels user-facing while canonical ids stay stable
+		to_chat(src, "Not even a [species.name] can speak to the dead.")
 		return
 
 	log_say("[key_name(src)] communed to [key_name(M)]: [text] (AREA: [get_area_name(loc)])")

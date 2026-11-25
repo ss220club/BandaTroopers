@@ -1,14 +1,6 @@
-#define DEFENSE_CREATOR_SPAWN_CLICK_INTERCEPT_ACTION "defense_creator_spawn_click_intercept_action"
-
 /datum/human_defense_creator_menu
 	var/static/list/lazy_defense_dict = list()
 	var/static/list/lazy_ui_data = list()
-	var/current_click_intercept_action
-	var/spawn_click_intercept = FALSE
-	var/current_path
-	var/selected_faction = FACTION_MARINE
-	var/selected_place_dir = "Default"
-	var/selected_turned_on = TRUE
 
 /datum/human_defense_creator_menu/New()
 	if(!length(lazy_ui_data))
@@ -16,21 +8,16 @@
 			if(!defense_type::name)
 				continue
 
-			var/datum/human_ai_defense/preview_defense = lazy_defense_dict[defense_type]
-			if(!istype(preview_defense))
-				preview_defense = new defense_type()
-				lazy_defense_dict[defense_type] = preview_defense
-
 			if(!lazy_ui_data[defense_type::category])
 				lazy_ui_data[defense_type::category] = list()
 
 			lazy_ui_data[defense_type::category] += list(list(
-				"name" = preview_defense.name,
+				"name" = defense_type::name,
 				"path" = defense_type,
-				"description" = preview_defense.desc,
-				"image" = preview_defense.get_ui_icon_key(),
-				"uses_faction" = preview_defense.uses_faction,
-				"uses_turned_on" = preview_defense.uses_turned_on,
+				"description" = defense_type::desc,
+				"image" = defense_type::icon_state,
+				"uses_faction" = defense_type::uses_faction,
+				"uses_turned_on" = defense_type::uses_turned_on,
 			))
 
 /datum/human_defense_creator_menu/tgui_interact(mob/user, datum/tgui/ui)
@@ -38,18 +25,6 @@
 	if(!ui)
 		ui = new(user, src, "HumanDefenseManager")
 		ui.open()
-	if(spawn_click_intercept)
-		user.client?.click_intercept = src
-
-/datum/human_defense_creator_menu/ui_close(mob/user)
-	. = ..()
-
-	var/client/user_client = user.client
-	if(user_client?.click_intercept == src)
-		user_client.click_intercept = null
-
-	spawn_click_intercept = FALSE
-	current_click_intercept_action = null
 
 /datum/human_defense_creator_menu/ui_state(mob/user)
 	return GLOB.admin_state
@@ -62,44 +37,13 @@
 /datum/human_defense_creator_menu/ui_data(mob/user)
 	var/list/data = list()
 
-	data["selected_faction"] = selected_faction
-	data["selected_place_dir"] = selected_place_dir
-	data["selected_turned_on"] = selected_turned_on
-	data["spawn_click_intercept"] = spawn_click_intercept
-	data["current_path"] = current_path
-
 	return data
 
 /datum/human_defense_creator_menu/ui_static_data(mob/user)
 	var/list/data = list()
 
 	data["defenses"] = lazy_ui_data
-	// SS220 EDIT - START
-	// Expose HALO and split Covenant factions to the shared defense creator UI.
-	data["valid_factions"] = list(
-		FACTION_MARINE,
-		FACTION_UA_REBEL,
-		FACTION_UPP,
-		FACTION_CANC,
-		FACTION_WY,
-		FACTION_FREELANCER,
-		FACTION_TWE,
-		FACTION_TWE_REBEL,
-		FACTION_MERCENARY,
-		FACTION_COVENANT,
-		FACTION_UNSC,
-		FACTION_INSURGENT,
-		FACTION_ONI,
-		FACTION_UNSCN,
-		FACTION_UEG_POLICE,
-		FACTION_UNGGOY,
-		FACTION_SANGHEILI,
-		FACTION_KIGYAR,
-		FACTION_SPECOPS_SANGHEILI,
-		FACTION_SPECOPS_UNGGOY,
-		FACTION_SPECOPS_KIGYAR
-	)
-	// SS220 EDIT - END
+	data["valid_factions"] = list(FACTION_MARINE, FACTION_UA_REBEL, FACTION_UPP, FACTION_CANC, FACTION_WY, FACTION_FREELANCER, FACTION_TWE, FACTION_TWE_REBEL, FACTION_MERCENARY)
 
 	return data
 
@@ -109,106 +53,31 @@
 		return
 
 	switch(action)
-		if("remember_path")
-			current_path = params["path"]
-			return TRUE
-
-		if("set_selected_faction")
-			if(!params["selected_faction"])
+		if("create_defense")
+			if(!params["path"])
 				return
 
-			selected_faction = params["selected_faction"]
-			return TRUE
-
-		if("set_selected_place_dir")
-			selected_place_dir = params["place_dir"] || "Default"
-			return TRUE
-
-		if("toggle_selected_turned_on")
-			selected_turned_on = !selected_turned_on
-			return TRUE
-
-		if("spawn_defense_here")
-			if(!update_selected_settings(params))
+			var/gotten_path = params["path"]
+			if(!gotten_path)
 				return
 
-			spawn_selected_defense(ui.user, get_turf(ui.user))
+			if(!lazy_defense_dict[gotten_path])
+				lazy_defense_dict[gotten_path] = new gotten_path()
+
+			var/direction = ui.user.dir
+			switch(params["place_dir"])
+				if("North")
+					direction = NORTH
+				if("East")
+					direction = EAST
+				if("South")
+					direction = SOUTH
+				if("West")
+					direction = WEST
+
+			var/datum/human_ai_defense/defense_object = lazy_defense_dict[gotten_path]
+			defense_object.spawn_object(get_turf(ui.user), direction, params["faction"], params["turned_on"])
 			return TRUE
-
-		if("toggle_click_spawn")
-			if(!update_selected_settings(params))
-				return
-
-			if(spawn_click_intercept)
-				spawn_click_intercept = FALSE
-				current_click_intercept_action = null
-				if(ui.user.client?.click_intercept == src)
-					ui.user.client.click_intercept = null
-				return TRUE
-
-			spawn_click_intercept = TRUE
-			current_click_intercept_action = DEFENSE_CREATOR_SPAWN_CLICK_INTERCEPT_ACTION
-			ui.user.client?.click_intercept = src
-			return TRUE
-
-/datum/human_defense_creator_menu/proc/update_selected_settings(list/params)
-	if(!params["path"])
-		return FALSE
-
-	current_path = params["path"]
-
-	if(!isnull(params["faction"]))
-		selected_faction = params["faction"]
-
-	if(!isnull(params["place_dir"]))
-		selected_place_dir = params["place_dir"] || "Default"
-
-	if(!isnull(params["turned_on"]))
-		selected_turned_on = params["turned_on"] ? TRUE : FALSE
-
-	return TRUE
-
-/datum/human_defense_creator_menu/proc/get_selected_direction(mob/user)
-	. = user?.dir || SOUTH
-	switch(selected_place_dir)
-		if("North")
-			return NORTH
-		if("East")
-			return EAST
-		if("South")
-			return SOUTH
-		if("West")
-			return WEST
-
-/datum/human_defense_creator_menu/proc/spawn_selected_defense(mob/user, turf/spawn_turf)
-	if(!current_path || !isturf(spawn_turf))
-		return FALSE
-
-	var/gotten_path = ispath(current_path) ? current_path : text2path(current_path)
-	if(!gotten_path)
-		return FALSE
-
-	if(!lazy_defense_dict[gotten_path])
-		lazy_defense_dict[gotten_path] = new gotten_path()
-
-	var/datum/human_ai_defense/defense_object = lazy_defense_dict[gotten_path]
-	defense_object.spawn_object(spawn_turf, get_selected_direction(user), selected_faction, selected_turned_on)
-	return TRUE
-
-/datum/human_defense_creator_menu/proc/InterceptClickOn(mob/user, params, atom/object)
-	if(!spawn_click_intercept || current_click_intercept_action != DEFENSE_CREATOR_SPAWN_CLICK_INTERCEPT_ACTION)
-		return
-
-	var/list/modifiers = params2list(params)
-	if(LAZYACCESS(modifiers, MIDDLE_CLICK))
-		return TRUE
-
-	var/turf/spawn_turf = get_turf(object)
-	if(!isturf(spawn_turf))
-		return TRUE
-
-	spawn_selected_defense(user, spawn_turf)
-	return TRUE
 
 /client/proc/open_human_defense_creator_panel()
 	set name = "Human Defense Creator Panel"
@@ -236,25 +105,6 @@
 
 /datum/human_ai_defense/proc/spawn_object(turf/loc_to_spawn, dir_to_spawn, faction, turned_on)
 	return
-
-/datum/human_ai_defense/proc/get_ui_icon_key()
-	return replacetext(replacetext("[type]", "/datum/human_ai_defense/", "human_ai_defense_"), "/", "_")
-
-/datum/human_ai_defense/proc/get_ui_icon_file()
-	if(ispath(path_to_spawn))
-		var/atom/spawn_atom = path_to_spawn
-		var/icon_file = initial(spawn_atom.icon)
-		if(icon_file)
-			return icon_file
-	return icon
-
-/datum/human_ai_defense/proc/get_ui_icon_state()
-	if(ispath(path_to_spawn))
-		var/atom/spawn_atom = path_to_spawn
-		var/icon_file_state = initial(spawn_atom.icon_state)
-		if(icon_file_state)
-			return icon_file_state
-	return icon_state
 
 // Sentries
 
@@ -449,90 +299,22 @@
 		defense.iff_signal = faction
 
 /datum/human_ai_defense/mine/claymore
-	name = "Weak Claymore"
+	name = "Claymore"
 	desc = /obj/item/explosive/mine/active::desc
 	icon_state = "claymore"
 	path_to_spawn = /obj/item/explosive/mine/active
 
-/datum/human_ai_defense/mine/claymore/strong
-	name = "Strong Claymore"
-	desc = /obj/item/explosive/mine/strong/active::desc
-	icon_state = "claymore"
-	path_to_spawn = /obj/item/explosive/mine/strong/active
-
 /datum/human_ai_defense/mine/claymore/wy
-	name = "Weak PMC Claymore"
+	name = "Claymore - WY"
 	desc = /obj/item/explosive/mine/pmc/active::desc
 	icon_state = "claymore_wy"
 	path_to_spawn = /obj/item/explosive/mine/pmc/active
-
-// SS220 EDIT - START
-/datum/human_ai_defense/mine/claymore/wy/strong
-	name = "Strong PMC Claymore"
-	desc = /obj/item/explosive/mine/pmc/strong/active::desc
-	icon_state = "claymore_wy"
-	path_to_spawn = /obj/item/explosive/mine/pmc/strong/active
-// SS220 EDIT - END
 
 /datum/human_ai_defense/mine/sebb
 	name = "G2 Electroshock"
 	desc = /obj/item/explosive/mine/sebb/active::desc
 	icon_state = "sebb"
 	path_to_spawn = /obj/item/explosive/mine/sebb/active
-
-/datum/human_ai_defense/mine/prox_sensor
-	name = "Proximity Sensor"
-	desc = /obj/item/device/assembly/prox_sensor::desc
-	icon_state = "prox"
-	path_to_spawn = /obj/item/device/assembly/prox_sensor/active
-
-/datum/human_ai_defense/mine/m760ap
-	name = "Weak M760 Blast Mine"
-	desc = /obj/item/explosive/mine/m760ap/active::desc
-	icon_state = "m760"
-	path_to_spawn = /obj/item/explosive/mine/m760ap/active
-
-/datum/human_ai_defense/mine/m760ap/strong
-	name = "Strong M760 Blast Mine"
-	desc = /obj/item/explosive/mine/m760ap/strong/active::desc
-	icon_state = "m760"
-	path_to_spawn = /obj/item/explosive/mine/m760ap/strong/active
-
-/datum/human_ai_defense/mine/m5a3betty
-	name = "Weak M5A3 Bounding Mine"
-	desc = /obj/item/explosive/mine/m5a3betty/active::desc
-	icon_state = "m5"
-	path_to_spawn = /obj/item/explosive/mine/m5a3betty/active
-
-/datum/human_ai_defense/mine/m5a3betty/strong
-	name = "Strong M5A3 Bounding Mine"
-	desc = /obj/item/explosive/mine/m5a3betty/strong/active::desc
-	icon_state = "m5"
-	path_to_spawn = /obj/item/explosive/mine/m5a3betty/strong/active
-
-/datum/human_ai_defense/mine/fzd91
-	name = "Weak FZD-91 Landmine"
-	desc = /obj/item/explosive/mine/fzd91/active::desc
-	icon_state = "fzd91"
-	path_to_spawn = /obj/item/explosive/mine/fzd91/active
-
-/datum/human_ai_defense/mine/fzd91/strong
-	name = "Strong FZD-91 Landmine"
-	desc = /obj/item/explosive/mine/fzd91/strong/active::desc
-	icon_state = "fzd91"
-	path_to_spawn = /obj/item/explosive/mine/fzd91/strong/active
-
-/datum/human_ai_defense/mine/tn13
-	name = "Weak TN-13 Landmine"
-	desc = /obj/item/explosive/mine/tn13/active::desc
-	icon_state = "tn13"
-	path_to_spawn = /obj/item/explosive/mine/tn13/active
-
-/datum/human_ai_defense/mine/tn13/strong
-	name = "Regular TN-13 Landmine"
-	desc = /obj/item/explosive/mine/tn13/strong/active::desc
-	icon_state = "tn13"
-	path_to_spawn = /obj/item/explosive/mine/tn13/strong/active
 
 // Barricades
 
@@ -590,7 +372,7 @@
 	name = "Metal Folding Barricade"
 	desc = /obj/structure/barricade/plasteel/metal::desc
 	icon_state = "metal_folding"
-	path_to_spawn = /obj/structure/barricade/plasteel/metal
+	path_to_spawn =/obj/structure/barricade/plasteel/metal
 
 /datum/human_ai_defense/barricade/metal_folding/spawn_object(turf/loc_to_spawn, dir_to_spawn, faction, turned_on)
 	var/obj/structure/barricade/plasteel/metal/defense = new path_to_spawn(loc_to_spawn)
@@ -695,5 +477,3 @@
 	desc = /obj/structure/barricade/razorwire::desc
 	icon_state = "barbed_wire"
 	path_to_spawn = /obj/structure/barricade/razorwire
-
-#undef DEFENSE_CREATOR_SPAWN_CLICK_INTERCEPT_ACTION

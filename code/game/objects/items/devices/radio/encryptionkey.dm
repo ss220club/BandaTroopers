@@ -17,13 +17,10 @@
 	RegisterSignal(SSdcs, COMSIG_GLOB_PLATOON_NAME_CHANGE, PROC_REF(rename_platoon))
 	RegisterSignal(SSdcs, COMSIG_GLOB_SQUAD_NAME_CHANGE, PROC_REF(rename_squad_name)) // SS220 EDIT
 
-	var/datum/squad_name_manager/squad_name_manager = GLOB.squad_name_manager
 	for(var/static_squad_name in list(SQUAD_MARINE_1, SQUAD_MARINE_2, SQUAD_MARINE_3, SQUAD_MARINE_4)) // SS220 EDIT
-		var/runtime_squad_name = squad_name_manager ? squad_name_manager.get_runtime_name(static_squad_name) : static_squad_name
+		var/runtime_squad_name = squad_name_get_runtime(static_squad_name)
 		if(!isnull(channels[static_squad_name]) && static_squad_name != runtime_squad_name)
 			rename_platoon(null, runtime_squad_name, static_squad_name)
-
-	refresh_managed_squad_key_name()
 
 /obj/item/device/encryptionkey/proc/rename_platoon(datum/source, new_name, old_name)
 	SIGNAL_HANDLER
@@ -56,34 +53,6 @@
 	SIGNAL_HANDLER
 
 	rename_platoon(source, new_name, old_name)
-	var/datum/squad_name_manager/squad_name_manager = GLOB.squad_name_manager
-	var/static_squad_name = squad_name_manager ? squad_name_manager.get_static_name_for_squad(target_squad) : target_squad?.name
-	if(static_squad_name == get_managed_squad_key_static_name())
-		refresh_managed_squad_key_name(new_name)
-
-/obj/item/device/encryptionkey/proc/get_managed_squad_key_static_name()
-	if(istype(src, /obj/item/device/encryptionkey/alpha))
-		return SQUAD_MARINE_1
-	if(istype(src, /obj/item/device/encryptionkey/bravo))
-		return SQUAD_MARINE_2
-	if(istype(src, /obj/item/device/encryptionkey/charlie))
-		return SQUAD_MARINE_3
-	if(istype(src, /obj/item/device/encryptionkey/delta))
-		return SQUAD_MARINE_4
-	return null
-
-/obj/item/device/encryptionkey/proc/refresh_managed_squad_key_name(runtime_name = null)
-	var/static_squad_name = get_managed_squad_key_static_name()
-	if(!static_squad_name)
-		return
-
-	if(!runtime_name)
-		var/datum/squad_name_manager/squad_name_manager = GLOB.squad_name_manager
-		runtime_name = squad_name_manager ? squad_name_manager.get_runtime_name(static_squad_name) : static_squad_name
-	if(!runtime_name)
-		runtime_name = static_squad_name
-
-	name = "\improper [runtime_name] Squad Radio Encryption Key"
 
 /obj/item/device/encryptionkey/binary
 	icon_state = "binary_key"
