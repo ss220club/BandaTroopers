@@ -565,6 +565,104 @@
 	icon_state = "dogtag"
 	slot = ACCESSORY_SLOT_MEDAL
 
+/obj/item/clothing/accessory/m5packed
+	name = "Packed M5 gasmask"
+	desc = "Packed gas mask, can be strapped into armor."
+	icon_state = "m5_packed"
+	w_class = SIZE_SMALL
+	slot = ACCESSORY_SLOT_GASMASK
+
+/obj/item/clothing/accessory/m5packed/attack_self(mob/user)
+	if(user.get_active_hand() != src)
+		return ..()
+
+	var/obj/item/clothing/mask/gas/military/M = new(get_turf(user))
+	user.temp_drop_inv_item(src)
+	qdel(src)
+	user.put_in_active_hand(M)
+
+	playsound(user, 'sound/handling/armorequip_2.ogg', 25, TRUE)
+	to_chat(user, SPAN_NOTICE("You unpack the M5 gasmask."))
+
+/obj/item/clothing/accessory/gaspacked
+	name = "Packed gasmask"
+	desc = "Packed gas mask, can be strapped into armor."
+	icon_state = "gas_packed"
+	icon_state = "gas_packed"
+	w_class = SIZE_SMALL
+	slot = ACCESSORY_SLOT_GASMASK
+
+/obj/item/clothing/accessory/gaspacked/attack_self(mob/user)
+	if(user.get_active_hand() != src)
+		return ..()
+
+	var/obj/item/clothing/mask/gas/M = new(get_turf(user))
+	user.temp_drop_inv_item(src)
+	qdel(src)
+	user.put_in_active_hand(M)
+
+	playsound(user, 'sound/handling/armorequip_2.ogg', 25, TRUE)
+	to_chat(user, SPAN_NOTICE("You unpack the gas mask."))
+
+/obj/item/clothing/accessory/rmcpacked
+	name = "Packed l7 gasmask"
+	desc = "Packed gas mask, can be strapped into armor."
+	icon_state = "rmcgas_packed"
+	icon_state = "rmcgas_packed"
+	w_class = SIZE_SMALL
+	slot = ACCESSORY_SLOT_GASMASK
+
+/obj/item/clothing/accessory/rmcpacked/attack_self(mob/user)
+	if(user.get_active_hand() != src)
+		return ..()
+
+	var/obj/item/clothing/mask/gas/pmc/royal_marine/M = new(get_turf(user))
+	user.temp_drop_inv_item(src)
+	qdel(src)
+	user.put_in_active_hand(M)
+
+	playsound(user, 'sound/handling/armorequip_2.ogg', 25, TRUE)
+	to_chat(user, SPAN_NOTICE("You unpack the L7 gasmask."))
+
+/obj/item/clothing/accessory/pmcpacked
+
+	name = "Packed pmc gasmask"
+	desc = "Packed gas mask> can be strapped into armor"
+	icon_state = "pmcgas_packed"
+	w_class = SIZE_SMALL
+	slot = ACCESSORY_SLOT_GASMASK
+
+/obj/item/clothing/accessory/pmcpacked/attack_self(mob/user)
+	if(user.get_active_hand() != src)
+		return ..()
+
+	var/obj/item/clothing/mask/gas/pmc/M = new(get_turf(user))
+	user.temp_drop_inv_item(src)
+	qdel(src)
+	user.put_in_active_hand(M)
+
+	playsound(user, 'sound/handling/armorequip_2.ogg', 25, TRUE)
+	to_chat(user, SPAN_NOTICE("You unpack the tactical filtration mask."))
+
+/obj/item/clothing/accessory/pfbpacked
+	name = "Packed pfb gasmask"
+	desc = "Packed gas mask, can be strapped into armor."
+	icon_state = "pfb_packed"
+	w_class = SIZE_SMALL
+	slot = ACCESSORY_SLOT_GASMASK
+
+/obj/item/clothing/accessory/pfbpacked/attack_self(mob/user)
+	if(user.get_active_hand() != src)
+		return ..()
+
+	var/obj/item/clothing/mask/gas/military/upp/M = new(get_turf(user))
+	user.temp_drop_inv_item(src)
+	qdel(src)
+	user.put_in_active_hand(M)
+
+	playsound(user, 'sound/handling/armorequip_2.ogg', 25, TRUE)
+	to_chat(user, SPAN_NOTICE("You unpack the ShMB/4 gasmask."))
+
 /obj/item/clothing/accessory/poncho
 	name = "USCM Poncho"
 	desc = "The standard USCM poncho has variations for every climate. Custom fitted to be attached to standard USCM armor variants it is comfortable, warming or cooling as needed, and well-fit. A marine couldn't ask for more. Affectionately referred to as a \"woobie\"."
@@ -1088,7 +1186,7 @@
 	w_class = SIZE_LARGE
 	max_w_class = SIZE_SMALL
 	storage_flags = NONE
-	storage_slots = 4
+	storage_slots = 5
 
 /obj/item/clothing/accessory/storage/holster
 	name = "shoulder holster"
@@ -1103,7 +1201,7 @@
 	var/obj/item/weapon/gun/current_gun
 	var/sheatheSound = 'sound/weapons/gun_pistol_sheathe.ogg'
 	var/drawSound = 'sound/weapons/gun_pistol_draw.ogg'
-	storage_slots = 4
+	storage_slots = 5
 	storage_flags = STORAGE_ALLOW_QUICKDRAW|STORAGE_FLAGS_POUCH
 	can_hold = list(
 
@@ -1521,7 +1619,6 @@
 	slot = ACCESSORY_SLOT_DECORGROIN
 	flags_atom = NO_SNOW_TYPE
 
-
 //===========================//USASF CUSTOM ARMOR PLATES\\================================\\
 
 /obj/item/clothing/accessory/pads/navy
@@ -1552,6 +1649,7 @@
 	desc = "A set of arm plates designed for the 6B90 armor system."
 	icon_state = "upp_arms"
 	item_state = "upp_arms"
+	flags_atom = NO_SNOW_TYPE
 	slot = ACCESSORY_SLOT_DECORARMOR
 
 /obj/item/clothing/accessory/upppads/Initialize(mapload)
@@ -1694,7 +1792,6 @@
 		select_gamemode_skin(type)
 	update_icon()
 
-
 /obj/item/storage/internal/accessory/webbing/m3generic
 	cant_hold = list(
 		/obj/item/ammo_magazine/handful/shotgun,
@@ -1751,6 +1848,7 @@
 	can_hold = list(
 		/obj/item/ammo_magazine/handful,
 	)
+	storage_slots = 7
 
 /obj/item/clothing/accessory/storage/webbing/m3/small
 	name = "\improper M3 Pattern Small Pouch Webbing"
@@ -1813,7 +1911,7 @@
 	hold = /obj/item/storage/internal/accessory/black_vest/m3grenade
 
 /obj/item/storage/internal/accessory/black_vest/m3grenade
-	storage_slots = 7
+	storage_slots = 10
 	can_hold = list(
 		/obj/item/explosive/grenade/high_explosive,
 		/obj/item/explosive/grenade/high_explosive/super,
@@ -1867,7 +1965,7 @@
 	hold = /obj/item/storage/internal/accessory/black_vest/m3grenade/recon
 
 /obj/item/storage/internal/accessory/black_vest/m3grenade/recon
-	storage_slots = 10
+	storage_slots = 15
 
 /obj/item/clothing/accessory/storage/webbing/m3/recon/shotgun
 	name = "\improper M3-R Pattern Shell Webbing"
@@ -1876,7 +1974,7 @@
 	hold = /obj/item/storage/internal/accessory/black_vest/m3shotgun/recon
 
 /obj/item/storage/internal/accessory/black_vest/m3shotgun/recon
-	storage_slots = 7
+	storage_slots = 10
 
 /obj/item/clothing/accessory/storage/webbing/m3/recon/medic
 	name = "\improper M3-R Pattern Corpsman Webbing"
@@ -1936,7 +2034,7 @@
 	hold = /obj/item/storage/internal/accessory/black_vest/m56/preset
 
 /obj/item/storage/internal/accessory/black_vest/m56
-	storage_slots = 3
+	storage_slots = 4
 
 /obj/item/storage/internal/accessory/black_vest/m56/preset/fill_preset_inventory()
 	new /obj/item/storage/box/mre(src)
@@ -1952,7 +2050,7 @@
 	hold = /obj/item/storage/internal/accessory/black_vest/m56/grenade
 
 /obj/item/storage/internal/accessory/black_vest/m56/grenade
-	storage_slots = 4
+	storage_slots = 7
 	can_hold = list(
 		/obj/item/explosive/grenade/high_explosive,
 		/obj/item/explosive/grenade/high_explosive/super,
