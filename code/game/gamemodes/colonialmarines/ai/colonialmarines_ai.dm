@@ -85,6 +85,7 @@
 /datum/game_mode/colonialmarines/ai/check_queen_status()
 	return
 
+// SS220 EDIT - START: CM-PVE PR #1295 squad mappings retain existing platoons
 GLOBAL_LIST_INIT(platoon_to_jobs, list(/datum/squad/marine/alpha = list(/datum/job/command/bridge/ai = JOB_SO,\
 		/datum/job/marine/leader/ai = JOB_SQUAD_LEADER,\
 		/datum/job/marine/medic/ai = JOB_SQUAD_MEDIC,\
@@ -153,7 +154,18 @@ GLOBAL_LIST_INIT(platoon_to_jobs, list(/datum/squad/marine/alpha = list(/datum/j
 		/datum/squad/marine/clf = list(/datum/job/marine/leader/ai/clf = JOB_SQUAD_LEADER,\
 		/datum/job/marine/engineer/ai/clf = JOB_SQUAD_ENGI,\
 		/datum/job/marine/medic/ai/clf = JOB_SQUAD_MEDIC,\
-		/datum/job/marine/standard/ai/clf =  JOB_SQUAD_MARINE)))
+		/datum/job/marine/standard/ai/clf =  JOB_SQUAD_MARINE),\
+		/datum/squad/marine/imperial = list(/datum/job/marine/standard/ai/imperial = JOB_SQUAD_MARINE,\
+		/datum/job/marine/leader/ai/imperial = JOB_SQUAD_LEADER,\
+		/datum/job/marine/medic/ai/imperial = JOB_SQUAD_MEDIC,\
+		/datum/job/marine/tl/ai/imperial = JOB_SQUAD_TEAM_LEADER,\
+		/datum/job/marine/standard/ai/vox = JOB_SQUAD_RTO,\
+		/datum/job/marine/specialist/ai/imperial = JOB_SQUAD_SPECIALIST),\
+		/datum/squad/marine/stormtrooper = list(/datum/job/marine/standard/ai/stormtrooper = JOB_SQUAD_MARINE,\
+		/datum/job/marine/leader/ai/stormtrooper = JOB_SQUAD_LEADER,\
+		/datum/job/marine/medic/ai/stormtrooper = JOB_SQUAD_MEDIC,\
+		/datum/job/marine/tl/ai/stormtrooper = JOB_SQUAD_TEAM_LEADER,\
+		/datum/job/marine/specialist/ai/stormtrooper = JOB_SQUAD_SPECIALIST)))
 
 GLOBAL_LIST_INIT(platoon_to_role_list, list(/datum/squad/marine/alpha = ROLES_AI,\
 												/datum/squad/marine/upp = ROLES_AI_UPP,\
@@ -166,10 +178,13 @@ GLOBAL_LIST_INIT(platoon_to_role_list, list(/datum/squad/marine/alpha = ROLES_AI
 												/datum/squad/marine/movie = ROLES_AI_MARINE_MOVIE,\
 												/datum/squad/marine/upp/movie = ROLES_AI_UPP_MOVIE,\
 // SS220 EDIT - END
-												/datum/squad/marine/clf = ROLES_AI_CLF))
+												/datum/squad/marine/clf = ROLES_AI_CLF,\
+		/datum/squad/marine/imperial = ROLES_IMPPLT,\
+		/datum/squad/marine/stormtrooper = ROLES_STRMPLT))
 
 // SS220 EDIT - START
 /*
+// SS220 EDIT - END: CM-PVE PR #1295 squad mappings
 GLOBAL_LIST_INIT(personal_weapons_list, list(
 	"Ithaca 37 shotgun-stakeout" = /obj/item/storage/large_holster/m37/full/noammo,
 	"Ithaca 37 shotgun-traditional" = /obj/item/weapon/gun/shotgun/pump/stock,

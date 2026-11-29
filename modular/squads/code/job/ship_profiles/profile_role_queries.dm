@@ -87,7 +87,7 @@
 	else if(platoon_type == /datum/squad/marine/alpha)
 		keep_types += list(/datum/squad/marine/bravo, /datum/squad/marine/charlie, /datum/squad/marine/delta)
 
-	for(var/extra_type in list(/datum/squad/marine/sof/forecon, /datum/squad/marine/upp/secondary, /datum/squad/marine/pmc/secondary))
+	for(var/extra_type in list(/datum/squad/marine/sof/forecon, /datum/squad/marine/upp/secondary, /datum/squad/marine/pmc/secondary, /datum/squad/marine/imperial/secondary, /datum/squad/marine/stormtrooper/secondary))
 		add_unique_ship_platoon_value(keep_types, extra_type)
 
 	return keep_types

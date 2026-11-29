@@ -422,6 +422,7 @@
 /datum/asset/spritesheet/gun_lineart/register()
 	var/icon_file = 'icons/obj/items/weapons/guns/lineart.dmi'
 	InsertAll("", icon_file)
+	insert_warhammer_gun_art() // SS220 EDIT: register imported PR1295 weapon art
 
 	for(var/obj/item/weapon/gun/current_gun as anything in subtypesof(/obj/item/weapon/gun))
 		if(isnull(initial(current_gun.icon_state)))

@@ -6,6 +6,9 @@
 #define PMC_COMMAND_ANNOUNCE "PMC Command Announcement"
 #define TWE_COMMAND_ANNOUNCE "Royal Marines Command Announcement"
 #define UNSC_COMMAND_ANNOUNCE "UNSC Command Announcement" // SS220 EDIT: HALO UNSC faction announcement title
+// SS220 EDIT - START: CM-PVE PR #1295 integration
+#define IMPERIAL_COMMAND_ANNOUNCE "Imperial Guard Command Announcement"
+// SS220 EDIT - END
 #define QUEEN_ANNOUNCE "The words of the Queen reverberate in your head..."
 #define QUEEN_MOTHER_ANNOUNCE "Queen Mother Psychic Directive"
 #define XENO_GENERAL_ANNOUNCE "You sense something unusual..." //general xeno announcement that don't involve Queen, for nuke for example

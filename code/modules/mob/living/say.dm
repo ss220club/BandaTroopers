@@ -37,6 +37,12 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	":5" = RADIO_CHANNEL_IASF, ".5" = RADIO_CHANNEL_IASF, "#5" = RADIO_CHANNEL_IASF,
 	"#6" = RADIO_CHANNEL_FREELANCER, // SS220 EDIT: dedicated key for the Rust Rat channel
 	//6-9 available, CLF not in use, channels available for overwrite.
+	// SS220 EDIT - START: CM-PVE PR #1295 integration
+	":7" = RADIO_CHANNEL_IMP_GUARD, ".7" = RADIO_CHANNEL_IMP_GUARD, "#7" = RADIO_CHANNEL_IMP_GUARD,
+	":8" = RADIO_CHANNEL_STORMTROOPER, ".8" = RADIO_CHANNEL_STORMTROOPER, "#8" = RADIO_CHANNEL_STORMTROOPER,
+	":9" = RADIO_CHANNEL_TRAITOR, ".9" = RADIO_CHANNEL_TRAITOR, "#9" = RADIO_CHANNEL_TRAITOR,
+	//7-9 available, CLF not in use, channels available for overwrite.
+	// SS220 EDIT - END
 ))
 
 /proc/channel_to_prefix(channel)

@@ -65,6 +65,7 @@
 #define MOB_HUD_FACTION_HC 30 // SS220 EDIT: Hyperdyne faction HUD without colliding with local factions.
 #define MOB_HUD_FACTION_PAP 31 // SS220 EDIT: People's Armed Police HUD without colliding with local factions.
 #define MOB_HUD_FACTION_FREELANCER 32 // Rust Rat tactical map and squad HUD.
+#define MOB_HUD_FACTION_IMPERIAL 33 // SS220 EDIT: unique Imperial HUD slot
 
 //for SL/FTL/LZ targeting on locator huds
 #define TRACKER_SL "track_sl"

@@ -375,6 +375,11 @@
 	user.show_speech_bubble("warcry")
 
 /datum/emote/living/carbon/human/warcry/get_sound(mob/living/user)
+	// SS220 EDIT - START: Imperial Guard faction warcry from CM-PVE PR1295 port
+	var/faction_sound = get_warhammer_warcry_sound(user)
+	if(faction_sound)
+		return faction_sound
+	// SS220 EDIT - END
 	var/language_sound = get_language_warcry_sound(user)
 	if(language_sound)
 		return language_sound

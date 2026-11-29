@@ -92,3 +92,9 @@
 
 #define RADIO_CHANNEL_YAUTJA "Yautja"
 
+// SS220 EDIT - START: CM-PVE PR #1295 integration
+//40k frequencies
+#define RADIO_CHANNEL_IMP_GUARD "Imperial Guard"
+#define RADIO_CHANNEL_STORMTROOPER "Stormtrooper"
+#define RADIO_CHANNEL_TRAITOR "Traitor Guard"
+// SS220 EDIT - END

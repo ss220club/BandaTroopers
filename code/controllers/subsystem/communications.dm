@@ -162,6 +162,13 @@ Radiochat range: 1441 to 1489 (most devices refuse to be tune to other frequency
 //Civilian channels
 #define COLONY_FREQ 1469
 
+// SS220 EDIT - START: CM-PVE PR #1295 integration
+//40k frequencies
+#define IMP_GUARD_FREQ 1520
+#define STORMTROOPER_FREQ 1521
+#define TRAITOR_FREQ 1522
+
+// SS220 EDIT - END
 #define AI_FREQ 1500
 #define ODST_FREQ 1503 // SS220 EDIT: HALO ODST squad frequency
 
@@ -248,6 +255,12 @@ GLOBAL_LIST_INIT(radiochannels, list(
 
 	RADIO_CHANNEL_REBEL_UA = PFA_FREQ,
 	RADIO_CHANNEL_REBEL_TWE = JSC_FREQ,
+	// SS220 EDIT - START: CM-PVE PR #1295 integration
+
+	RADIO_CHANNEL_IMP_GUARD = IMP_GUARD_FREQ,
+	RADIO_CHANNEL_STORMTROOPER = STORMTROOPER_FREQ,
+	RADIO_CHANNEL_TRAITOR = TRAITOR_FREQ,
+	// SS220 EDIT - END
 ))
 
 // Response Teams
@@ -273,6 +286,14 @@ GLOBAL_LIST_INIT(radiochannels, list(
 
 //Depts - used for colors in headset.dm, as well as deciding what the marine comms tower can listen into
 #define DEPT_FREQS list(COMM_FREQ, MED_FREQ, ENG_FREQ, SEC_FREQ, SENTRY_FREQ, ALPHA_FREQ, BRAVO_FREQ, CHARLIE_FREQ, DELTA_FREQ, ECHO_FREQ, CRYO_FREQ, REQ_FREQ, JTAC_FREQ, INTEL_FREQ, WY_FREQ, ASF_FREQ, ARM_FREQ)
+// SS220 EDIT - START: CM-PVE PR #1295 integration
+
+// Imperial Guard Frequencies
+#define IMP_GUARD_FREQS list(IMP_GUARD_FREQ, STORMTROOPER_FREQ)
+
+// Traitor Frequencies
+#define TRAITOR_FREQS list(TRAITOR_FREQ)
+// SS220 EDIT - END
 
 #define TRANSMISSION_WIRE 0
 #define TRANSMISSION_RADIO 1
@@ -365,6 +386,11 @@ SUBSYSTEM_DEF(radio)
 		"[HDC_FREQ]" = "hdcradio",
 		"[PFA_FREQ]" = "pfaradio",
 		"[JSC_FREQ]" = "jscradio",
+		// SS220 EDIT - START: CM-PVE PR #1295 integration
+		"[IMP_GUARD_FREQ]" = "guardradio",
+		"[STORMTROOPER_FREQ]" = "hcradio",
+		"[TRAITOR_FREQ]" = "syndradio"
+		// SS220 EDIT - END
 	)
 
 /datum/controller/subsystem/radio/proc/add_object(obj/device as obj, new_frequency as num, filter = null as text|null)

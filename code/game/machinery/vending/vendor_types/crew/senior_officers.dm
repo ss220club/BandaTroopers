@@ -2,7 +2,9 @@
 	name = "\improper ColMarTech Senior Officer Equipment Rack"
 	desc = "An automated equipment vendor for Senior Officers."
 	req_access = list(ACCESS_MARINE_SENIOR)
-	vendor_role = list(JOB_CHIEF_POLICE, JOB_CMO, JOB_XO, JOB_CHIEF_ENGINEER, JOB_CHIEF_REQUISITION, JOB_AUXILIARY_OFFICER)
+	// SS220 EDIT - START: CM-PVE PR #1295 integration
+	vendor_role = list(JOB_CHIEF_POLICE, JOB_CMO, JOB_XO, JOB_CHIEF_ENGINEER, JOB_CHIEF_REQUISITION, JOB_AUXILIARY_OFFICER, JOB_IMP_LT)
+	// SS220 EDIT - END
 
 /obj/structure/machinery/cm_vending/clothing/senior_officer/get_listed_products(mob/user)
 	if(!user)
@@ -12,6 +14,9 @@
 		combined += GLOB.cm_vending_clothing_req_officer
 		combined += GLOB.cm_vending_clothing_cmo
 		combined += GLOB.cm_vending_clothing_military_police_chief
+		// SS220 EDIT - START: CM-PVE PR #1295 integration
+		combined += GLOB.cm_vending_clothing_imperial_officer
+		// SS220 EDIT - END
 		return combined
 	if(user.job == JOB_XO)
 		return GLOB.cm_vending_clothing_xo
@@ -25,6 +30,10 @@
 		return GLOB.cm_vending_clothing_military_police_chief
 	else if(user.job == JOB_AUXILIARY_OFFICER)
 		return GLOB.cm_vending_clothing_auxiliary_officer
+	// SS220 EDIT - START: CM-PVE PR #1295 integration
+	else if(user.job == JOB_IMP_LT)
+		return GLOB.cm_vending_clothing_imperial_officer
+	// SS220 EDIT - END
 	return ..()
 
 
@@ -536,3 +545,5 @@ GLOBAL_LIST_INIT(cm_vending_clothing_auxiliary_officer, list(
 		/obj/item/clothing/head/marine/peaked,
 		/obj/item/clothing/under/marine/dress,
 	)
+
+//------------ CHIEF REQ ---------------

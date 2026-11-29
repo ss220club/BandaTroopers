@@ -585,6 +585,9 @@ GLOBAL_LIST_INIT(uniform_categories, list(
 #define PHONE_MARINE "Marine"
 #define PHONE_UPP_SOLDIER "Soldier"
 #define PHONE_IO "IO"
+// SS220 EDIT - START: CM-PVE PR #1295 integration
+#define PHONE_GUARD "Guardsman"
+// SS220 EDIT - END
 
 #define PHONE_DND_FORCED 2
 #define PHONE_DND_ON 1

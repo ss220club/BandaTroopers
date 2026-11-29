@@ -94,3 +94,9 @@ endmap
 
 map ss_petr
 endmap
+
+map outpost_tertius_decimus
+endmap
+
+map lance_of_asricus
+endmap

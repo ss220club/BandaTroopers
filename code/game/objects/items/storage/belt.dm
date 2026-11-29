@@ -765,6 +765,9 @@
 		/obj/item/ammo_magazine/revolver,
 		/obj/item/ammo_magazine/sniper,
 		/obj/item/ammo_magazine/handful,
+		// SS220 EDIT - START: CM-PVE PR #1295 integration
+		/obj/item/ammo_magazine/lasgun,
+		// SS220 EDIT - END
 		/obj/item/explosive/grenade,
 		/obj/item/explosive/mine,
 		/obj/item/reagent_container/food/snacks,
@@ -1521,10 +1524,16 @@
 	storage_slots = 7
 	can_hold = list(
 		/obj/item/weapon/gun/pistol,
+		// SS220 EDIT - START: CM-PVE PR #1295 integration
+		/obj/item/weapon/gun/lasgun/laspistol,
+		// SS220 EDIT - END
 		/obj/item/ammo_magazine/pistol,
 		/obj/item/ammo_magazine/pistol/heavy,
 		/obj/item/ammo_magazine/pistol/heavy/super,
 		/obj/item/ammo_magazine/pistol/heavy/super/highimpact,
+		// SS220 EDIT - START: CM-PVE PR #1295 integration
+		/obj/item/ammo_magazine/lasgun/laspistol,
+		// SS220 EDIT - END
 	)
 	cant_hold = list(
 		/obj/item/weapon/gun/pistol/smart,

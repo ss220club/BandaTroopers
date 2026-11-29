@@ -679,6 +679,7 @@
 		"Faction US Army HUD" = MOB_HUD_FACTION_ARMY,
 		"Faction USASF HUD" = MOB_HUD_FACTION_NAVY,
 		"Faction IASF HUD" = MOB_HUD_FACTION_IASF,
+		"Faction Imperial HUD" = MOB_HUD_FACTION_IMPERIAL, // SS220 EDIT: port PR1295 ghost HUD
 	)
 
 	var/hud_choice = tgui_input_list(usr, "Choose a HUD to toggle", "Toggle HUD prefs", hud_options)

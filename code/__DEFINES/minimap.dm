@@ -20,7 +20,8 @@
 #define MINIMAP_FLAG_UNSC (1<<17)
 #define MINIMAP_FLAG_COVENANT (1<<18)
 #define MINIMAP_FLAG_FREELANCER (1<<19)
-#define MINIMAP_FLAG_ALL (1<<20) - 1
+#define MINIMAP_FLAG_IMPERIAL_GUARD (1<<20) // SS220 EDIT: preserve existing faction bits
+#define MINIMAP_FLAG_ALL (1<<21) - 1
 // SS220 EDIT - END
 
 ///The minimap zoom scale

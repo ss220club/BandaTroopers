@@ -1240,8 +1240,14 @@
 	/obj/item/weapon/gun/pistol,
 	/obj/item/weapon/gun/energy/taser,
 	/obj/item/weapon/gun/revolver,
+	// SS220 EDIT - START: CM-PVE PR #1295 integration
+	/obj/item/weapon/gun/lasgun/laspistol,
+	// SS220 EDIT - END
 	/obj/item/ammo_magazine/pistol,
 	/obj/item/ammo_magazine/revolver,
+	// SS220 EDIT - START: CM-PVE PR #1295 integration
+	/obj/item/ammo_magazine/lasgun/laspistol,
+	// SS220 EDIT - END
 	/obj/item/weapon/gun/flare,
 	/obj/item/device/flashlight/flare
 	)

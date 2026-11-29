@@ -292,6 +292,10 @@ GLOBAL_LIST_EMPTY(all_static_telecomms_towers)
 					freq_listening |= PMC_FREQS
 				if(FACTION_TWE)
 					freq_listening |= RMC_FREQ
+				// SS220 EDIT - START: CM-PVE PR #1295 integration
+				if(FACTION_IMPERIAL_GUARD)
+					freq_listening |= IMP_GUARD_FREQ
+				// SS220 EDIT - END
 				if(FACTION_YAUTJA)
 					to_chat(user, SPAN_WARNING("You decide to leave the human machine alone."))
 					return

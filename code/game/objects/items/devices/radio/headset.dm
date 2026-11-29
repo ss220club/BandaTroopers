@@ -491,6 +491,10 @@
 		else if(hud_type == MOB_HUD_FACTION_COVENANT)
 			marker_flags = MINIMAP_FLAG_COVENANT
 		// SS220 EDIT - END
+		// SS220 EDIT - START: CM-PVE PR #1295 integration
+		else if(hud_type == MOB_HUD_FACTION_IMPERIAL)
+			marker_flags = MINIMAP_FLAG_IMPERIAL_GUARD
+		// SS220 EDIT - END
 
 	if(wearer.undefibbable)
 		set_undefibbable_on_minimap(z_level, marker_flags)

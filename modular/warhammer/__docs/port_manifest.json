@@ -1,0 +1,1109 @@
+{
+  "source_pr": "https://github.com/cmss13-devs/cmss13-pve/pull/1295",
+  "source_head": "f4ff3ac39a4677a22126af9963a8ab80f90913c8",
+  "source_merge_base": "82e1ba4ff01af230750133cc493cdd300ffee053",
+  "feature_baseline": "a809fede0f",
+  "files": [
+    {
+      "source": "code/__DEFINES/equipment.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/__DEFINES/equipment.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/__DEFINES/job.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/__DEFINES/job.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/__DEFINES/minimap.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/__DEFINES/minimap.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/__DEFINES/mob_hud.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/__DEFINES/mob_hud.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/__DEFINES/mode.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/__DEFINES/mode.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/__DEFINES/paygrade_defs/civilian.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/__DEFINES/paygrade_defs/civilian.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/__DEFINES/radio.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/__DEFINES/radio.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/controllers/subsystem/communications.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/controllers/subsystem/communications.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/controllers/subsystem/minimap.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/controllers/subsystem/minimap.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/datums/ammo/bullet/pistol.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/datums/ammo/bullet/pistol.dm",
+        "modular/warhammer/code/datums/ammo/bullet/pistol.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/datums/ammo/energy.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/datums/ammo/energy.dm",
+        "modular/warhammer/code/datums/ammo/energy.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/datums/beam.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/datums/beam.dm",
+        "modular/warhammer/code/datums/beam.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/datums/factions/imperial_guard.dm",
+      "source_status": "A",
+      "destinations": [
+        "modular/warhammer/code/datums/factions/imperial_guard.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/datums/mob_hud.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/datums/mob_hud.dm",
+        "modular/warhammer/code/datums/mob_hud.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/datums/paygrades/factions/other/civilian.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/datums/paygrades/factions/other/civilian.dm",
+        "modular/warhammer/code/datums/paygrades/factions/other/civilian.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/defines/procs/announcement.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/defines/procs/announcement.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/area/Outpost_Tertius_Decimus.dm",
+      "source_status": "A",
+      "destinations": [
+        "modular/warhammer/code/game/area/Outpost_Tertius_Decimus.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/gamemodes/colonialmarines/ai/colonialmarines_ai.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/gamemodes/colonialmarines/ai/colonialmarines_ai.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/gamemodes/colonialmarines/colonialmarines.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/gamemodes/colonialmarines/colonialmarines.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/jobs/job/marine/squad/leader.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/jobs/job/marine/squad/leader.dm",
+        "modular/warhammer/code/game/jobs/job/marine/squad/leader.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/jobs/job/marine/squad/medic.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/jobs/job/marine/squad/medic.dm",
+        "modular/warhammer/code/game/jobs/job/marine/squad/medic.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/jobs/job/marine/squad/specialist.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/jobs/job/marine/squad/specialist.dm",
+        "modular/warhammer/code/game/jobs/job/marine/squad/specialist.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/jobs/job/marine/squad/standard.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/jobs/job/marine/squad/standard.dm",
+        "modular/warhammer/code/game/jobs/job/marine/squad/standard.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/jobs/job/marine/squad/tl.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/jobs/job/marine/squad/tl.dm",
+        "modular/warhammer/code/game/jobs/job/marine/squad/tl.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/jobs/job/marine/squads.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/jobs/job/marine/squads.dm",
+        "modular/warhammer/code/game/jobs/job/marine/squads.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/machinery/computer/groundside_operations.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/machinery/computer/groundside_operations.dm",
+        "modular/warhammer/code/game/machinery/computer/groundside_operations.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/machinery/telecomms/presets.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/machinery/telecomms/presets.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/machinery/vending/vendor_types/crew/senior_officers.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/machinery/vending/vendor_types/crew/senior_officers.dm",
+        "modular/warhammer/officer_catalog.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/machinery/vending/vendor_types/squad_prep/squad_leader.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/machinery/vending/vendor_types/squad_prep/squad_leader.dm",
+        "modular/warhammer/code/game/machinery/vending/vendor_types/squad_prep/squad_leader.dm",
+        "modular/warhammer/leader_catalog.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/machinery/vending/vendor_types/squad_prep/squad_medic.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/machinery/vending/vendor_types/squad_prep/squad_medic.dm",
+        "modular/warhammer/code/game/machinery/vending/vendor_types/squad_prep/squad_medic.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/machinery/vending/vendor_types/squad_prep/squad_prep.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/machinery/vending/vendor_types/squad_prep/squad_prep.dm",
+        "modular/warhammer/code/game/machinery/vending/vendor_types/squad_prep/squad_prep.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/objects/effects/landmarks/landmarks.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/objects/effects/landmarks/landmarks.dm",
+        "modular/warhammer/code/game/objects/effects/landmarks/landmarks.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/objects/items/devices/cictablet.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/objects/items/devices/cictablet.dm",
+        "modular/warhammer/code/game/objects/items/devices/cictablet.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/objects/items/devices/helmet_visors.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/objects/items/devices/helmet_visors.dm",
+        "modular/warhammer/code/game/objects/items/devices/helmet_visors.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/objects/items/devices/radio/encryptionkey.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/objects/items/devices/radio/encryptionkey.dm",
+        "modular/warhammer/code/game/objects/items/devices/radio/encryptionkey.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/objects/items/devices/radio/headset.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/objects/items/devices/radio/headset.dm",
+        "modular/warhammer/code/game/objects/items/devices/radio/headset.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/objects/items/explosives/grenades/marines.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/objects/items/explosives/grenades/marines.dm",
+        "modular/warhammer/code/game/objects/items/explosives/grenades/marines.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/objects/items/storage/backpack.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/objects/items/storage/backpack.dm",
+        "modular/warhammer/code/game/objects/items/storage/backpack.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/objects/items/storage/belt.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/objects/items/storage/belt.dm",
+        "modular/warhammer/code/game/objects/items/storage/belt.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/objects/items/storage/pouch.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/objects/items/storage/pouch.dm",
+        "modular/warhammer/code/game/objects/items/storage/pouch.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/objects/items/tools/flame_tools.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/objects/items/tools/flame_tools.dm",
+        "modular/warhammer/code/game/objects/items/tools/flame_tools.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/objects/items/weapons/40k.dm",
+      "source_status": "A",
+      "destinations": [
+        "modular/warhammer/code/game/objects/items/weapons/40k.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/objects/structures/crates_lockers/closets/job_closets.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/objects/structures/crates_lockers/closets/job_closets.dm",
+        "modular/warhammer/code/game/objects/structures/crates_lockers/closets/job_closets.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/objects/structures/crates_lockers/closets/secure/marine_personal.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/objects/structures/crates_lockers/closets/secure/marine_personal.dm",
+        "modular/warhammer/code/game/objects/structures/crates_lockers/closets/secure/marine_personal.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/game/objects/structures/gun_rack.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/game/objects/structures/gun_rack.dm",
+        "modular/warhammer/code/game/objects/structures/gun_rack.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/global.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/global.dm",
+        "modular/squads/code/job/ship_profiles/profile_registry.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/admin/game_master/game_master.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/admin/game_master/game_master.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/almayer/machinery.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/almayer/machinery.dm",
+        "modular/warhammer/code/modules/almayer/machinery.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/client/preferences_toggles.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/client/preferences_toggles.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/clothing/head/head.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/clothing/head/head.dm",
+        "modular/warhammer/code/modules/clothing/head/head.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/clothing/head/helmet.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/clothing/head/helmet.dm",
+        "modular/warhammer/code/modules/clothing/head/helmet.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/clothing/masks/miscellaneous.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/clothing/masks/miscellaneous.dm",
+        "modular/warhammer/code/modules/clothing/masks/miscellaneous.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/clothing/suits/armor.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/clothing/suits/armor.dm",
+        "modular/warhammer/code/modules/clothing/suits/armor.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/clothing/suits/marine_armor/ert.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/clothing/suits/marine_armor/ert.dm",
+        "modular/warhammer/code/modules/clothing/suits/marine_armor/ert.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/clothing/under/marine_uniform.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/clothing/under/marine_uniform.dm",
+        "modular/warhammer/code/modules/clothing/under/marine_uniform.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/clothing/under/ties.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/clothing/under/ties.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/cm_marines/equipment/kit_boxes.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/cm_marines/equipment/kit_boxes.dm",
+        "modular/warhammer/code/modules/cm_marines/equipment/kit_boxes.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/cm_marines/overwatch.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/cm_marines/overwatch.dm",
+        "modular/warhammer/code/modules/cm_marines/overwatch.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/gear_presets/40k/imperial_guard.dm",
+      "source_status": "A",
+      "destinations": [
+        "modular/warhammer/code/modules/gear_presets/40k/imperial_guard.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/gear_presets/40k/imperial_guard_pve.dm",
+      "source_status": "A",
+      "destinations": [
+        "modular/warhammer/code/modules/gear_presets/40k/imperial_guard_pve.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/gear_presets/40k/stormtrooper.dm",
+      "source_status": "A",
+      "destinations": [
+        "modular/warhammer/code/modules/gear_presets/40k/stormtrooper.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/gear_presets/40k/stormtrooper_pve.dm",
+      "source_status": "A",
+      "destinations": [
+        "modular/warhammer/code/modules/gear_presets/40k/stormtrooper_pve.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/gear_presets/40k/traitors.dm",
+      "source_status": "A",
+      "destinations": [
+        "modular/warhammer/code/modules/gear_presets/40k/traitors.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/gear_presets/_select_equipment.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/gear_presets/_select_equipment.dm",
+        "modular/warhammer/code/modules/gear_presets/_select_equipment.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/maptext_alerts/misc_alert.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/maptext_alerts/misc_alert.dm",
+        "modular/warhammer/code/modules/maptext_alerts/misc_alert.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/mob/dead/observer/observer.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/mob/dead/observer/observer.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/mob/living/carbon/human/ai/ai_spawner/40k/ai_presets_traitor.dm",
+      "source_status": "A",
+      "destinations": [
+        "modular/warhammer/code/modules/mob/living/carbon/human/ai/ai_spawner/40k/ai_presets_traitor.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/mob/living/carbon/human/ai/brain/ai_brain_factions.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/mob/living/carbon/human/ai/brain/ai_brain_factions.dm",
+        "modular/warhammer/code/modules/mob/living/carbon/human/ai/brain/ai_brain_factions.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/mob/living/carbon/human/ai/squad_spawner/40k/squad_traitor.dm",
+      "source_status": "A",
+      "destinations": [
+        "modular/warhammer/code/modules/mob/living/carbon/human/ai/squad_spawner/40k/squad_traitor.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/mob/living/carbon/human/human.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/mob/living/carbon/human/human.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/mob/living/say.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/mob/living/say.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/mob/new_player/preferences_setup.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/mob/new_player/preferences_setup.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/projectiles/ammo_boxes/grenade_boxes.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/projectiles/ammo_boxes/grenade_boxes.dm",
+        "modular/warhammer/code/modules/projectiles/ammo_boxes/grenade_boxes.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/projectiles/ammo_boxes/magazine_boxes.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/projectiles/ammo_boxes/magazine_boxes.dm",
+        "modular/warhammer/code/modules/projectiles/ammo_boxes/magazine_boxes.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/projectiles/gun_attachables.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/projectiles/gun_attachables.dm",
+        "modular/warhammer/code/modules/projectiles/gun_attachables.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/projectiles/guns/40k/boltguns.dm",
+      "source_status": "A",
+      "destinations": [
+        "modular/warhammer/code/modules/projectiles/guns/40k/boltguns.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/projectiles/guns/40k/flamer.dm",
+      "source_status": "A",
+      "destinations": [
+        "modular/warhammer/code/modules/projectiles/guns/40k/flamer.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/projectiles/guns/40k/lasguns.dm",
+      "source_status": "A",
+      "destinations": [
+        "modular/warhammer/code/modules/projectiles/guns/40k/lasguns.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/projectiles/guns/40k/launcher.dm",
+      "source_status": "A",
+      "destinations": [
+        "modular/warhammer/code/modules/projectiles/guns/40k/launcher.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/projectiles/guns/40k/melta.dm",
+      "source_status": "A",
+      "destinations": [
+        "modular/warhammer/code/modules/projectiles/guns/40k/melta.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/projectiles/guns/40k/plasmagun.dm",
+      "source_status": "A",
+      "destinations": [
+        "modular/warhammer/code/modules/projectiles/guns/40k/plasmagun.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/projectiles/guns/pistols.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/projectiles/guns/pistols.dm",
+        "modular/warhammer/code/modules/projectiles/guns/pistols.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/projectiles/guns/revolvers.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/projectiles/guns/revolvers.dm",
+        "modular/warhammer/code/modules/projectiles/guns/revolvers.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/projectiles/guns/rifles.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/projectiles/guns/rifles.dm",
+        "modular/warhammer/code/modules/projectiles/guns/rifles.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/projectiles/guns/smgs.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/projectiles/guns/smgs.dm",
+        "modular/warhammer/code/modules/projectiles/guns/smgs.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/projectiles/magazines/40k.dm",
+      "source_status": "A",
+      "destinations": [
+        "modular/warhammer/code/modules/projectiles/magazines/40k.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "code/modules/projectiles/magazines/specialist.dm",
+      "source_status": "M",
+      "destinations": [
+        "code/modules/projectiles/magazines/specialist.dm",
+        "modular/warhammer/code/modules/projectiles/magazines/specialist.dm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "colonialmarines.dme",
+      "source_status": "M",
+      "destinations": [
+        "colonialmarines.dme",
+        "modular/modular.dme",
+        "modular/warhammer/_warhammer.dme"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "icons/effects/beam.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/effects/beam.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/mob/hud/marine_hud.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/mob/hud/marine_hud.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/mob/humans/onmob/head_1.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/mob/humans/onmob/head_1.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/mob/humans/onmob/items_lefthand_0.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/mob/humans/onmob/items_lefthand_0.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/mob/humans/onmob/items_lefthand_1.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/mob/humans/onmob/items_lefthand_1.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/mob/humans/onmob/items_righthand_0.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/mob/humans/onmob/items_righthand_0.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/mob/humans/onmob/items_righthand_1.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/mob/humans/onmob/items_righthand_1.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/mob/humans/onmob/mask.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/mob/humans/onmob/mask.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/mob/humans/onmob/suit_1.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/mob/humans/onmob/suit_1.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/mob/humans/onmob/uniform_0.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/mob/humans/onmob/uniform_0.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/obj/items/candle.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/obj/items/candle.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/obj/items/clothing/belts.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/obj/items/clothing/belts.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/obj/items/clothing/cm_hats.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/obj/items/clothing/cm_hats.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/obj/items/clothing/cm_suits.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/obj/items/clothing/cm_suits.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/obj/items/clothing/masks.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/obj/items/clothing/masks.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/obj/items/clothing/uniforms.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/obj/items/clothing/uniforms.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/obj/items/weapons/grenade.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/obj/items/weapons/grenade.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/obj/items/weapons/guns/ammo_boxes/boxes_and_lids.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/obj/items/weapons/guns/ammo_boxes/boxes_and_lids.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/obj/items/weapons/guns/ammo_boxes/text.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/obj/items/weapons/guns/ammo_boxes/text.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/obj/items/weapons/guns/ammo_by_faction/uscm.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/obj/items/weapons/guns/ammo_by_faction/uscm.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/obj/items/weapons/guns/attachments/barrel.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/obj/items/weapons/guns/attachments/barrel.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/obj/items/weapons/guns/attachments/rail.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/obj/items/weapons/guns/attachments/rail.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/obj/items/weapons/guns/guns_by_faction/uscm.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/obj/items/weapons/guns/guns_by_faction/uscm.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/obj/items/weapons/weapons.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/obj/items/weapons/weapons.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/obj/structures/gun_racks.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/obj/structures/gun_racks.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/obj/structures/machinery/vending.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/obj/structures/machinery/vending.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/obj/structures/props/tactical_map.dmi",
+      "source_status": "A",
+      "destinations": [
+        "icons/obj/structures/props/tactical_map.dmi"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "icons/turf/whiskeyoutpost.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/turf/whiskeyoutpost.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "icons/ui_icons/screen_alert_images.dmi",
+      "source_status": "M",
+      "destinations": [
+        "icons/ui_icons/screen_alert_images.dmi"
+      ],
+      "integration": "state merge; retain existing sprites"
+    },
+    {
+      "source": "map_config/shipmaps.txt",
+      "source_status": "M",
+      "destinations": [
+        "map_config/shipmaps.txt"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "maps/lance_of_asricus.json",
+      "source_status": "A",
+      "destinations": [
+        "maps/lance_of_asricus.json"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "maps/map_files/Lance_of_Asricus/Lance_of_Asricus.dmm",
+      "source_status": "A",
+      "destinations": [
+        "maps/map_files/Lance_of_Asricus/Lance_of_Asricus.dmm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "maps/map_files/Outpost_Tertius_Decimus/Outpost_Tertius_Decimus.dmm",
+      "source_status": "A",
+      "destinations": [
+        "maps/map_files/Outpost_Tertius_Decimus/Outpost_Tertius_Decimus.dmm"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "maps/outpost_tertius_decimus.json",
+      "source_status": "A",
+      "destinations": [
+        "maps/outpost_tertius_decimus.json"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "sound/weapons/chainsword_startup.ogg",
+      "source_status": "A",
+      "destinations": [
+        "sound/weapons/chainsword_startup.ogg"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "sound/weapons/gun_boltpistol.ogg",
+      "source_status": "A",
+      "destinations": [
+        "sound/weapons/gun_boltpistol.ogg"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "sound/weapons/gun_plasma.ogg",
+      "source_status": "A",
+      "destinations": [
+        "sound/weapons/gun_plasma.ogg"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "sound/weapons/gun_plasma_explode.ogg",
+      "source_status": "A",
+      "destinations": [
+        "sound/weapons/gun_plasma_explode.ogg"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "sound/weapons/gun_plasma_overcharge.ogg",
+      "source_status": "A",
+      "destinations": [
+        "sound/weapons/gun_plasma_overcharge.ogg"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "sound/weapons/lasgun_fire.ogg",
+      "source_status": "A",
+      "destinations": [
+        "sound/weapons/lasgun_fire.ogg"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "sound/weapons/laspistol_fire.ogg",
+      "source_status": "A",
+      "destinations": [
+        "sound/weapons/laspistol_fire.ogg"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "sound/weapons/powersword_end.ogg",
+      "source_status": "A",
+      "destinations": [
+        "sound/weapons/powersword_end.ogg"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    },
+    {
+      "source": "sound/weapons/powersword_startup.ogg",
+      "source_status": "A",
+      "destinations": [
+        "sound/weapons/powersword_startup.ogg"
+      ],
+      "integration": "complete source content with BandaTroopers integration"
+    }
+  ]
+}

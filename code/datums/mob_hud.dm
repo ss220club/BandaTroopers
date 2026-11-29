@@ -28,6 +28,9 @@ GLOBAL_LIST_INIT_TYPED(huds, /datum/mob_hud, flatten_numeric_alist(alist(
 	MOB_HUD_FACTION_MARSHAL = new /datum/mob_hud/faction/cmb(),
 	MOB_HUD_FACTION_UACG = new /datum/mob_hud/faction/guard(),
 	MOB_HUD_FACTION_FIL = new /datum/mob_hud/faction/fil(),
+	// SS220 EDIT - START: CM-PVE PR #1295 integration
+	MOB_HUD_FACTION_IMPERIAL = new /datum/mob_hud/faction/imperial(),
+	// SS220 EDIT - END
 	MOB_HUD_HUNTER = new /datum/mob_hud/hunter_hud(),
 	MOB_HUD_HUNTER_CLAN = new /datum/mob_hud/hunter_clan(),
 	MOB_HUD_EXECUTE = new /datum/mob_hud/execute_hud(),

@@ -139,7 +139,9 @@ GLOBAL_VAR_INIT(radio_communication_clarity, 100)
 
 	game_master_phone = new(null)
 	// SS220 EDIT - START
-	game_master_phone.AddComponent(/datum/component/phone/virtual/game_master, "Game Master", "white", "Company Command", null, PHONE_DND_ON, list(FACTION_MARINE, FACTION_UPP, FACTION_COLONIST, FACTION_WY, FACTION_TWE, FACTION_IASF, FACTION_PMC), list(FACTION_MARINE, FACTION_UPP, FACTION_COLONIST, FACTION_WY, FACTION_TWE, FACTION_IASF, FACTION_PMC), null, using_client)
+	// SS220 EDIT - START: CM-PVE PR #1295 integration
+	game_master_phone.AddComponent(/datum/component/phone/virtual/game_master, "Game Master", "white", "Company Command", null, PHONE_DND_ON, list(FACTION_MARINE, FACTION_UPP, FACTION_COLONIST, FACTION_WY, FACTION_TWE, FACTION_IASF, FACTION_PMC, FACTION_IMPERIAL_GUARD), list(FACTION_MARINE, FACTION_UPP, FACTION_COLONIST, FACTION_WY, FACTION_TWE, FACTION_IASF, FACTION_PMC, FACTION_IMPERIAL_GUARD), null, using_client)
+	// SS220 EDIT - END
 	// SS220 EDIT - END
 
 	game_master_client.click_intercept = src

@@ -420,6 +420,10 @@
 					H.add_hud_to(src, src)
 				if("Faction FIL HUD")
 					H = GLOB.huds[MOB_HUD_FACTION_FIL]
+				// SS220 EDIT - START: CM-PVE PR #1295 integration
+				if("Faction Imperial HUD")
+					H = GLOB.huds[MOB_HUD_FACTION_IMPERIAL]
+				// SS220 EDIT - END
 					H.add_hud_to(src, src)
 
 	see_invisible = INVISIBILITY_OBSERVER
