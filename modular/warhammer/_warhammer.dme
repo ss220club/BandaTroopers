@@ -84,3 +84,5 @@
 #include "warcry.dm"
 
 #include "inhand_art.dm"
+
+#include "medical_supplies.dm"

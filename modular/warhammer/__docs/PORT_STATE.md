@@ -20,7 +20,7 @@ The user's additional `for_the_emperor.mp3` is the Guard faction's `*warcry` sou
 - Register gun stats artwork using each imported weapon's own sprite.
 - Guard empty energy magazines and dispose replaced magazine objects; use the correct plasma-action datum.
 - Give the Imperial overwatch console its own minimap flag.
-- Source items missing dedicated hand frames display their own exact inventory artwork when held. No item types, inventory art or worn equipment art are replaced. Both normal and wielded weapon hand states are checked.
+- Ammunition uses exact directional hand frames extracted from the pinned source PR (generic_mag, generic_mag_e, flametank, flametank_e and box), isolated in modular DMI sheets. Inventory artwork is never enlarged onto the character for these types. Other imported items without source hand frames retain the inventory-art adapter. Both normal and wielded weapon hand states are checked.
 - Mark the pre-existing implicit `/datum/equipment_preset/corpse/wy` namespace abstract; concrete manager presets retain their flags and equipment.
 
 ## Starting the separate build
@@ -37,3 +37,10 @@ The ship configs are `maps/lance_of_asricus.json` and `maps/outpost_tertius_deci
 - Production delivery is rebuilt without CIBUILDING/UNIT_TESTS after successful validation.
 
 Existing unrelated map-config warnings (legacy LV/ice-colony preset aliases/weather) and offline StickyBan synchronization warnings are not introduced by this port. They are not evidence of successful port validation and are kept distinct from runtime/test failures.
+
+## Player-test fixes (2026-11-29)
+
+- Both equipment vendors stock exactly 10 filled medical packets and use Halo injector artwork. Both clothing vendors stock exactly 2 filled medical pouches. Module-specific subtypes remove UNSC branding without changing Halo gear elsewhere.
+- M4A3 pistols are removed from these vendors; other equipment and presets remain available.
+- Both specialist lockers accept their actual faction specialist job titles, offer a kit on first interaction even if unlocked, unlock/open after selection, and reject repeated claims. Original source kit contents are retained.
+- Focused runtime checks exercise all introduced ammunition full/empty in both actual hands, all imported item/gun appearances, complete presets, vendor quantities and contents, and successful one-time specialist kit dispensing. Engine-generated hand snapshots are kept under local output/warhammer-port.

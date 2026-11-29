@@ -9,6 +9,8 @@
 		var/datum/gear/gear = GLOB.gear_datums_by_name[gear_name]
 		if(length(gear.allowed_origins))
 			TEST_FAIL("[gear_name] still restricts loadout factions")
+	check_medical_vendors()
+	check_specialist_lockers()
 	var/mob/living/carbon/human/wearer = allocate(/mob/living/carbon/human)
 	var/datum/emote/living/carbon/human/warcry/warcry = new
 	wearer.faction = FACTION_IMPERIAL_GUARD
@@ -119,6 +121,24 @@
 		var/obj/item/item = allocate(item_type)
 		if(item.icon_state && !(item.icon_state in icon_states(item.icon, 1)))
 			TEST_FAIL("[item_type]: missing inventory state [item.icon_state] in [item.icon]")
+		if(istype(item, /obj/item/ammo_magazine) || istype(item, /obj/item/ammo_box))
+			for(var/filled in list(TRUE, FALSE))
+				if(istype(item, /obj/item/ammo_magazine))
+					var/obj/item/ammo_magazine/test_magazine = item
+					test_magazine.current_rounds = filled ? test_magazine.max_rounds : 0
+					test_magazine.update_icon()
+				for(var/left_hand in list(TRUE, FALSE))
+					if(left_hand)
+						wearer.put_in_l_hand(item)
+					else
+						wearer.put_in_r_hand(item)
+					var/image/held = wearer.overlays_standing[left_hand ? 6 : 5]
+					if(!held || held.icon != item.item_icons[left_hand ? WEAR_L_HAND : WEAR_R_HAND] || held.icon_state != item.get_icon_state(wearer, left_hand ? WEAR_L_HAND : WEAR_R_HAND))
+						TEST_FAIL("[item_type]: actual held appearance differs from PR hand art, hand [left_hand], filled [filled]")
+					if(filled && left_hand)
+						var/icon/snapshot = get_flat_icon_for_all_directions(wearer)
+						fcopy(snapshot, "output/warhammer-port/held-[replacetext("[item_type]", "/", "_")].dmi")
+					wearer.drop_inv_item_on_ground(item)
 		if(istype(item, /obj/item/ammo_magazine))
 			var/obj/item/ammo_magazine/magazine = item
 			magazine.current_rounds = 0
@@ -229,4 +249,41 @@
 			TEST_FAIL("Missing job mapping for [faction_squad]")
 		if(!length(GLOB.platoon_to_role_list[faction_squad]))
 			TEST_FAIL("Missing role mapping for [faction_squad]")
+/datum/unit_test/warhammer_port/proc/check_medical_vendors()
+	for(var/vendor_type in list(/obj/structure/machinery/cm_vending/sorted/cargo_guns/squad/imperial, /obj/structure/machinery/cm_vending/sorted/cargo_guns/squad/stormtrooper, /obj/structure/machinery/cm_vending/sorted/uniform_supply/squad_prep/imperial, /obj/structure/machinery/cm_vending/sorted/uniform_supply/squad_prep/stormtrooper))
+		var/obj/structure/machinery/cm_vending/sorted/vendor = allocate(vendor_type)
+		vendor.populate_product_list(2)
+		var/found_supply = FALSE
+		for(var/list/row in vendor.listed_products)
+			if(row[3] == /obj/item/storage/box/tear_packet/medical_packet/imperial || row[3] == /obj/item/storage/pouch/medkit/unsc/full/imperial)
+				found_supply = TRUE
+				if(row[2] != (row[3] == /obj/item/storage/box/tear_packet/medical_packet/imperial ? 10 : 2))
+					TEST_FAIL("[vendor_type]: wrong requested medical stock count")
+				var/obj/item/storage/supply = allocate(row[3])
+				if(!length(supply.contents) || findtext(supply.name, "UNSC"))
+					TEST_FAIL("[vendor_type]: unfilled or branded medical supply")
+			if(row[3] == /obj/item/weapon/gun/pistol/m4a3/stub)
+				TEST_FAIL("[vendor_type]: M4A3 is still in the vendor")
+			if(ispath(row[3], /obj/item/reagent_container/hypospray/autoinjector))
+				var/obj/item/injector = allocate(row[3])
+				if(injector.icon != 'modular/halo/icons/halo/obj/items/chemistry.dmi' || !(injector.icon_state in icon_states(injector.icon)))
+					TEST_FAIL("[vendor_type]: injector [injector.type] lacks valid Halo art ([injector.icon_state])")
+		if(!found_supply)
+			TEST_FAIL("[vendor_type]: requested medical supply missing")
+/datum/unit_test/warhammer_port/proc/check_specialist_lockers()
+	var/mob/living/carbon/human/specialist = allocate(/mob/living/carbon/human)
+	var/datum/equipment_preset/preset = new /datum/equipment_preset/imperial_guard/specialist/plasma
+	preset.load_preset(specialist, TRUE, FALSE, null)
+	qdel(preset)
+	var/obj/structure/closet/secure_closet/job_locker/imperial_specialist/guard_locker = allocate(/obj/structure/closet/secure_closet/job_locker/imperial_specialist)
+	specialist.job = JOB_IMPPLAT_SPECIALIST
+	if(!guard_locker.can_claim_kit(specialist) || !guard_locker.equipment_giver(specialist, "Flamer Kit") || !length(guard_locker.contents))
+		TEST_FAIL("Guard specialist cannot claim an original equipment kit")
+	var/claimed_count = length(guard_locker.contents)
+	if(guard_locker.equipment_giver(specialist, "Flamer Kit") || length(guard_locker.contents) != claimed_count)
+		TEST_FAIL("Guard specialist kit can be claimed twice")
+	var/obj/structure/closet/secure_closet/job_locker/stormtrooper_specialist/storm_locker = allocate(/obj/structure/closet/secure_closet/job_locker/stormtrooper_specialist)
+	specialist.job = JOB_STRMPLAT_SPECIALIST
+	if(!storm_locker.can_claim_kit(specialist) || !storm_locker.equipment_giver(specialist, "Melta Kit") || !length(storm_locker.contents))
+		TEST_FAIL("Stormtrooper specialist cannot claim an original equipment kit")
 #endif

@@ -4,52 +4,68 @@
 	var/warhammer_inventory_hands = FALSE
 
 /obj/item/ammo_box/magazine/lasgun
-	warhammer_inventory_hands = TRUE
+	warhammer_inventory_hands = FALSE
+	item_state = "box"
+	item_icons = list(WEAR_L_HAND = 'modular/warhammer/icons/inhands/ammunition_left.dmi', WEAR_R_HAND = 'modular/warhammer/icons/inhands/ammunition_right.dmi')
 
 /obj/item/ammo_box/magazine/lasgun/empty
-	warhammer_inventory_hands = TRUE
+	warhammer_inventory_hands = FALSE
 
 /obj/item/ammo_box/magazine/nade_box/imperial
-	warhammer_inventory_hands = TRUE
+	warhammer_inventory_hands = FALSE
+	item_state = "box"
+	item_icons = list(WEAR_L_HAND = 'modular/warhammer/icons/inhands/ammunition_left.dmi', WEAR_R_HAND = 'modular/warhammer/icons/inhands/ammunition_right.dmi')
 
 /obj/item/ammo_box/magazine/nade_box/imperial/smoke
-	warhammer_inventory_hands = TRUE
+	warhammer_inventory_hands = FALSE
 
 /obj/item/ammo_magazine/flamer_tank/imperial
-	warhammer_inventory_hands = TRUE
+	warhammer_inventory_hands = FALSE
+	item_state = "flametank"
+	item_icons = list(WEAR_L_HAND = 'modular/warhammer/icons/inhands/ammunition_left.dmi', WEAR_R_HAND = 'modular/warhammer/icons/inhands/ammunition_right.dmi')
 
 /obj/item/ammo_magazine/flamer_tank/imperial/weak
-	warhammer_inventory_hands = TRUE
+	warhammer_inventory_hands = FALSE
 
 /obj/item/ammo_magazine/lasgun
-	warhammer_inventory_hands = TRUE
+	warhammer_inventory_hands = FALSE
+	item_state = "generic_mag"
+	item_icons = list(WEAR_L_HAND = 'modular/warhammer/icons/inhands/ammunition_left.dmi', WEAR_R_HAND = 'modular/warhammer/icons/inhands/ammunition_right.dmi')
 
 /obj/item/ammo_magazine/lasgun/hellgun
-	warhammer_inventory_hands = TRUE
+	warhammer_inventory_hands = FALSE
 
 /obj/item/ammo_magazine/lasgun/hellgun/volleygun
-	warhammer_inventory_hands = TRUE
+	warhammer_inventory_hands = FALSE
 
 /obj/item/ammo_magazine/lasgun/laspistol
-	warhammer_inventory_hands = TRUE
+	warhammer_inventory_hands = FALSE
 
 /obj/item/ammo_magazine/lasgun/volleygun
-	warhammer_inventory_hands = TRUE
+	warhammer_inventory_hands = FALSE
 
 /obj/item/ammo_magazine/melta
-	warhammer_inventory_hands = TRUE
+	warhammer_inventory_hands = FALSE
+	item_state = "generic_mag"
+	item_icons = list(WEAR_L_HAND = 'modular/warhammer/icons/inhands/ammunition_left.dmi', WEAR_R_HAND = 'modular/warhammer/icons/inhands/ammunition_right.dmi')
 
 /obj/item/ammo_magazine/pistol/boltpistol
-	warhammer_inventory_hands = TRUE
+	warhammer_inventory_hands = FALSE
+	item_state = "generic_mag"
+	item_icons = list(WEAR_L_HAND = 'modular/warhammer/icons/inhands/ammunition_left.dmi', WEAR_R_HAND = 'modular/warhammer/icons/inhands/ammunition_right.dmi')
 
 /obj/item/ammo_magazine/plasmagun
-	warhammer_inventory_hands = TRUE
+	warhammer_inventory_hands = FALSE
+	item_state = "generic_mag"
+	item_icons = list(WEAR_L_HAND = 'modular/warhammer/icons/inhands/ammunition_left.dmi', WEAR_R_HAND = 'modular/warhammer/icons/inhands/ammunition_right.dmi')
 
 /obj/item/ammo_magazine/rocket/imperial
-	warhammer_inventory_hands = TRUE
+	warhammer_inventory_hands = FALSE
+	item_state = "generic_mag"
+	item_icons = list(WEAR_L_HAND = 'modular/warhammer/icons/inhands/ammunition_left.dmi', WEAR_R_HAND = 'modular/warhammer/icons/inhands/ammunition_right.dmi')
 
 /obj/item/ammo_magazine/rocket/imperial/at
-	warhammer_inventory_hands = TRUE
+	warhammer_inventory_hands = FALSE
 
 /obj/item/attachable/hellgunbarrel
 	warhammer_inventory_hands = TRUE
