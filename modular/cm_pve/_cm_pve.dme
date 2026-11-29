@@ -28,3 +28,5 @@
 #include "code/upp_forecon/presets.dm"
 #include "code/upp_forecon/vendors.dm"
 #include "code/upp_airborne/ak82.dm"
+
+#include "preset_namespaces.dm"

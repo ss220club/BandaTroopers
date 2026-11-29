@@ -181,6 +181,8 @@
 
 /obj/item/Initialize(mapload, ...)
 	. = ..()
+	if(upp_map_camouflage) // SS220 EDIT: apply source UPP styles before clothing derives worn states
+		apply_upp_map_camouflage()
 
 	if(inherent_traits)
 		for(var/trait in inherent_traits)
