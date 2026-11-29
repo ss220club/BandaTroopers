@@ -5,6 +5,7 @@ GLOBAL_LIST_EMPTY_TYPED(gear_datums_by_name, /datum/gear)
 	var/datum/gear/G
 	for(var/gear_type in subtypesof(/datum/gear))
 		G = new gear_type()
+		G.allowed_origins = null // SS220 EDIT: all loadout gear is available to every faction
 		if(!G.display_name)
 			continue //Skipping parent types that are not actual items.
 		if(!G.category)
