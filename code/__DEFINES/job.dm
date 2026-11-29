@@ -665,3 +665,14 @@ GLOBAL_LIST_INIT(job_command_roles, JOB_COMMAND_ROLES_LIST)
 ///For denying certain traits being applied to people. ie. bad leg
 ///'Grunt' lists are for people who wouldn't logically get the bad leg trait, ie. UPP marine counterparts.
 #define JOB_ERT_GRUNT_LIST list(DUTCH_JOB_LIST, RIOT_JOB_LIST, PROVOST_JOB_LIST, CMB_GRUNT_LIST, CLF_JOB_LIST, UPP_JOB_GRUNT_LIST, UPP_COMMANDO_JOB_LIST, CONTRACTOR_JOB_LIST, ROLES_WY_GOONS, ROLES_WY_PMC_ALL)
+
+// SS220 EDIT - START: CM-PVE PR1322 MARSOC role identifiers
+#define SQUAD_MRR "Void Seekers"
+#define JOB_SQUAD_ELEMENT_LEADER_MARSOC "MARSOC Element Lead"
+#define JOB_SQUAD_ASSISTANT_ELEMENT_LEAD_MARSOC "MARSOC Assistant Element Lead"
+#define JOB_SQUAD_SARC_MARSOC "MARSOC Amphibious Reconnaissance Corpsman"
+#define JOB_SQUAD_HEAVY_WEAPONS_OPERATOR_MARSOC "MARSOC Heavy Weapons Operator"
+#define JOB_SQUAD_SPECIAL_WEAPONS_OPERATOR_MARSOC "MARSOC Special Weapons Operator"
+#define JOB_SQUAD_SAPPER_MARSOC "MARSOC Sapper"
+#define JOB_SQUAD_ELEMENT_MEMBER_MARSOC "MARSOC Element Member"
+// SS220 EDIT - END

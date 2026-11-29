@@ -42,3 +42,5 @@
 #include "localization/_localization.dme"
 
 #include "upp_camouflage/_upp_camouflage.dme"
+
+#include "marsoc/_marsoc.dme"

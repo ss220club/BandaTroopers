@@ -94,3 +94,8 @@ endmap
 
 map ss_petr
 endmap
+
+// SS220 EDIT - START: MARSOC ship
+map styx
+endmap
+// SS220 EDIT - END

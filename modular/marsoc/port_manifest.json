@@ -1,0 +1,432 @@
+{
+  "head": "5bd6d3e918ec791d73989c305281d33f14f324df",
+  "base": "6fba7509d675d173698bc105788be546eb10f45a",
+  "paths": [
+    {
+      "source": "code/__DEFINES/equipment.dm",
+      "integration": "state merge or existing include/config hook"
+    },
+    {
+      "source": "code/__DEFINES/job.dm",
+      "integration": "state merge or existing include/config hook"
+    },
+    {
+      "source": "code/__DEFINES/mode.dm",
+      "integration": "state merge or existing include/config hook"
+    },
+    {
+      "source": "code/datums/factions/uscm.dm",
+      "integration": "target hooks/profiles or preservation adaptation"
+    },
+    {
+      "source": "code/datums/skills/marsoc.dm",
+      "target": "modular/marsoc/source/code/datums/skills/marsoc.dm",
+      "declarations": [
+        "/datum/skills/marsoc",
+        "/datum/skills/marsoc/engineer",
+        "/datum/skills/marsoc/medic",
+        "/datum/skills/marsoc/assist_lead",
+        "/datum/skills/marsoc/leader"
+      ]
+    },
+    {
+      "source": "code/game/area/styx.dm",
+      "target": "modular/marsoc/source/code/game/area/styx.dm",
+      "declarations": [
+        "/area/styx",
+        "/area/styx/hangar",
+        "/area/styx/medical",
+        "/area/styx/dorms",
+        "/area/styx/canteen",
+        "/area/styx/cryo_cells",
+        "/area/styx/prep_hallway",
+        "/area/styx/platoonarmory"
+      ]
+    },
+    {
+      "source": "code/game/gamemodes/colonialmarines/ai/colonialmarines_ai.dm",
+      "integration": "target hooks/profiles or preservation adaptation"
+    },
+    {
+      "source": "code/game/jobs/job/marine/squad/engineer.dm",
+      "target": "modular/marsoc/source/code/game/jobs/job/marine/squad/engineer.dm",
+      "declarations": [
+        "/datum/job/marine/engineer/ai/marsoc",
+        "/obj/effect/landmark/start/marine/engineer/marsoc"
+      ]
+    },
+    {
+      "source": "code/game/jobs/job/marine/squad/leader.dm",
+      "target": "modular/marsoc/source/code/game/jobs/job/marine/squad/leader.dm",
+      "declarations": [
+        "/datum/job/marine/leader/ai/marsoc",
+        "/obj/effect/landmark/start/marine/leader/marsoc"
+      ]
+    },
+    {
+      "source": "code/game/jobs/job/marine/squad/medic.dm",
+      "target": "modular/marsoc/source/code/game/jobs/job/marine/squad/medic.dm",
+      "declarations": [
+        "/datum/job/marine/medic/ai/marsoc",
+        "/obj/effect/landmark/start/marine/medic/marsoc"
+      ]
+    },
+    {
+      "source": "code/game/jobs/job/marine/squad/smartgunner.dm",
+      "target": "modular/marsoc/source/code/game/jobs/job/marine/squad/smartgunner.dm",
+      "declarations": [
+        "/datum/job/marine/smartgunner/ai/marsoc",
+        "/obj/effect/landmark/start/marine/smartgunner/marsoc"
+      ]
+    },
+    {
+      "source": "code/game/jobs/job/marine/squad/specialist.dm",
+      "target": "modular/marsoc/source/code/game/jobs/job/marine/squad/specialist.dm",
+      "declarations": [
+        "/datum/job/marine/specialist/ai/get_total_positions(latejoin = 0)",
+        "/datum/job/marine/specialist/ai/marsoc",
+        "/obj/effect/landmark/start/marine/spec/marsoc"
+      ]
+    },
+    {
+      "source": "code/game/jobs/job/marine/squad/standard.dm",
+      "target": "modular/marsoc/source/code/game/jobs/job/marine/squad/standard.dm",
+      "declarations": [
+        "/datum/job/marine/standard/ai/marsoc",
+        "/obj/effect/landmark/start/marine/marsoc"
+      ]
+    },
+    {
+      "source": "code/game/jobs/job/marine/squad/tl.dm",
+      "target": "modular/marsoc/source/code/game/jobs/job/marine/squad/tl.dm",
+      "declarations": [
+        "/datum/job/marine/tl/ai/marsoc",
+        "/obj/effect/landmark/start/marine/tl/marsoc"
+      ]
+    },
+    {
+      "source": "code/game/jobs/job/marine/squads.dm",
+      "target": "modular/marsoc/source/code/game/jobs/job/marine/squads.dm",
+      "declarations": [
+        "/datum/squad_type/marsoc_element",
+        "/datum/squad/marine/marsoc"
+      ]
+    },
+    {
+      "source": "code/game/jobs/role_authority.dm",
+      "integration": "target hooks/profiles or preservation adaptation"
+    },
+    {
+      "source": "code/game/machinery/vending/cm_vending.dm",
+      "integration": "target hooks/profiles or preservation adaptation"
+    },
+    {
+      "source": "code/game/machinery/vending/vendor_types/medical.dm",
+      "target": "modular/marsoc/source/code/game/machinery/vending/vendor_types/medical.dm",
+      "declarations": [
+        "/obj/structure/machinery/cm_vending/sorted/medical/marinemed/marsoc",
+        "/obj/structure/machinery/cm_vending/sorted/medical/marinemed/marsoc/populate_product_list(scale)"
+      ]
+    },
+    {
+      "source": "code/game/machinery/vending/vendor_types/squad_prep/squad_engineer.dm",
+      "target": "modular/marsoc/source/code/game/machinery/vending/vendor_types/squad_prep/squad_engineer.dm",
+      "declarations": [
+        "cm_vending_gear_engi_marsoc",
+        "/obj/structure/machinery/cm_vending/gear/engi/marsoc",
+        "/obj/structure/machinery/cm_vending/gear/engi/marsoc/get_listed_products(mob/user)",
+        "/obj/effect/essentials_set/marsoc"
+      ]
+    },
+    {
+      "source": "code/game/machinery/vending/vendor_types/squad_prep/squad_medic.dm",
+      "target": "modular/marsoc/source/code/game/machinery/vending/vendor_types/squad_prep/squad_medic.dm",
+      "declarations": [
+        "/obj/structure/machinery/cm_vending/clothing/medic/marsoc",
+        "cm_vending_clothing_marsoc_medic",
+        "/obj/structure/machinery/cm_vending/clothing/medic/marsoc/get_listed_products(mob/user)"
+      ]
+    },
+    {
+      "source": "code/game/machinery/vending/vendor_types/squad_prep/squad_prep.dm",
+      "target": "modular/marsoc/source/code/game/machinery/vending/vendor_types/squad_prep/squad_prep.dm",
+      "declarations": [
+        "/obj/structure/machinery/cm_vending/sorted/uniform_supply/squad_prep/marsoc",
+        "/obj/structure/machinery/cm_vending/sorted/uniform_supply/squad_prep/marsoc/populate_product_list(scale)",
+        "/obj/structure/machinery/cm_vending/sorted/cargo_guns/squad/marsoc/populate_product_list(scale)",
+        "/obj/structure/machinery/cm_vending/sorted/cargo_guns/squad/marsoc/civilian_prep/populate_product_list(scale)",
+        "/obj/structure/machinery/cm_vending/sorted/cargo_guns/squad/marsoc/civilian_prep",
+        "/obj/structure/machinery/cm_vending/sorted/cargo_guns/squad/marsoc/utility",
+        "/obj/structure/machinery/cm_vending/sorted/cargo_guns/squad/marsoc/utility/populate_product_list(scale)",
+        "/obj/structure/machinery/cm_vending/sorted/cargo_guns/squad/marsoc/foreign_weaponry",
+        "/obj/structure/machinery/cm_vending/sorted/cargo_guns/squad/marsoc/foreign_weaponry/populate_product_list(scale)",
+        "/obj/structure/machinery/cm_vending/sorted/cargo_guns/squad/marsoc/civilian_weaponry",
+        "/obj/structure/machinery/cm_vending/sorted/cargo_guns/squad/marsoc/civilian_weaponry/populate_product_list(scale)",
+        "/obj/structure/machinery/cm_vending/sorted/attachments/squad/marsoc",
+        "/obj/structure/machinery/cm_vending/sorted/attachments/squad/marsoc/populate_product_list(scale)",
+        "/obj/structure/machinery/cm_vending/sorted/attachments/squad/marsoc/foreign_weaponry",
+        "/obj/structure/machinery/cm_vending/sorted/attachments/squad/marsoc/foreign_weaponry/populate_product_list(scale)",
+        "/obj/structure/machinery/cm_vending/sorted/uniform_supply/squad_prep/marsoc/civilian/populate_product_list(scale)",
+        "/obj/structure/machinery/cm_vending/sorted/uniform_supply/squad_prep/marsoc/civilian"
+      ]
+    },
+    {
+      "source": "code/game/machinery/vending/vendor_types/squad_prep/squad_smartgunner.dm",
+      "target": "modular/marsoc/source/code/game/machinery/vending/vendor_types/squad_prep/squad_smartgunner.dm",
+      "declarations": [
+        "cm_vending_gear_marsoc_smartgun",
+        "/obj/structure/machinery/cm_vending/gear/smartgun/marsoc",
+        "/obj/structure/machinery/cm_vending/gear/smartgun/marsoc/get_listed_products(mob/user)"
+      ]
+    },
+    {
+      "source": "code/game/machinery/vending/vendor_types/squad_prep/squad_specialist.dm",
+      "target": "modular/marsoc/source/code/game/machinery/vending/vendor_types/squad_prep/squad_specialist.dm",
+      "declarations": [
+        "cm_vending_gear_marsoc_spec",
+        "/obj/structure/machinery/cm_vending/gear/spec/marsoc",
+        "/obj/structure/machinery/cm_vending/gear/spec/marsoc/get_listed_products(mob/user)"
+      ]
+    },
+    {
+      "source": "code/game/objects/effects/landmarks/landmarks.dm",
+      "target": "modular/marsoc/source/code/game/objects/effects/landmarks/landmarks.dm",
+      "declarations": [
+        "/obj/effect/landmark/late_join/marsoc"
+      ]
+    },
+    {
+      "source": "code/game/objects/items/devices/radio/radio.dm",
+      "target": "modular/marsoc/source/code/game/objects/items/devices/radio/radio.dm",
+      "declarations": [
+        "/obj/item/device/radio/marsoc_civilian"
+      ]
+    },
+    {
+      "source": "code/game/objects/items/props/helmetgarb.dm",
+      "integration": "target hooks/profiles or preservation adaptation"
+    },
+    {
+      "source": "code/game/objects/items/reagent_containers/autoinjectors.dm",
+      "target": "modular/marsoc/source/code/game/objects/items/reagent_containers/autoinjectors.dm",
+      "declarations": [
+        "/obj/item/reagent_container/hypospray/autoinjector/meralyne",
+        "/obj/item/reagent_container/hypospray/autoinjector/dermaline"
+      ]
+    },
+    {
+      "source": "code/game/objects/items/stacks/sandbags.dm",
+      "target": "modular/marsoc/source/code/game/objects/items/stacks/sandbags.dm",
+      "declarations": [
+        "/obj/item/stack/sandbags/half_stack"
+      ]
+    },
+    {
+      "source": "code/game/objects/items/storage/belt.dm",
+      "target": "modular/marsoc/source/code/game/objects/items/storage/belt.dm",
+      "declarations": [
+        "/obj/item/storage/belt/gun/smartgunner/garrow/marsoc",
+        "/obj/item/storage/belt/gun/smartgunner/garrow/marsoc/fill_preset_inventory()"
+      ]
+    },
+    {
+      "source": "code/game/objects/items/storage/firstaid.dm",
+      "target": "modular/marsoc/source/code/game/objects/items/storage/firstaid.dm",
+      "declarations": [
+        "/obj/item/storage/firstaid/softpack_empty",
+        "/obj/item/storage/firstaid/softpack_empty/adv"
+      ]
+    },
+    {
+      "source": "code/game/objects/items/storage/pouch.dm",
+      "target": "modular/marsoc/source/code/game/objects/items/storage/pouch.dm",
+      "declarations": [
+        "/obj/item/storage/pouch/tools/tactical/marsoc/fill_preset_inventory()"
+      ]
+    },
+    {
+      "source": "code/game/objects/structures/gun_rack.dm",
+      "target": "modular/marsoc/source/code/game/objects/structures/gun_rack.dm",
+      "declarations": [
+        "/obj/structure/gun_rack/xm46a",
+        "/obj/structure/gun_rack/xm46a/empty",
+        "/obj/structure/gun_rack/xm38",
+        "/obj/structure/gun_rack/xm38/empty",
+        "/obj/structure/gun_rack/m41/m41b",
+        "/obj/structure/gun_rack/m41/m41b/empty",
+        "/obj/structure/gun_rack/m39b3",
+        "/obj/structure/gun_rack/m39b3/empty"
+      ]
+    },
+    {
+      "source": "code/global.dm",
+      "integration": "target hooks/profiles or preservation adaptation"
+    },
+    {
+      "source": "code/modules/clothing/glasses/night.dm",
+      "target": "modular/marsoc/source/code/modules/clothing/glasses/night.dm",
+      "declarations": [
+        "/obj/item/clothing/glasses/night/M49A/no_wallhacks",
+        "/obj/item/clothing/glasses/night/medhud/no_wallhacks"
+      ]
+    },
+    {
+      "source": "code/modules/clothing/under/marine_uniform.dm",
+      "target": "modular/marsoc/source/code/modules/clothing/under/marine_uniform.dm",
+      "declarations": [
+        "/obj/item/clothing/under/marine/veteran/marsoc/lighter"
+      ]
+    },
+    {
+      "source": "code/modules/clothing/under/ties.dm",
+      "target": "modular/marsoc/source/code/modules/clothing/under/ties.dm",
+      "declarations": [
+        "/obj/item/clothing/accessory/patch/marsoc"
+      ]
+    },
+    {
+      "source": "code/modules/clothing/under/under.dm",
+      "integration": "target hooks/profiles or preservation adaptation"
+    },
+    {
+      "source": "code/modules/cm_marines/equipment/guncases.dm",
+      "target": "modular/marsoc/source/code/modules/cm_marines/equipment/guncases.dm",
+      "declarations": [
+        "/obj/item/storage/box/guncase/lmg/marsoc",
+        "/obj/item/storage/box/guncase/lmg/marsoc/fill_preset_inventory()",
+        "/obj/item/storage/box/guncase/heavy/sentry/flamer",
+        "/obj/item/storage/box/guncase/heavy/sentry/flamer/fill_preset_inventory()",
+        "/obj/item/storage/box/guncase/heavy/sentry/shotgun",
+        "/obj/item/storage/box/guncase/heavy/sentry/shotgun/fill_preset_inventory()",
+        "/obj/item/storage/box/guncase/heavy/m49a_pve/custom",
+        "/obj/item/storage/box/guncase/heavy/m49a_pve/custom/fill_preset_inventory()",
+        "/obj/item/storage/box/guncase/heavy/hpr/marsoc",
+        "/obj/item/storage/box/guncase/heavy/hpr/marsoc/fill_preset_inventory()"
+      ]
+    },
+    {
+      "source": "code/modules/cm_marines/equipment/weapons.dm",
+      "target": "modular/marsoc/source/code/modules/cm_marines/equipment/weapons.dm",
+      "declarations": [
+        "/obj/item/storage/box/m56_system/marsoc",
+        "/obj/item/storage/box/m56_system/marsoc/Initialize()",
+        "/obj/item/storage/box/m56_system/marsoc/update_icon()",
+        "/obj/item/storage/box/m56_system_suppressed",
+        "/obj/item/storage/box/m56_system_suppressed/update_icon()",
+        "/obj/item/storage/box/m56_system_suppressed/Initialize()"
+      ]
+    },
+    {
+      "source": "code/modules/cm_tech/implements/armor.dm",
+      "target": "modular/marsoc/source/code/modules/cm_tech/implements/armor.dm",
+      "declarations": [
+        "/obj/item/clothing/accessory/health/ceramic_plate/marine",
+        "/obj/item/clothing/accessory/health/ceramic_plate/marine/marsoc",
+        "/obj/item/clothing/accessory/health/ceramic_plate/marine/marsoc/Initialize(mapload)",
+        "/obj/item/clothing/accessory/health/ceramic_plate/marine/marsoc/proc/regenerate_armor()"
+      ]
+    },
+    {
+      "source": "code/modules/gear_presets/uscm.dm",
+      "target": "modular/marsoc/source/code/modules/gear_presets/uscm.dm",
+      "declarations": [
+        "/datum/equipment_preset/uscm/pfc/marsoc",
+        "/datum/equipment_preset/uscm/sg/marsoc",
+        "/datum/equipment_preset/uscm/spec/marsoc",
+        "/datum/equipment_preset/uscm/medic/marsoc",
+        "/datum/equipment_preset/uscm/tl/marsoc",
+        "/datum/equipment_preset/uscm/engineer/marsoc",
+        "/datum/equipment_preset/uscm/leader/marsoc"
+      ]
+    },
+    {
+      "source": "code/modules/projectiles/guns/rifles.dm",
+      "target": "modular/marsoc/source/code/modules/projectiles/guns/rifles.dm",
+      "declarations": [
+        "/obj/item/weapon/gun/rifle/m41aMK1/marsoc",
+        "/obj/item/weapon/gun/rifle/m41aMK1/marsoc/modified",
+        "/obj/item/weapon/gun/rifle/m46c/marsoc/set_gun_config_values()",
+        "/obj/item/weapon/gun/rifle/m46c/marsoc",
+        "/obj/item/weapon/gun/rifle/m46c/marsoc/unloaded",
+        "/obj/item/weapon/gun/rifle/m16/no_attachments"
+      ]
+    },
+    {
+      "source": "code/modules/projectiles/guns/smgs.dm",
+      "target": "modular/marsoc/source/code/modules/projectiles/guns/smgs.dm",
+      "declarations": [
+        "/obj/item/weapon/gun/smg/m39/elite/pve/unloaded",
+        "/obj/item/weapon/gun/smg/fp9000/no_attachments"
+      ]
+    },
+    {
+      "source": "code/modules/projectiles/guns/specialist/launcher/grenade_launcher.dm",
+      "integration": "target hooks/profiles or preservation adaptation"
+    },
+    {
+      "source": "colonialmarines.dme",
+      "integration": "state merge or existing include/config hook"
+    },
+    {
+      "source": "icons/mob/humans/onmob/ties.dmi",
+      "integration": "state merge or existing include/config hook"
+    },
+    {
+      "source": "icons/obj/items/clothing/ties.dmi",
+      "integration": "state merge or existing include/config hook"
+    },
+    {
+      "source": "icons/obj/items/clothing/ties_overlay.dmi",
+      "integration": "state merge or existing include/config hook"
+    },
+    {
+      "source": "icons/obj/items/items.dmi",
+      "integration": "state merge or existing include/config hook"
+    },
+    {
+      "source": "icons/obj/structures/gun_racks.dmi",
+      "integration": "state merge or existing include/config hook"
+    },
+    {
+      "source": "icons/obj/structures/machinery/vending.dmi",
+      "integration": "state merge or existing include/config hook"
+    },
+    {
+      "source": "map_config/shipmaps.txt",
+      "integration": "state merge or existing include/config hook"
+    },
+    {
+      "source": "maps/map_files/styx/styx.dmm",
+      "target": "maps/map_files/styx/styx.dmm",
+      "mode": "exact source bytes"
+    },
+    {
+      "source": "maps/styx.json",
+      "target": "maps/styx.json",
+      "mode": "exact source bytes"
+    },
+    {
+      "source": "modular_pve/code/game/objects/structures/crates_lockers/secure/marine_personal.dm",
+      "target": "modular/marsoc/source/modular_pve/code/game/objects/structures/crates_lockers/secure/marine_personal.dm",
+      "declarations": [
+        "/obj/structure/closet/secure_closet/marine_personal/specialist",
+        "/obj/structure/closet/secure_closet/marine_personal/marsoc/spawn_gear()",
+        "/obj/structure/closet/secure_closet/marine_personal/marsoc/element",
+        "/obj/structure/closet/secure_closet/marine_personal/marsoc/heavy_weapons_operator",
+        "/obj/structure/closet/secure_closet/marine_personal/marsoc/special_weapons_operator",
+        "/obj/structure/closet/secure_closet/marine_personal/marsoc/sarc",
+        "/obj/structure/closet/secure_closet/marine_personal/marsoc/sapper",
+        "/obj/structure/closet/secure_closet/marine_personal/marsoc/assistant_element_lead",
+        "/obj/structure/closet/secure_closet/marine_personal/marsoc/element_lead"
+      ]
+    }
+  ],
+  "adaptation_notes": {
+    "source_removals": "Keep existing SOF/FORECON jobs and generic specialist refunds; add MARSOC as a separate squad.",
+    "code/global.dm": "SHIP_MAP_NAMES was removed in the target; dynamic Styx config registration replaces this source change.",
+    "code/__DEFINES/equipment.dm": "Target already defines the compatible plate slot; retain its current identifier.",
+    "icons/obj/items/items.dmi": "All three conflicting source plate states are isolated in modular/marsoc/icons/plates.dmi for the new MARSOC plate.",
+    "specialist catalogue": "Pyrotechnican Set renamed to Pyro Set to resolve the target registry key.",
+    "plate mechanics": "Restore source ballistic absorption only on the new subtype; preserve all old indestructible bonus plates."
+  }
+}

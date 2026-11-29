@@ -738,6 +738,9 @@ I hope it's easier to tell what the heck this proc is even doing, unlike previou
 	if(H.assigned_squad) //Wait, we already have a squad. Get outta here!
 		return
 
+	if(try_assign_marsoc_element(H)) // SS220 EDIT: preserve source Styx element assignment before generic balancing
+		return
+
 	var/default_role = GET_DEFAULT_ROLE(H.job) // SS220 EDIT: map modular squad-role titles back to shared squad contracts
 	var/list/halo_family_types = get_halo_job_family_types(H.job)
 	var/datum/squad_name_manager/squad_name_manager = GLOB.squad_name_manager

@@ -85,7 +85,8 @@
 /datum/game_mode/colonialmarines/ai/check_queen_status()
 	return
 
-GLOBAL_LIST_INIT(platoon_to_jobs, list(/datum/squad/marine/alpha = list(/datum/job/command/bridge/ai = JOB_SO,\
+GLOBAL_LIST_INIT(platoon_to_jobs, list(/datum/squad/marine/marsoc = list(/datum/job/marine/leader/ai/marsoc = JOB_SQUAD_LEADER, /datum/job/marine/tl/ai/marsoc = JOB_SQUAD_TEAM_LEADER, /datum/job/marine/medic/ai/marsoc = JOB_SQUAD_MEDIC, /datum/job/marine/engineer/ai/marsoc = JOB_SQUAD_ENGI, /datum/job/marine/smartgunner/ai/marsoc = JOB_SQUAD_SMARTGUN, /datum/job/marine/specialist/ai/marsoc = JOB_SQUAD_SPECIALIST, /datum/job/marine/standard/ai/marsoc = JOB_SQUAD_MARINE),\
+/datum/squad/marine/alpha = list(/datum/job/command/bridge/ai = JOB_SO,\
 		/datum/job/marine/leader/ai = JOB_SQUAD_LEADER,\
 		/datum/job/marine/medic/ai = JOB_SQUAD_MEDIC,\
 		/datum/job/marine/tl/ai = JOB_SQUAD_TEAM_LEADER,\
@@ -155,7 +156,8 @@ GLOBAL_LIST_INIT(platoon_to_jobs, list(/datum/squad/marine/alpha = list(/datum/j
 		/datum/job/marine/medic/ai/clf = JOB_SQUAD_MEDIC,\
 		/datum/job/marine/standard/ai/clf =  JOB_SQUAD_MARINE)))
 
-GLOBAL_LIST_INIT(platoon_to_role_list, list(/datum/squad/marine/alpha = ROLES_AI,\
+GLOBAL_LIST_INIT(platoon_to_role_list, list(/datum/squad/marine/marsoc = ROLES_AI_MARSOC,\
+/datum/squad/marine/alpha = ROLES_AI,\
 												/datum/squad/marine/upp = ROLES_AI_UPP,\
 												/datum/squad/marine/pmc = ROLES_PMCPLT,\
 												/datum/squad/marine/forecon = ROLES_AI_FORECON,\

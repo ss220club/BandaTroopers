@@ -56,6 +56,7 @@
 				if("Platoon") marine_rk = "leader_a"
 				if("Squad") marine_rk = "leader_a"
 				if("Taskforce") marine_rk = "leader_a"
+				if("Element") marine_rk = "soctl_a" // SS220 EDIT: source MARSOC element leader HUD
 			current_human.langchat_styles = "langchat_bolded" // bold text for bold leaders
 		else if(squad.fireteam_leaders["SQ1"] == current_human || squad.fireteam_leaders["SQ2"] == current_human)
 			current_human.langchat_styles = "langchat_smaller_bolded"
