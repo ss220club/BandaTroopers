@@ -5,4 +5,3 @@
 	networks_transmit = list(FACTION_IMPERIAL_GUARD)
 	max_storage_space = 8
 	phone_category = PHONE_GUARD
-

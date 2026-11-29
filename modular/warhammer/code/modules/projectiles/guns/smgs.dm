@@ -4,4 +4,3 @@
 
 //-------------------------------------------------------
 //GENERIC UZI //Based on the uzi submachinegun, of course.
-

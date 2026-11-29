@@ -16,4 +16,3 @@
 	desc = "A smoke grenade used by the imperial guard manufactured on the forge world of Orobus. It explodes 3 seconds after the pin has been pulled."
 	icon_state = "imperial_grenade"
 	item_state = "imperial_grenade"
-

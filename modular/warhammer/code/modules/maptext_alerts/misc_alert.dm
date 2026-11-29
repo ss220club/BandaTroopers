@@ -4,4 +4,3 @@
 
 /atom/movable/screen/text/screen_text/picture/starting/imperial
 	image_to_play = "guard"
-

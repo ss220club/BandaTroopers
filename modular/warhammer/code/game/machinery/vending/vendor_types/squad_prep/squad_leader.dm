@@ -9,4 +9,3 @@
 	return GLOB.cm_vending_clothing_strm_lead
 
 //------------ESSENTIAL SETS---------------
-

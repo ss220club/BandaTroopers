@@ -10,4 +10,3 @@
 	faction = FACTION_IMPERIAL_GUARD
 
 //Nonpower using props
-

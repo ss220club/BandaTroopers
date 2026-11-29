@@ -5,4 +5,3 @@
 	lz_selection = FALSE
 	has_squad_overwatch = FALSE
 	minimap_type = MINIMAP_FLAG_IMPERIAL_GUARD
-

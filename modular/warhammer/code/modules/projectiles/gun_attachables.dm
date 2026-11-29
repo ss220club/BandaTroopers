@@ -46,4 +46,3 @@
 	flags_attach_features = NO_FLAGS
 	melee_mod = 0
 	size_mod = 0
-

@@ -6,4 +6,3 @@
 /obj/effect/landmark/late_join/stormtrooper
 	name = "stormtrooper late join"
 	squad = SQUAD_STRMPLT
-
