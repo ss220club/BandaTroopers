@@ -86,3 +86,6 @@
 #include "inhand_art.dm"
 
 #include "medical_supplies.dm"
+
+#include "protein_ration.dm"
+#include "tests/protein_ration.dm"
