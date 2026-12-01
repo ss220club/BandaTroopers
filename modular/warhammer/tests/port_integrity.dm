@@ -147,6 +147,18 @@
 				TEST_FAIL("[item_type]: missing empty magazine state [magazine.icon_state]")
 		for(var/hand_slot in list(WEAR_L_HAND, WEAR_R_HAND))
 			var/image/hand_overlay = item.get_mob_overlay(wearer, hand_slot)
+			if(hand_overlay.icon == item.icon)
+				TEST_FAIL("[item_type]: inventory artwork is being drawn over the body instead of a hand sprite")
+			if(istype(item, /obj/item/clothing) || istype(item, /obj/item/explosive/grenade))
+				var/obj/item/clothing/suit/original_suit = wearer.wear_suit
+				if(hand_slot == WEAR_L_HAND)
+					wearer.put_in_l_hand(item)
+				else
+					wearer.put_in_r_hand(item)
+				var/image/actual_held = wearer.overlays_standing[hand_slot == WEAR_L_HAND ? 6 : 5]
+				if(!actual_held || actual_held.icon != hand_overlay.icon || actual_held.icon_state != hand_overlay.icon_state || wearer.wear_suit != original_suit)
+					TEST_FAIL("[item_type]: holding clothing/grenade displays the wrong body overlay in [hand_slot]")
+				wearer.drop_inv_item_on_ground(item)
 			if(hand_overlay.icon_state && !(hand_overlay.icon_state in icon_states(hand_overlay.icon, 1)))
 				TEST_FAIL("[item_type]: missing held state [hand_overlay.icon_state] in [hand_overlay.icon]")
 		if(istype(item, /obj/item/clothing))

@@ -397,12 +397,6 @@
 	else
 		mob_icon = GLOB.default_onmob_icons[slot]
 
-	// SS220 EDIT - START: use original imported item art where PR1295 has no hand frames
-	if(warhammer_inventory_hands && (slot == WEAR_L_HAND || slot == WEAR_R_HAND))
-		mob_icon = icon
-		mob_state = icon_state
-		spritesheet = FALSE
-	// SS220 EDIT - END
 
 	var/image/overlay_img
 
