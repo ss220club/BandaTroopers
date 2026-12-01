@@ -118,6 +118,9 @@
 	if(GLOB.RoleAuthority ? GLOB.RoleAuthority.is_shipside_role(job, TRUE) : (job in GLOB.ROLES_USCM))
 		. += ""
 		. += "<a href='byond://?MapView=1'>View Tactical Map</a>"
+	else if(istype(assigned_squad, /datum/squad/marine/rust_rat))
+		. += ""
+		. += "<a href='byond://?MapView=1'>View Tactical Map</a>"
 	if(mobility_aura)
 		. += "Active Order: MOVE"
 	if(protection_aura)
@@ -414,7 +417,7 @@
 						if(stat == DEAD)
 							to_chat(usr, SPAN_NOTICE("You take [src]'s information tag, leaving the ID tag"))
 							DT.dogtag_taken = TRUE
-							DT.icon_state = "dogtag_taken"
+							DT.icon_state = DT.tags_taken_icon
 							var/obj/item/dogtag/D = new(loc)
 							D.fallen_names = list(DT.registered_name)
 							D.fallen_assgns = list(DT.assignment)
@@ -1178,6 +1181,8 @@
 /mob/living/carbon/human/proc/locate_squad_leader(tracker_setting = TRACKER_SL)
 	if(!hud_used)
 		return
+	if(tracker_setting in list(TRACKER_RUST_RAT_HANDLER, TRACKER_RUST_RAT_WARLORD, TRACKER_RUST_RAT_RIGHT_HAND))
+		return locate_rust_rat_member(tracker_setting)
 
 	var/mob/living/carbon/human/H
 	var/tracking_suffix = ""
@@ -1317,6 +1322,8 @@
 	if(wear_mask && wear_mask.vision_impair)
 		tint_level += wear_mask.vision_impair
 
+	if(in_spore_cloud())
+		tint_level += VISION_IMPAIR_STRONG
 	if(tint_level > VISION_IMPAIR_STRONG)
 		tint_level = VISION_IMPAIR_STRONG
 
@@ -1736,6 +1743,11 @@
 			if(ship_profile)
 				alert_type = ship_profile["manifest_picture"]
 				platoon = ship_profile["label"]
+		// SS220 EDIT - START: CM-PVE PR #1295 integration
+		if(FACTION_IMPERIAL_GUARD)
+			alert_type = /atom/movable/screen/text/screen_text/picture/starting/imperial
+			platoon = "Cadian Alpha Squad, 1st Platoon"
+		// SS220 EDIT - END
 	play_screen_text("<u>[SSmapping.configs[SHIP_MAP].map_name]<br></u>" + "[platoon]<br><br>" + human_manifest, alert_type)
 
 /mob/living/carbon/human/point_to_atom(atom/A, turf/T)

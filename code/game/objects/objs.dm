@@ -36,6 +36,8 @@
 	var/flags_obj = NO_FLAGS
 	/// set when a player uses a pen on a renamable object
 	var/renamedByPlayer = FALSE
+	// Objects seen through a multiz opening inherit the lower turf's plane.
+	vis_flags = VIS_INHERIT_PLANE
 
 
 /obj/Initialize(mapload, ...)
@@ -394,6 +396,7 @@
 		mob_icon = item_icons[slot]
 	else
 		mob_icon = GLOB.default_onmob_icons[slot]
+
 
 	var/image/overlay_img
 

@@ -524,6 +524,27 @@
 	name = "Marine Space Force Herculis patch"
 	desc = "A fire-resistant shoulder patch, depicting the logo of Marine Space Force III, Herculis, deployed throughout the Anglo-Japanese arm from the outer veil to the ICSC Network, this patch is often worn by any general assigned to the MSF Herculis, US Space Command and UA Allied Command Generals often have their own patches."
 	icon_state = "msfpatch"
+//Seegson patches
+/obj/item/clothing/accessory/patch/seegson_patch
+	name = "Seegson patch"
+	desc = "The patch issued by a Seegson conglomerate employee is old and worn, but still holds its shape despite being made of cheap materials."
+	desc_lore = "Does anyone still remember a company called Seegson? A second-rate company producing cheap knockoffs, as the colonial newspaper began calling it after 2135."
+	icon_state = "seegsonpatch"
+
+//Lasalle patches
+/obj/item/clothing/accessory/patch/lasalle_patch_alt
+	name = "Lasalle Bionational patch"
+	desc = "The patch issued to Lasalle Bionational employees is fire-resistant and acid-resistant. It smells foul, reeking of the company's lab."
+	desc_lore = "Lasalle is famous for its scientists, who, after leaving Weyland Yutani, went on to start their own company and become involved in agriculture and bioweapons development. But it seems you were just a technical worker or a janitor, since all that remains of your work is a patch."
+	icon_state = "lasallepatch"
+
+//Hyperdyne patches
+/obj/item/clothing/accessory/patch/hyperdyne_patch
+	name = "Hyperdyne Systems patch"
+	desc = "A patch worn by employees of Hyperdyne Systems, once a great developer of synthetics and a creator of some fine weapons and space exploration."
+	desc_lore = "It seems you previously worked for this corporation, whether it was part of Weyland Yutani at the time or whether it had already bought out its assets. The important thing is that you remember your time there, but it's more likely you were just a laborer working in a manufacturing site, now company entirely on the UPP market."
+	icon_state = "hyperdynepatch"
+
 //Flag patches
 /obj/item/clothing/accessory/patch/ua
 	name = "UA flag patch"
@@ -531,7 +552,6 @@
 	icon_state = "uaflagpatch"
 
 /obj/item/clothing/accessory/patch/brazil
-
 	name = "Brazilian flag patch"
 	desc = "A fire-resistant shoulder patch, with the flag of Brazil, a large South American nation of Earth."
 	icon_state = "brazilpatch"
@@ -564,6 +584,115 @@
 	desc = "A robust pair of dogtags to be worn around the neck of the United States Colonial Marines, however due to a combination of budget reallocation, Marines losing their dogtags, and multiple incidents of marines swallowing their tags, they now attach to the uniform or armor."
 	icon_state = "dogtag"
 	slot = ACCESSORY_SLOT_MEDAL
+
+/obj/item/clothing/accessory/m5packed
+	name = "Packed M5 gasmask"
+	desc = "Packed gas mask, can be strapped into armor."
+	icon_state = "m5_packed"
+	w_class = SIZE_SMALL
+	slot = ACCESSORY_SLOT_GASMASK
+
+/obj/item/clothing/accessory/m5packed/attack_self(mob/user)
+	if(user.get_active_hand() != src)
+		return ..()
+
+	var/obj/item/clothing/mask/gas/military/M = new(get_turf(user))
+	user.temp_drop_inv_item(src)
+	qdel(src)
+	user.put_in_active_hand(M)
+
+	playsound(user, 'sound/handling/armorequip_2.ogg', 25, TRUE)
+	to_chat(user, SPAN_NOTICE("You unpack the M5 gasmask."))
+
+/obj/item/clothing/accessory/gaspacked
+	name = "Packed gasmask"
+	desc = "Packed gas mask, can be strapped into armor."
+	icon_state = "gas_packed"
+	icon_state = "gas_packed"
+	w_class = SIZE_SMALL
+	slot = ACCESSORY_SLOT_GASMASK
+// Hyperdyne patch
+/obj/item/clothing/accessory/patch/hyperdyne_patch
+	name = "Hyperdyne Corporation patch"
+	desc = "A sleek corporate patch bearing the logo of the Hyperdyne Corporation—one of the most powerful conglomerates. Known for synthetic production, AI research, and deep-space logistics. Wearing this patch implies loyalty to profit over people."
+	icon_state = "hyperdynepatch"
+
+/obj/item/clothing/accessory/patch/conam_patch // SS220 EDIT: add the corporate patch type used by Con-Am 81 survivors.
+	name = "Con-Amalgamated patch"
+	desc = "A corporate shoulder patch bearing the Con-Amalgamated insignia."
+	icon_state = "conampatch"
+	item_state = "conampatch"
+
+/obj/item/clothing/accessory/gaspacked/attack_self(mob/user)
+	if(user.get_active_hand() != src)
+		return ..()
+
+	var/obj/item/clothing/mask/gas/M = new(get_turf(user))
+	user.temp_drop_inv_item(src)
+	qdel(src)
+	user.put_in_active_hand(M)
+
+	playsound(user, 'sound/handling/armorequip_2.ogg', 25, TRUE)
+	to_chat(user, SPAN_NOTICE("You unpack the gas mask."))
+
+/obj/item/clothing/accessory/rmcpacked
+	name = "Packed l7 gasmask"
+	desc = "Packed gas mask, can be strapped into armor."
+	icon_state = "rmcgas_packed"
+	icon_state = "rmcgas_packed"
+	w_class = SIZE_SMALL
+	slot = ACCESSORY_SLOT_GASMASK
+
+/obj/item/clothing/accessory/rmcpacked/attack_self(mob/user)
+	if(user.get_active_hand() != src)
+		return ..()
+
+	var/obj/item/clothing/mask/gas/pmc/royal_marine/M = new(get_turf(user))
+	user.temp_drop_inv_item(src)
+	qdel(src)
+	user.put_in_active_hand(M)
+
+	playsound(user, 'sound/handling/armorequip_2.ogg', 25, TRUE)
+	to_chat(user, SPAN_NOTICE("You unpack the L7 gasmask."))
+
+/obj/item/clothing/accessory/pmcpacked
+
+	name = "Packed pmc gasmask"
+	desc = "Packed gas mask> can be strapped into armor"
+	icon_state = "pmcgas_packed"
+	w_class = SIZE_SMALL
+	slot = ACCESSORY_SLOT_GASMASK
+
+/obj/item/clothing/accessory/pmcpacked/attack_self(mob/user)
+	if(user.get_active_hand() != src)
+		return ..()
+
+	var/obj/item/clothing/mask/gas/pmc/M = new(get_turf(user))
+	user.temp_drop_inv_item(src)
+	qdel(src)
+	user.put_in_active_hand(M)
+
+	playsound(user, 'sound/handling/armorequip_2.ogg', 25, TRUE)
+	to_chat(user, SPAN_NOTICE("You unpack the tactical filtration mask."))
+
+/obj/item/clothing/accessory/pfbpacked
+	name = "Packed pfb gasmask"
+	desc = "Packed gas mask, can be strapped into armor."
+	icon_state = "pfb_packed"
+	w_class = SIZE_SMALL
+	slot = ACCESSORY_SLOT_GASMASK
+
+/obj/item/clothing/accessory/pfbpacked/attack_self(mob/user)
+	if(user.get_active_hand() != src)
+		return ..()
+
+	var/obj/item/clothing/mask/gas/military/upp/M = new(get_turf(user))
+	user.temp_drop_inv_item(src)
+	qdel(src)
+	user.put_in_active_hand(M)
+
+	playsound(user, 'sound/handling/armorequip_2.ogg', 25, TRUE)
+	to_chat(user, SPAN_NOTICE("You unpack the ShMB/4 gasmask."))
 
 /obj/item/clothing/accessory/poncho
 	name = "USCM Poncho"
@@ -1088,7 +1217,7 @@
 	w_class = SIZE_LARGE
 	max_w_class = SIZE_SMALL
 	storage_flags = NONE
-	storage_slots = 4
+	storage_slots = 5
 
 /obj/item/clothing/accessory/storage/holster
 	name = "shoulder holster"
@@ -1103,7 +1232,7 @@
 	var/obj/item/weapon/gun/current_gun
 	var/sheatheSound = 'sound/weapons/gun_pistol_sheathe.ogg'
 	var/drawSound = 'sound/weapons/gun_pistol_draw.ogg'
-	storage_slots = 4
+	storage_slots = 5
 	storage_flags = STORAGE_ALLOW_QUICKDRAW|STORAGE_FLAGS_POUCH
 	can_hold = list(
 
@@ -1111,8 +1240,14 @@
 	/obj/item/weapon/gun/pistol,
 	/obj/item/weapon/gun/energy/taser,
 	/obj/item/weapon/gun/revolver,
+	// SS220 EDIT - START: CM-PVE PR #1295 integration
+	/obj/item/weapon/gun/lasgun/laspistol,
+	// SS220 EDIT - END
 	/obj/item/ammo_magazine/pistol,
 	/obj/item/ammo_magazine/revolver,
+	// SS220 EDIT - START: CM-PVE PR #1295 integration
+	/obj/item/ammo_magazine/lasgun/laspistol,
+	// SS220 EDIT - END
 	/obj/item/weapon/gun/flare,
 	/obj/item/device/flashlight/flare
 	)
@@ -1521,7 +1656,6 @@
 	slot = ACCESSORY_SLOT_DECORGROIN
 	flags_atom = NO_SNOW_TYPE
 
-
 //===========================//USASF CUSTOM ARMOR PLATES\\================================\\
 
 /obj/item/clothing/accessory/pads/navy
@@ -1552,6 +1686,7 @@
 	desc = "A set of arm plates designed for the 6B90 armor system."
 	icon_state = "upp_arms"
 	item_state = "upp_arms"
+	flags_atom = NO_SNOW_TYPE
 	slot = ACCESSORY_SLOT_DECORARMOR
 
 /obj/item/clothing/accessory/upppads/Initialize(mapload)
@@ -1694,7 +1829,6 @@
 		select_gamemode_skin(type)
 	update_icon()
 
-
 /obj/item/storage/internal/accessory/webbing/m3generic
 	cant_hold = list(
 		/obj/item/ammo_magazine/handful/shotgun,
@@ -1751,6 +1885,7 @@
 	can_hold = list(
 		/obj/item/ammo_magazine/handful,
 	)
+	storage_slots = 7
 
 /obj/item/clothing/accessory/storage/webbing/m3/small
 	name = "\improper M3 Pattern Small Pouch Webbing"
@@ -1813,7 +1948,7 @@
 	hold = /obj/item/storage/internal/accessory/black_vest/m3grenade
 
 /obj/item/storage/internal/accessory/black_vest/m3grenade
-	storage_slots = 7
+	storage_slots = 10
 	can_hold = list(
 		/obj/item/explosive/grenade/high_explosive,
 		/obj/item/explosive/grenade/high_explosive/super,
@@ -1867,7 +2002,7 @@
 	hold = /obj/item/storage/internal/accessory/black_vest/m3grenade/recon
 
 /obj/item/storage/internal/accessory/black_vest/m3grenade/recon
-	storage_slots = 10
+	storage_slots = 15
 
 /obj/item/clothing/accessory/storage/webbing/m3/recon/shotgun
 	name = "\improper M3-R Pattern Shell Webbing"
@@ -1876,7 +2011,7 @@
 	hold = /obj/item/storage/internal/accessory/black_vest/m3shotgun/recon
 
 /obj/item/storage/internal/accessory/black_vest/m3shotgun/recon
-	storage_slots = 7
+	storage_slots = 10
 
 /obj/item/clothing/accessory/storage/webbing/m3/recon/medic
 	name = "\improper M3-R Pattern Corpsman Webbing"
@@ -1936,7 +2071,7 @@
 	hold = /obj/item/storage/internal/accessory/black_vest/m56/preset
 
 /obj/item/storage/internal/accessory/black_vest/m56
-	storage_slots = 3
+	storage_slots = 4
 
 /obj/item/storage/internal/accessory/black_vest/m56/preset/fill_preset_inventory()
 	new /obj/item/storage/box/mre(src)
@@ -1952,7 +2087,7 @@
 	hold = /obj/item/storage/internal/accessory/black_vest/m56/grenade
 
 /obj/item/storage/internal/accessory/black_vest/m56/grenade
-	storage_slots = 4
+	storage_slots = 7
 	can_hold = list(
 		/obj/item/explosive/grenade/high_explosive,
 		/obj/item/explosive/grenade/high_explosive/super,

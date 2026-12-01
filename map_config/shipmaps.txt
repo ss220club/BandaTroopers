@@ -51,10 +51,7 @@ endmap
 map hms_brynhild
 endmap
 
-map uscm_bunker
-endmap
-
-map upp_bunker
+map turing_base
 endmap
 
 map uscm_blue_ridge
@@ -87,4 +84,19 @@ endmap
 
 // SS220 EDIT: Dog War shipmap
 map golden_arrow_dog_war
+endmap
+
+map ss_liberty
+endmap
+
+map mi264_pudong_bunker
+endmap
+
+map ss_petr
+endmap
+
+map outpost_tertius_decimus
+endmap
+
+map lance_of_asricus
 endmap

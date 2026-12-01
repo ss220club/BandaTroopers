@@ -290,11 +290,11 @@
 		var/search_pda = 1
 
 		for(var/A in searching)
-			if( search_id && istype(A,/obj/item/card/id) )
+			if(search_id && istype(A, /obj/item/card/id))
 				var/obj/item/card/id/ID = A
 				if(ID.registered_name == oldname)
 					ID.registered_name = newname
-					ID.name = "[newname]'s [ID.card_name] ([ID.assignment])"
+					ID.name = "[newname]'s [ID.id_type] ([ID.assignment])"
 					if(!search_pda) break
 					search_id = 0
 	return 1
@@ -761,6 +761,9 @@ GLOBAL_DATUM(action_purple_power_up, /image)
 	var/mob/living/busy_user = user
 	if(!istype(busy_user))
 		return FALSE
+
+	if(HAS_TRAIT(busy_user, TRAIT_WOUNDED_DOWN))
+		delay *= WOUNDED_ACTION_DELAY_MULT
 
 	// This var will only be used for checks that require target to be living.
 	var/mob/living/T = target

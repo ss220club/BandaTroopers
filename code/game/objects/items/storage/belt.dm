@@ -116,7 +116,7 @@
 		/obj/item/tool/shovel/etool,
 		/obj/item/device/lightreplacer,
 	)
-	storage_slots = 10
+	storage_slots = 12
 
 /obj/item/storage/belt/utility/full/fill_preset_inventory()
 	new /obj/item/tool/screwdriver(src)
@@ -607,6 +607,44 @@
 	new /obj/item/ammo_magazine/rifle/m41aMK1(src)
 	new /obj/item/ammo_magazine/rifle/m41aMK1(src)
 
+/obj/item/storage/belt/security/brown
+	name = "\improper 6B80 pattern ammo rig"
+	desc = "The 6B80 is an outdated but reliable ammo rig, formerly standard for the UPP Army. Its modular belt holds various munitions, still used by UPP security forces and reserves for its rugged design."
+	icon_state = "securitybelt_brown"
+	item_state = "security_brown"//Could likely use a better one.
+	w_class = SIZE_LARGE
+	storage_slots = 5
+	max_w_class = SIZE_MEDIUM
+	max_storage_space = 20
+	can_hold = list(
+		/obj/item/attachable/bayonet,
+		/obj/item/device/flashlight/flare,
+		/obj/item/ammo_magazine/rifle,
+		/obj/item/ammo_magazine/smg,
+		/obj/item/ammo_magazine/pistol,
+		/obj/item/ammo_magazine/revolver,
+		/obj/item/ammo_magazine/sniper,
+		/obj/item/ammo_magazine/handful,
+		/obj/item/explosive/grenade,
+		/obj/item/explosive/mine,
+		/obj/item/reagent_container/food/snacks,
+	)
+	bypass_w_limit = list(
+		/obj/item/ammo_magazine/rifle,
+		/obj/item/ammo_magazine/smg,
+	)
+
+/obj/item/storage/belt/security/brown/full/fill_preset_inventory()
+	new /obj/item/ammo_magazine/rifle/ak4047(src)
+	new /obj/item/ammo_magazine/rifle/ak4047(src)
+	new /obj/item/ammo_magazine/rifle/ak4047(src)
+	new /obj/item/ammo_magazine/rifle/ak4047(src)
+	new /obj/item/ammo_magazine/rifle/ak4047(src)
+
+/obj/item/storage/belt/security/brown/half_full/fill_preset_inventory()
+	new /obj/item/ammo_magazine/rifle/ak4047(src)
+	new /obj/item/ammo_magazine/rifle/ak4047(src)
+
 /obj/item/storage/belt/security/MP
 	name = "\improper M276 pattern military police rig"
 	desc = "The M276 is the standard load-bearing equipment of the USCM. It consists of a modular belt with various clips. This version is filled with an array of small pouches, meant to carry non-lethal equipment and restraints."
@@ -713,7 +751,7 @@
 	icon_state = "marinebelt"
 	item_state = "marinebelt"
 	w_class = SIZE_LARGE
-	storage_slots = 5
+	storage_slots = 6
 	max_w_class = SIZE_MEDIUM
 	max_storage_space = 20
 	can_hold = list(
@@ -727,6 +765,9 @@
 		/obj/item/ammo_magazine/revolver,
 		/obj/item/ammo_magazine/sniper,
 		/obj/item/ammo_magazine/handful,
+		// SS220 EDIT - START: CM-PVE PR #1295 integration
+		/obj/item/ammo_magazine/lasgun,
+		// SS220 EDIT - END
 		/obj/item/explosive/grenade,
 		/obj/item/explosive/mine,
 		/obj/item/reagent_container/food/snacks,
@@ -1030,6 +1071,15 @@
 	else
 		return ..()
 
+/obj/item/storage/belt/shotgun/black/full/fill_preset_inventory()
+	for(var/i = 1 to storage_slots)
+		new /obj/item/ammo_magazine/handful/shotgun/slug(src)
+
+/obj/item/storage/belt/shotgun/black/full/random/fill_preset_inventory()
+	for(var/i = 1 to storage_slots)
+		var/random_shell_type = pick(GLOB.shotgun_handfuls_12g)
+		new random_shell_type(src)
+
 /obj/item/storage/belt/shotgun/wy
 	name = "\improper WY-TM406 pattern shotgun shell loading rig"
 	desc = "The WY-TM406 is the standard load-bearing equipment of the W-Y security forces. An ammunition belt designed to hold shotgun shells or individual bullets."
@@ -1194,7 +1244,7 @@
 		WEAR_L_HAND = "s_marinebelt",
 		WEAR_R_HAND = "s_marinebelt")
 	w_class = SIZE_LARGE
-	storage_slots = 14
+	storage_slots = 16
 	max_w_class = SIZE_MEDIUM
 	can_hold = list(/obj/item/explosive/grenade)
 
@@ -1222,13 +1272,13 @@
 /obj/item/storage/belt/grenade/wy
 	name="\improper WY-TM-386 pattern M40 Grenade rig"
 	desc="The WY-TM-386 is the standard load-bearing equipment of the W-Y security forces. It consists of a modular belt with various clips. This version is designed to carry bulk quantities of M40 pattern and AGM pattern Grenades."
-	storage_slots = 20
+	storage_slots = 21
 	max_storage_space = 60
 
 /obj/item/storage/belt/grenade/large
 	name="\improper M276 pattern M40 Grenade rig Mk. II"
 	desc="The M276 Mk. II is is an upgraded version of the M276 grenade rig, with more storage capacity."
-	storage_slots = 18
+	storage_slots = 21
 	max_storage_space = 54
 
 /obj/item/storage/belt/grenade/large/full/fill_preset_inventory()
@@ -1358,15 +1408,18 @@
 		sure that we don't have to do any extra calculations.
 		*/
 		playsound(src, drawSound, 7, TRUE)
-		var/image/gun_underlay = image(icon, current_gun.base_gun_icon)
+		// SS220 EDIT - START: M2006 uses a lineart alias for its holster and gun-belt underlay.
+		var/underlay_icon_state = istype(current_gun, /obj/item/weapon/gun/revolver/mateba/pvp_m2006) ? current_gun.lineart_gun_icon : (istype(current_gun, /obj/item/weapon/gun/pistol/pvp_l54_gold) ? "l54" : current_gun.base_gun_icon)
+		// SS220 EDIT - END
+		var/image/gun_underlay = image(icon, underlay_icon_state)
 		if(gun_has_gamemode_skin)
 			switch(SSmapping.configs[GROUND_MAP].camouflage_type)
 				if("snow")
-					gun_underlay = image(icon, "s_" + current_gun.base_gun_icon)
+					gun_underlay = image(icon, "s_" + underlay_icon_state)
 				if("desert")
-					gun_underlay = image(icon, "d_" + current_gun.base_gun_icon)
+					gun_underlay = image(icon, "d_" + underlay_icon_state)
 				if("classic")
-					gun_underlay = image(icon, "c_" + current_gun.base_gun_icon)
+					gun_underlay = image(icon, "c_" + underlay_icon_state)
 		gun_underlay.pixel_x = holster_slots[slot]["icon_x"]
 		gun_underlay.pixel_y = holster_slots[slot]["icon_y"]
 		gun_underlay.color = current_gun.color
@@ -1471,10 +1524,16 @@
 	storage_slots = 7
 	can_hold = list(
 		/obj/item/weapon/gun/pistol,
+		// SS220 EDIT - START: CM-PVE PR #1295 integration
+		/obj/item/weapon/gun/lasgun/laspistol,
+		// SS220 EDIT - END
 		/obj/item/ammo_magazine/pistol,
 		/obj/item/ammo_magazine/pistol/heavy,
 		/obj/item/ammo_magazine/pistol/heavy/super,
 		/obj/item/ammo_magazine/pistol/heavy/super/highimpact,
+		// SS220 EDIT - START: CM-PVE PR #1295 integration
+		/obj/item/ammo_magazine/lasgun/laspistol,
+		// SS220 EDIT - END
 	)
 	cant_hold = list(
 		/obj/item/weapon/gun/pistol/smart,
@@ -1663,7 +1722,7 @@
 	desc = "Special issue variant of the M276 designed to holster a M39 submachine gun and two spare magazines. Uncommonly issued to USCM support and specialist personnel."
 	icon_state = "m39_armor"
 	item_state = "s_marinebelt"
-	storage_slots = 3
+	storage_slots = 4
 	max_w_class = 5
 	can_hold = list(
 		/obj/item/weapon/gun/smg/m39,
@@ -1749,7 +1808,7 @@
 	icon_state = "shotgunholster"
 	has_gamemode_skin = FALSE
 	gun_has_gamemode_skin = FALSE
-	storage_slots = 4
+	storage_slots = 6
 	max_w_class = 5
 	can_hold = list(
 		/obj/item/ammo_magazine/handful,
@@ -2041,7 +2100,9 @@
 		/obj/item/ammo_magazine/pistol/t73_impact,
 		/obj/item/weapon/gun/pistol/np92,
 		/obj/item/ammo_magazine/pistol/np92,
-		/obj/item/ammo_magazine/pistol/np92/tranq,
+		// SS220 EDIT - START
+		/obj/item/ammo_magazine/pistol/np92/suppressed/tranq,
+		// SS220 EDIT - END
 		/obj/item/weapon/gun/revolver/upp,
 		/obj/item/ammo_magazine/revolver/upp,
 		/obj/item/ammo_magazine/revolver/upp/shrapnel,
@@ -2400,7 +2461,7 @@
 	)
 	bypass_w_limit = list(/obj/item/mortar_shell, /obj/item/device/binoculars)
 	has_gamemode_skin = FALSE
-	storage_slots = 8
+	storage_slots = 11
 
 /obj/item/storage/belt/gun/mortarbelt/full_upp/fill_preset_inventory()
 	handle_item_insertion(new /obj/item/weapon/gun/pistol/np92/unloaded())
@@ -2415,7 +2476,7 @@
 /obj/item/storage/belt/gun/utility
 	name = "\improper M276 pattern combat toolbelt rig"
 	desc = "The M276 pattern combat toolbelt rig is an alternative load-bearing equipment of the USCM for engineers conducting repairs within combat zones. It consists of a modular belt with various clips and pouches for tools along with a holster for a sidearm. Due to the bulk of the sidearm, it is unable to hold as many tools as its standard counterpart."
-	storage_slots = 9
+	storage_slots = 12
 	icon_state = "combatutility"
 	item_state= "utility"
 	can_hold = list(
@@ -2605,6 +2666,7 @@
 		/obj/item/weapon/gun/flare,
 		/obj/item/mortar_shell,
 		/obj/item/storage/box/packet/rmc/mini,
+		/obj/item/storage/box/packet/rmc,
 		/obj/item/ammo_magazine/pistol,
 		/obj/item/ammo_magazine/revolver,
 		/obj/item/ammo_magazine/handful,
@@ -2612,6 +2674,7 @@
 	bypass_w_limit = list(
 		/obj/item/mortar_shell,
 		/obj/item/storage/box/packet/rmc/mini,
+		/obj/item/storage/box/packet/rmc,
 	)
 
 	//Keep a track of how many mortar shells are inside the belt.
@@ -2623,7 +2686,7 @@
 		if(!stop_messages)
 			to_chat(usr, SPAN_WARNING("[src] can't hold any more mortar shells."))
 		return FALSE
-	else if(shells >= MAXIMUM_MORTARSHELL_COUNT && istype(item, /obj/item/storage/box/packet/rmc/mini))
+	else if(shells >= MAXIMUM_MORTARSHELL_COUNT && istype(item, /obj/item/storage/box/packet/rmc))
 		if(!stop_messages)
 			to_chat(usr, SPAN_WARNING("[src] can't hold any more grenade packets."))
 		return FALSE
@@ -2632,21 +2695,21 @@
 	. = ..()
 	if(istype(item, /obj/item/mortar_shell))
 		shells++
-	else if(istype(item, /obj/item/storage/box/packet/rmc/mini))
+	else if(istype(item, /obj/item/storage/box/packet/rmc))
 		shells++
 
 /obj/item/storage/belt/gun/mortarbelt/rmc/remove_from_storage(obj/item/item as obj, atom/new_location)
 	. = ..()
 	if(istype(item, /obj/item/mortar_shell))
 		shells--
-	else if(istype(item, /obj/item/storage/box/packet/rmc/mini))
+	else if(istype(item, /obj/item/storage/box/packet/rmc))
 		shells--
 
 //If a magazine disintegrates due to acid or something else while in the belt, remove it from the count.
 /obj/item/storage/belt/gun/mortarbelt/rmc/on_stored_atom_del(atom/movable/item)
 	if(istype(item, /obj/item/mortar_shell))
 		shells--
-	else if(istype(item, /obj/item/storage/box/packet/rmc/mini))
+	else if(istype(item, /obj/item/storage/box/packet/rmc))
 		shells--
 
 /obj/item/storage/belt/gun/mortarbelt/rmc/full/fill_preset_inventory()
@@ -2664,3 +2727,11 @@
 	new /obj/item/storage/box/packet/rmc/mini/holo(src)
 
 #undef MAXIMUM_MORTARSHELL_COUNT
+/obj/item/storage/belt/security/MP/upp // SS220 EDIT: support the lowercase map path for the UPP MP rig.
+	name = "\\improper Type 43 military police rig"
+	desc = "A UPP military police belt with modular pouches for non-lethal equipment and restraints."
+
+/obj/item/storage/belt/gun/type47/sof // SS220 EDIT: add the UPP SOF pistol rig placed on the Sorokyne supply ship.
+	name = "\\improper Type 47-S pistol holster rig"
+	icon_state = "korovin_holster_g"
+	item_state = "upp_belt"

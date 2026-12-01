@@ -74,8 +74,10 @@ Radiochat range: 1441 to 1489 (most devices refuse to be tune to other frequency
 #define YAUT_FREQ 1205
 #define DUT_FREQ 1210
 #define MERC_FREQ 1212
+#define FREELANCER_FREQ 1221 // SS220 ADD: dedicated Rust Rat squad frequency
 #define VAI_FREQ 1215
 #define RMC_FREQ 1216
+#define IASF_FREQ 1218
 #define FIL_FREQ 1219
 #define CMB_FREQ 1220
 #define ASF_FREQ 1224
@@ -119,6 +121,9 @@ Radiochat range: 1441 to 1489 (most devices refuse to be tune to other frequency
 #define CANC_ENGI_FREQ 1302
 #define CANC_MED_FREQ 1303
 #define CANC_SOF_FREQ 1304
+#define LB_FREQ 1401 // SS220 EDIT: Fire Colony survivor radio
+//Hyperdyne channels (1331-1399)
+#define HDC_FREQ 1331
 
 //General Radio
 #define MIN_FREQ 1460 // ------------------------------------------------------
@@ -157,12 +162,20 @@ Radiochat range: 1441 to 1489 (most devices refuse to be tune to other frequency
 //Civilian channels
 #define COLONY_FREQ 1469
 
+// SS220 EDIT - START: CM-PVE PR #1295 integration
+//40k frequencies
+#define IMP_GUARD_FREQ 1520
+#define STORMTROOPER_FREQ 1521
+#define TRAITOR_FREQ 1522
+
+// SS220 EDIT - END
 #define AI_FREQ 1500
 #define ODST_FREQ 1503 // SS220 EDIT: HALO ODST squad frequency
 
 #define MAX_FREE_FREQ 1599 // -------------------------------------------------
 
 GLOBAL_LIST_INIT(radiochannels, list(
+	RADIO_CHANNEL_LASALLE_BIONATIONAL = LB_FREQ, // SS220 EDIT: Fire Colony survivor radio
 	RADIO_CHANNEL_YAUTJA = YAUT_FREQ,
 	RADIO_CHANNEL_VAI = VAI_FREQ,
 	RADIO_CHANNEL_CMB = CMB_FREQ,
@@ -172,8 +185,10 @@ GLOBAL_LIST_INIT(radiochannels, list(
 	RADIO_CHANNEL_UA_GUARD = GRD_FREQ,
 	RADIO_CHANNEL_DUTCH_DOZEN = DUT_FREQ,
 	RADIO_CHANNEL_ROYAL_MARINE = RMC_FREQ,
+	RADIO_CHANNEL_IASF = IASF_FREQ,
 	RADIO_CHANNEL_CIA = CIA_FREQ,
 	RADIO_CHANNEL_MERC = MERC_FREQ,
+	RADIO_CHANNEL_FREELANCER = FREELANCER_FREQ, // SS220 ADD: Rust Rat radio channel
 
 	RADIO_CHANNEL_HIGHCOM = HC_FREQ,
 	RADIO_CHANNEL_PROVOST = PVST_FREQ,
@@ -205,6 +220,7 @@ GLOBAL_LIST_INIT(radiochannels, list(
 	RADIO_CHANNEL_SAIPAN = DS3_FREQ,
 
 	RADIO_CHANNEL_COLONY = COLONY_FREQ,
+	RADIO_CHANNEL_HYPERDYNE = HDC_FREQ,
 
 
 	RADIO_CHANNEL_WY = WY_FREQ,
@@ -239,10 +255,16 @@ GLOBAL_LIST_INIT(radiochannels, list(
 
 	RADIO_CHANNEL_REBEL_UA = PFA_FREQ,
 	RADIO_CHANNEL_REBEL_TWE = JSC_FREQ,
+	// SS220 EDIT - START: CM-PVE PR #1295 integration
+
+	RADIO_CHANNEL_IMP_GUARD = IMP_GUARD_FREQ,
+	RADIO_CHANNEL_STORMTROOPER = STORMTROOPER_FREQ,
+	RADIO_CHANNEL_TRAITOR = TRAITOR_FREQ,
+	// SS220 EDIT - END
 ))
 
 // Response Teams
-#define ERT_FREQS list(VAI_FREQ, DUT_FREQ, YAUT_FREQ, CMB_FREQ, RMC_FREQ, MERC_FREQ, FIL_FREQ)
+#define ERT_FREQS list(VAI_FREQ, DUT_FREQ, YAUT_FREQ, CMB_FREQ, RMC_FREQ, MERC_FREQ, IASF_FREQ, FIL_FREQ)
 
 // UPP Frequencies
 #define UPP_FREQS list(UPP_FREQ, UPP_CMD_FREQ, UPP_ENGI_FREQ, UPP_MED_FREQ, UPP_CCT_FREQ, UPP_KDO_FREQ, UPP_GRD_FREQ, UPP_FORECON_FREQ)
@@ -264,6 +286,14 @@ GLOBAL_LIST_INIT(radiochannels, list(
 
 //Depts - used for colors in headset.dm, as well as deciding what the marine comms tower can listen into
 #define DEPT_FREQS list(COMM_FREQ, MED_FREQ, ENG_FREQ, SEC_FREQ, SENTRY_FREQ, ALPHA_FREQ, BRAVO_FREQ, CHARLIE_FREQ, DELTA_FREQ, ECHO_FREQ, CRYO_FREQ, REQ_FREQ, JTAC_FREQ, INTEL_FREQ, WY_FREQ, ASF_FREQ, ARM_FREQ)
+// SS220 EDIT - START: CM-PVE PR #1295 integration
+
+// Imperial Guard Frequencies
+#define IMP_GUARD_FREQS list(IMP_GUARD_FREQ, STORMTROOPER_FREQ)
+
+// Traitor Frequencies
+#define TRAITOR_FREQS list(TRAITOR_FREQ)
+// SS220 EDIT - END
 
 #define TRANSMISSION_WIRE 0
 #define TRANSMISSION_RADIO 1
@@ -313,6 +343,7 @@ SUBSYSTEM_DEF(radio)
 		"[WY_FREQ]" = "wyradio",
 		"[VAI_FREQ]" = "vairadio",
 		"[RMC_FREQ]" = "rmcradio",
+		"[IASF_FREQ]" = "iasfradio",
 		"[CIA_FREQ]" = "ciaradio",
 		"[CMB_FREQ]" = "cmbradio",
 		"[FIL_FREQ]" = "opformerc",
@@ -320,6 +351,7 @@ SUBSYSTEM_DEF(radio)
 		"[ARM_FREQ]" = "armyradio",
 		"[GRD_FREQ]" = "guardradio",
 		"[MERC_FREQ]" = "mercradio",
+		"[FREELANCER_FREQ]" = "freelancerradio", // SS220 ADD: gray Rust Rat radio channel style
 		"[ALPHA_FREQ]" = "alpharadio",
 		"[BRAVO_FREQ]" = "bravoradio",
 		"[CHARLIE_FREQ]" = "charlieradio",
@@ -351,8 +383,14 @@ SUBSYSTEM_DEF(radio)
 		"[CANC_ENGI_FREQ]" = "cancradio",
 		"[CANC_MED_FREQ]" = "cancradio",
 		"[CANC_SOF_FREQ]" = "cancradio",
+		"[HDC_FREQ]" = "hdcradio",
 		"[PFA_FREQ]" = "pfaradio",
 		"[JSC_FREQ]" = "jscradio",
+		// SS220 EDIT - START: CM-PVE PR #1295 integration
+		"[IMP_GUARD_FREQ]" = "guardradio",
+		"[STORMTROOPER_FREQ]" = "hcradio",
+		"[TRAITOR_FREQ]" = "syndradio"
+		// SS220 EDIT - END
 	)
 
 /datum/controller/subsystem/radio/proc/add_object(obj/device as obj, new_frequency as num, filter = null as text|null)

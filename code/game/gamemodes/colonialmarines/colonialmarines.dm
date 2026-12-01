@@ -107,9 +107,10 @@
 	var/obj/structure/tunnel/T
 	var/i = 0
 	var/turf/t
+	var/hivenumber = GLOB.pathogen_round ? XENO_HIVE_PATHOGEN : XENO_HIVE_NORMAL
 	while(length(GLOB.xeno_tunnels) && i++ < 3)
 		t = get_turf(pick_n_take(GLOB.xeno_tunnels))
-		T = new(t)
+		T = new(t, hivenumber)
 		T.id = "hole[i]"
 	return TRUE
 
@@ -279,7 +280,10 @@
 			if(!hive.xeno_queen_timer)
 				continue
 
-			if(!hive.living_xeno_queen && hive.xeno_queen_timer < world.time)
+			if(hive.hivenumber == XENO_HIVE_PATHOGEN)
+				if(!hive.get_caste_count(PATHOGEN_CREATURE_ARCHON) && hive.xeno_queen_timer < world.time)
+					xeno_message("The Confluence is ready for a new Archon to evolve!", 3, hive.hivenumber)
+			else if(!hive.living_xeno_queen && hive.xeno_queen_timer < world.time)
 				xeno_message("The Hive is ready for a new Queen to evolve.", 3, hive.hivenumber)
 
 		// Automated bioscan / Queen Mother message
@@ -312,7 +316,7 @@
 			for(var/hivenumber in GLOB.hive_datum)
 				hive = GLOB.hive_datum[hivenumber]
 				hive.evolution_without_ovipositor = FALSE
-				if(hive.living_xeno_queen && !hive.living_xeno_queen.ovipositor)
+				if(!hive.allow_no_queen_evo && hive.living_xeno_queen && !hive.living_xeno_queen.ovipositor)
 					to_chat(hive.living_xeno_queen, SPAN_XENODANGER("It is time to settle down and let your children grow."))
 			evolution_ovipositor_threshold = TRUE
 			msg_admin_niche("Xenomorphs now require the queen's ovipositor for evolution progress.")
@@ -419,6 +423,13 @@
 					var/intro_picture = ship_profile ? ship_profile["intro_picture"] : /atom/movable/screen/text/screen_text/picture/dark_was_the_night
 					human.play_screen_text("<span class='maptext' style=text-align:left valign='top'><u>[uppertext(GLOB.round_statistics.round_name)]</u></span><br>" + "[SSmapping.configs[GROUND_MAP].map_name]<br>" + "[worldtime2text("hh:mm")], [time2text(REALTIMEOFDAY, "DD-MMM-[GLOB.game_year]")]<br>" + "[set_squad]<br>" + "[human.job], [human]<br>", intro_picture)
 					// SS220 EDIT - END
+				// SS220 EDIT - START: CM-PVE PR #1295 integration
+				if(FACTION_IMPERIAL_GUARD)
+					if(human.assigned_squad && human.assigned_squad.name == SQUAD_STRMPLT)
+						human.play_screen_text("<span class='maptext' style=font-size:24pt;text-align:left valign='top'><u>[uppertext(GLOB.round_statistics.round_name)]</u></span><br>" + "███<br>" + "█:█, ██<br>" + "Crystaline Barons<br>" + "[human.job], ███<br>", /atom/movable/screen/text/screen_text/picture/imperial_guard)
+					else
+						human.play_screen_text("<span class='maptext' style=font-size:24pt;text-align:left valign='top'><u>[uppertext(GLOB.round_statistics.round_name)]</u></span><br>" + "[SSmapping.configs[GROUND_MAP].map_name]<br>" + "[worldtime2text("hh:mm")], [time2text(REALTIMEOFDAY, "DD-MMM-[GLOB.game_year]")]<br>" + "Viridian Guard Alpha Squad, 1st Platoon<br>" + "[human.job], [human]<br>", /atom/movable/screen/text/screen_text/picture/imperial_guard)
+				// SS220 EDIT - END
 			var/admin_names
 			for(var/client/admin in GLOB.admins)
 				admin_names += "[admin.ckey]<br>"

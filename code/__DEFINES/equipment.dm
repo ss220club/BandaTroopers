@@ -48,6 +48,8 @@
 #define USES_SEEING (1<<19)
 // Can be quick drawn
 #define QUICK_DRAWABLE (1<<20)
+/// The movable should not fall when entering open space.
+#define NO_ZFALL (1<<21) // SS220 EDIT: let map platforms remain anchored to their authored Z level.
 
 //==========================================================================================
 
@@ -145,6 +147,8 @@
 #define ALLOWCPR (1<<7)
 /// Helmet does not fall off when blocking a decapitation
 #define FULL_DECAP_PROTECTION (1<<8)
+/// Protection from pathogen spores without changing existing equipment flags.
+#define SPOREPROOF (1<<14)
 
 //HELMET AND MASK======================================================================================
 
@@ -479,9 +483,10 @@ GLOBAL_LIST_INIT(slot_to_contained_sprite_shorthand, list(
 #define ACCESSORY_SLOT_SGPAINT "SG Paint"
 #define ACCESSORY_SLOT_PAINT "Paint"
 #define ACCESSORY_SLOT_M3UTILITY "M3 Utility"
-#define ACCESSORY_SLOT_PLATE "USCM plate"
+#define ACCESSORY_SLOT_PLATE "M3 plate"
 #define ACCESSORY_SLOT_PLATE2 "TWE plate"
 #define ACCESSORY_SLOT_PLATE3 "UPP plate"
+#define ACCESSORY_SLOT_GASMASK "Gasmask"
 #define ACCESSORY_SLOT_M56UTILITY "M56 Utility"
 #define ACCESSORY_SLOT_WRIST_L "Left wrist"
 #define ACCESSORY_SLOT_WRIST_R "Right wrist"
@@ -494,6 +499,11 @@ GLOBAL_LIST_INIT(slot_to_contained_sprite_shorthand, list(
 #define ACCESSORY_SLOT_ARMOR_S "Armor storage"
 #define ACCESSORY_SLOT_ARMOR_M "Misc armor"
 #define ACCESSORY_SLOT_HELM_C "Helmet cover"
+
+#define IMP_SLOT_ETOOL   "imp_etool"
+#define IMP_SLOT_BEDROLL "imp_bedroll"
+#define IMP_SLOT_SADAR   "imp_sadar"
+#define IMP_SLOT_POUCH   "imp_pouch"
 //=================================================
 
 //=================================================
@@ -575,6 +585,9 @@ GLOBAL_LIST_INIT(uniform_categories, list(
 #define PHONE_MARINE "Marine"
 #define PHONE_UPP_SOLDIER "Soldier"
 #define PHONE_IO "IO"
+// SS220 EDIT - START: CM-PVE PR #1295 integration
+#define PHONE_GUARD "Guardsman"
+// SS220 EDIT - END
 
 #define PHONE_DND_FORCED 2
 #define PHONE_DND_ON 1

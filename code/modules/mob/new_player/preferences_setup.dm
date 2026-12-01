@@ -9,6 +9,7 @@
 	skin_color = random_skin_color()
 	body_type = random_body_type()
 	body_size = random_body_size()
+	blood_type = pick(7;"O-", 38;"O+", 6;"A-", 34;"A+", 2;"B-", 9;"B+", 1;"AB-", 3;"AB+")
 
 	h_style = random_hair_style(gender, species)
 	f_style = random_facial_hair_style(gender, species)
@@ -296,6 +297,20 @@
 			return /datum/equipment_preset/upp/squadlead
 		if(JOB_SO_UPP)
 			return /datum/equipment_preset/uscm_ship/so/upp/equipped
+// SS220 EDIT START
+		if(JOB_SQUAD_TEAM_LEADER_FORECON_UPP)
+			return /datum/equipment_preset/upp/forecon_preview/team_leader
+		if(JOB_SQUAD_LEADER_FORECON_UPP)
+			return /datum/equipment_preset/upp/forecon_preview/leader
+		if(JOB_SQUAD_MEDIC_FORECON_UPP)
+			return /datum/equipment_preset/upp/forecon_preview/medic
+		if(JOB_SQUAD_RTO_FORECON_UPP)
+			return /datum/equipment_preset/upp/forecon_preview/rto
+		if(JOB_SQUAD_MARINE_FORECON_UPP)
+			return /datum/equipment_preset/upp/forecon_preview
+		if(JOB_SQUAD_SMARTGUN_FORECON_UPP)
+			return /datum/equipment_preset/upp/forecon_preview/smartgunner
+// SS220 EDIT END
 //FORECON Squad
 		if(JOB_SQUAD_TEAM_LEADER_FORECON)
 			return /datum/equipment_preset/uscm/forecon/squad_leader
@@ -333,6 +348,12 @@
 			return /datum/equipment_preset/pmc/standard
 		if(JOB_PMCPLAT_SMALL_MEDIC)
 			return /datum/equipment_preset/pmc/medic
+		// SS220 EDIT - START: Azure-16 specialist preview equipment
+		if(JOB_PMCPLAT_SMALL_ENGINEER)
+			return /datum/equipment_preset/pmc/technician
+		if(JOB_PMCPLAT_SMALL_DOGCATCHER)
+			return /datum/equipment_preset/pmc/commando/dogcatcher
+		// SS220 EDIT - END
 //RMC Troop
 		if(JOB_TWE_RMC_RIFLEMAN)
 			return /datum/equipment_preset/royal_marine/standard
@@ -354,6 +375,32 @@
 			return /datum/equipment_preset/royal_marine/troopsergeant
 		if(JOB_TWE_RMC_LIEUTENANT)
 			return /datum/equipment_preset/royal_marine/lieuteant
+// SS220 EDIT - START: CM-PVE PR #1295 integration
+//Imperial Guard Squad
+		if(JOB_IMPPLAT_LEADER)
+			return /datum/equipment_preset/imperial_guard/sl
+		if(JOB_IMPPLAT_FTL)
+			return /datum/equipment_preset/imperial_guard/guardsman/tl
+		if(JOB_IMPPLAT_MEDICAE)
+			return /datum/equipment_preset/imperial_guard/medicae
+		if(JOB_IMPPLAT_VOX)
+			return /datum/equipment_preset/imperial_guard/vox_operator
+		if(JOB_IMPPLAT_STANDARD)
+			return /datum/equipment_preset/imperial_guard/guardsman
+		if(JOB_IMPPLAT_SPECIALIST)
+			return /datum/equipment_preset/imperial_guard/specialist/plasma
+//Stormtrooper Squad
+		if(JOB_STRMPLAT_LEADER)
+			return /datum/equipment_preset/stormtrooper/rifleman/sl
+		if(JOB_STRMPLAT_FTL)
+			return /datum/equipment_preset/stormtrooper/rifleman/tl
+		if(JOB_STRMPLAT_MEDICAE)
+			return /datum/equipment_preset/stormtrooper/rifleman/medicae
+		if(JOB_STRMPLAT_STANDARD)
+			return /datum/equipment_preset/stormtrooper/rifleman
+		if(JOB_STRMPLAT_SPECIALIST)
+			return /datum/equipment_preset/stormtrooper/rifleman/volleygunner
+// SS220 EDIT - END
 
 	return /datum/equipment_preset/uscm/private_equipped
 
