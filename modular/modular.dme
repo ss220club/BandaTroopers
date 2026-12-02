@@ -44,3 +44,5 @@
 #include "upp_camouflage/_upp_camouflage.dme"
 
 #include "marsoc/_marsoc.dme"
+
+#include "pmc_minigun/_pmc_minigun.dme"
