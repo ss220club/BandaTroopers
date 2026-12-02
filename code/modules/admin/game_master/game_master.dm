@@ -191,6 +191,7 @@ GLOBAL_VAR_INIT(radio_communication_clarity, 100)
 	// Record stuff
 	data["record_create_click_intercept"] = record_create_click_intercept
 
+	dima_bot_ui_data(data) // SS220 EDIT: modular Dima bot data.
 	return data
 
 /datum/game_master/ui_static_data(mob/user)
@@ -208,6 +209,11 @@ GLOBAL_VAR_INIT(radio_communication_clarity, 100)
 
 /datum/game_master/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
+	// SS220 EDIT - START: modular player-commanded bots.
+	if(dima_bot_ui_action(action, params, ui.user))
+		return TRUE
+	// SS220 EDIT - END
+
 
 	switch(action)
 
@@ -400,6 +406,10 @@ GLOBAL_VAR_INIT(radio_communication_clarity, 100)
 		game_master_client.images |= override.behavior_image
 
 /datum/game_master/proc/InterceptClickOn(mob/user, params, atom/object)
+	// SS220 EDIT - START: modular player-commanded bots.
+	if(dima_bot_click(user, params, object))
+		return TRUE
+	// SS220 EDIT - END
 
 	var/list/modifiers = params2list(params)
 

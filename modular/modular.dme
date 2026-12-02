@@ -47,4 +47,6 @@
 
 #include "pmc_minigun/_pmc_minigun.dme"
 
+#include "dima_bots/_dima_bots.dme"
+
 #include "sorokyne_assets/_sorokyne_assets.dme"

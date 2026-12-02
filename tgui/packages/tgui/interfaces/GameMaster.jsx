@@ -1,4 +1,4 @@
-import { useBackend } from '../backend';
+import { useBackend, useLocalState } from '../backend';
 import {
   Box,
   Button,
@@ -8,33 +8,46 @@ import {
   Section,
   Slider,
   Stack,
+  Tabs,
 } from '../components';
 import { Window } from '../layouts';
 
 export const GameMaster = (props, context) => {
+  const [tab, setTab] = useLocalState('dimaBotTab', 'gm');
   const { data, act } = useBackend();
 
   return (
     <Window width={400} height={500}>
       <Window.Content scrollable>
-        <Stack direction="column" grow>
-          <GameMasterSpawningPanel />
+        <Tabs>
+          <Tabs.Tab selected={tab === 'gm'} onClick={() => setTab('gm')}>
+            Game Master
+          </Tabs.Tab>
+          <Tabs.Tab selected={tab === 'dima'} onClick={() => setTab('dima')}>
+            Dima’s Bot
+          </Tabs.Tab>
+        </Tabs>
+        {tab === 'dima' ? (
+          <DimaBotPanel />
+        ) : (
+          <Stack direction="column" grow>
+            <GameMasterSpawningPanel />
 
-          <GameMasterBehaviorPanel />
+            <GameMasterBehaviorPanel />
 
-          <GameMasterObjectivePanel />
+            <GameMasterObjectivePanel />
 
-          <GameMasterMissionHubPanel />
+            <GameMasterMissionHubPanel />
 
-          <GameMasterCommunicationPanel />
+            <GameMasterCommunicationPanel />
 
-          <GameMasterRecordPanel />
-        </Stack>
+            <GameMasterRecordPanel />
+          </Stack>
+        )}
       </Window.Content>
     </Window>
   );
 };
-
 export const GameMasterMissionHubPanel = (props, context) => {
   const { data, act } = useBackend();
 
@@ -352,3 +365,50 @@ export const GameMasterRecordPanel = (props, context) => {
     </Section>
   );
 };
+
+// SS220 EDIT - START: modular player-commanded bots.
+const DimaBotPanel = (props, context) => {
+  const { data, act } = useBackend();
+  return (
+    <Section title="Боты Димы — USCM">
+      <Stack vertical>
+        {[
+          ['rifleman', 'Стрелок'],
+          ['medic', 'Медик'],
+          ['technician', 'Техник'],
+        ].map(([role, label]) => (
+          <Stack.Item key={role}>
+            <Button
+              selected={data.dima_bot_role === role}
+              onClick={() => act('select_dima_bot', { role })}
+            >
+              {label}
+            </Button>
+          </Stack.Item>
+        ))}
+        <Stack.Item>
+          <Button
+            icon="crosshairs"
+            selected={data.dima_bot_click_spawn}
+            onClick={() => act('place_dima_bot')}
+          >
+            Разместить на карте
+          </Button>
+        </Stack.Item>
+        <Stack.Item>
+          ЛКМ по свободной клетке — создать. ПКМ — отменить.
+        </Stack.Item>
+        <Stack.Item>
+          Игрок указывает на бота и нажимает Y. Нужен Leadership 1 и прямая
+          видимость командира.
+        </Stack.Item>
+        <Stack.Item>
+          Приказы: следовать, стоять, охранять 5 тайлов; лечение у медика,
+          оборона у техника.
+        </Stack.Item>
+        <Stack.Item>Активных ботов: {data.dima_bot_count}</Stack.Item>
+      </Stack>
+    </Section>
+  );
+};
+// SS220 EDIT - END
