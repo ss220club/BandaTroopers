@@ -45,3 +45,5 @@
 #include "art_adapters.dm"
 
 #include "regenerative_plate.dm"
+
+#include "sof_armor.dm"

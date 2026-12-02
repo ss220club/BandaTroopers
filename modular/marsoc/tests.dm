@@ -229,3 +229,48 @@
 			if(findtext("[job_type]", "/marsoc"))
 				TEST_FAIL("MARSOC roles leaked into an unrelated ship roster")
 #endif
+
+#ifdef UNIT_TESTS
+/datum/unit_test/marsoc_sof_armor
+#ifdef MARSOC_SOF_ARMOR_TESTS
+	focus = TRUE
+#endif
+
+/datum/unit_test/marsoc_sof_armor/Run()
+	var/mob/living/carbon/human/wearer = allocate(/mob/living/carbon/human)
+	var/obj/item/clothing/suit/storage/marine/sof/armor = allocate(/obj/item/clothing/suit/storage/marine/sof)
+	if(armor.storage_slots || armor.get_pockets() || armor.pockets.max_storage_space)
+		return Fail("SOF armor still exposes built-in storage")
+	var/obj/item/clothing/accessory/storage/webbing/m3/mag/webbing = allocate(/obj/item/clothing/accessory/storage/webbing/m3/mag)
+	if(!armor.can_attach_accessory(webbing))
+		return Fail("SOF rejects M3 magazine webbing")
+	armor.attach_accessory(wearer, webbing, TRUE)
+	if(armor.get_pockets() != webbing.hold)
+		return Fail("Armor opens hidden pockets instead of webbing")
+	var/obj/item/clothing/accessory/storage/webbing/m3/duplicate = allocate(/obj/item/clothing/accessory/storage/webbing/m3)
+	if(armor.can_attach_accessory(duplicate))
+		return Fail("SOF accepts a second inaccessible webbing")
+	var/image/visible_webbing = webbing.get_mob_overlay(wearer, WEAR_JACKET)
+	if(!visible_webbing || !(visible_webbing.icon_state in icon_states(visible_webbing.icon)))
+		return Fail("Attached webbing has no valid worn sprite")
+	var/obj/item/ammo_magazine/rifle/m41aMK1/magazine = allocate(/obj/item/ammo_magazine/rifle/m41aMK1)
+	wearer.put_in_active_hand(magazine)
+	if(!armor.get_pockets().handle_item_insertion(magazine, TRUE, wearer) || magazine.loc != webbing.hold)
+		return Fail("Real magazine cannot enter attached webbing")
+	armor.get_pockets().remove_from_storage(magazine, wearer)
+	if(magazine.loc != wearer)
+		return Fail("Real magazine cannot leave attached webbing")
+	var/obj/item/clothing/accessory/health/ceramic_plate/marine/plate = allocate(/obj/item/clothing/accessory/health/ceramic_plate/marine)
+	var/before = armor.armor_bullet
+	if(!armor.can_attach_accessory(plate))
+		return Fail("SOF rejects removable armor plate")
+	armor.attach_accessory(wearer, plate, TRUE)
+	if(armor.armor_bullet != before + plate.armor_bonus_bullet)
+		return Fail("Plate does not apply real protection bonus")
+	armor.remove_accessory(wearer, plate)
+	if(armor.armor_bullet != before || !armor.can_attach_accessory(plate))
+		return Fail("Plate cannot be replaced or leaves stale bonus")
+	armor.remove_accessory(wearer, webbing)
+	if(armor.get_pockets())
+		return Fail("Removing webbing reveals hidden storage")
+#endif
