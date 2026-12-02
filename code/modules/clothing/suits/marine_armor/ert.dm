@@ -1546,11 +1546,11 @@
 	armor_rad = CLOTHING_ARMOR_MEDIUMLOW
 	armor_internaldamage = CLOTHING_ARMOR_HIGHPLUS
 /obj/item/clothing/suit/storage/marine/faction/upp/army // SS220 EDIT: restore UPP armor variants used by imported Sorokyne maps.
-	name = "\\improper 6B80 personal body armor"
-	desc = "An older UPP personal armor system still used by units outside major combat zones."
+	name = "\improper 6B80 personal body armor"
+	desc = "An older UPP personal armor system that's since been replaced by the UPP Army Standard 6B90 body armor. It is still used by certain UPP Army units that the UPP doesn't expect to see much combat."
 	storage_slots = 3
-	icon_state = "upp_armor"
-	item_state = "upp_armor"
+	icon_state = "upp_armor_army_brown" // SS220 EDIT: original Sorokyne PR119 sprite.
+	item_state = "upp_armor_army_brown" // SS220 EDIT: original Sorokyne PR119 sprite.
 	armor_melee = CLOTHING_ARMOR_MEDIUMLOW
 	armor_bullet = CLOTHING_ARMOR_MEDIUM
 	armor_energy = CLOTHING_ARMOR_MEDIUMLOW
@@ -1564,13 +1564,13 @@
 
 /obj/item/clothing/suit/storage/marine/faction/upp/army/simple
 	name = "6B70 personal body armour"
-	icon_state = "upp_armor_light"
-	item_state = "upp_armor_light"
+	icon_state = "upp_generic_ballistic_armor" // SS220 EDIT: original Sorokyne PR119 sprite.
+	item_state = "upp_generic_ballistic_armor" // SS220 EDIT: original Sorokyne PR119 sprite.
 
 /obj/item/clothing/suit/storage/marine/faction/upp/army/alt
 	name = "6B75 personal body armour"
-	icon_state = "upp_armor_heavy"
-	item_state = "upp_armor"
+	icon_state = "upp_ballistic_armor" // SS220 EDIT: original Sorokyne PR119 sprite.
+	item_state = "upp_ballistic_armor" // SS220 EDIT: original Sorokyne PR119 sprite.
 
 /obj/item/clothing/suit/marine/faction/upp/sof
 	name = "\\improper CCC5-L tactical vest"

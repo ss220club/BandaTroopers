@@ -2691,10 +2691,10 @@
 	flags_gun_features = GUN_AUTO_EJECTOR|GUN_CAN_POINTBLANK|GUN_AMMO_COUNTER|GUN_TRIGGER_SAFETY
 	current_mag = null
 /obj/item/weapon/gun/rifle/ak4047 // SS220 EDIT: add the Sorokyne map's UPP service rifle and its item icon.
-	name = "\\improper AK-4047 pulse assault rifle"
+	name = "\improper AK-4047 pulse assault rifle"
 	desc = "A rugged UPP assault rifle chambered in 10x27mm."
 	icon = 'icons/obj/items/weapons/guns/guns_by_faction/upp.dmi'
-	icon_state = "type71"
+	icon_state = "ak4047" // SS220 EDIT: original PR119 AK art.
 	item_state = "ak4047"
 	fire_sound = 'sound/weapons/gun_type71.ogg'
 	reload_sound = 'sound/weapons/handling/m41_reload.ogg'

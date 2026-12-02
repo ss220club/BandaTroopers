@@ -1,0 +1,86 @@
+{
+  "source": "https://github.com/RU-CMSS13/cmss13-pve/pull/119",
+  "commit": "23ed791ab2c8c33218c1fcd49872b1b02c3e2a40",
+  "files": {
+    "icons/mob/humans/onmob/head_1.dmi": {
+      "upp_helmet_frogmen": "3b7362bd84d87f979bfb07596ee3d118f52b494765b6f2a5e3f41b53c5adfbc1",
+      "sof_helmet": "ea9782c077d44c96563f196eb4aa00a740843fa66dc008be9389e50ec842ac8c",
+      "sof_beret": "e942fff8adccc3ec1f6194def89b0341acc16762976c4724f7b248b47af0b340",
+      "upp_army_helmet": "b5bf59f376e8a383c6ed225672b9d127a0a57c79838bc68ffc4cf78672c534e9",
+      "upp_army_beret": "de69df9e9293dbb528e571444c29d330133c0796a247be6daa97f022c28919ce",
+      "sec_helmet": "cd846f4fadd87255777bab3ef4e3b6ce258c4943202047517d0caa826b22dab2"
+    },
+    "icons/mob/humans/onmob/suit_1.dmi": {
+      "upp_armor_heavy": "3b802f4d5fc785eb3f9ce29598c1734373f418900d998d0dd2a2dda9c1c500ea",
+      "sof_vest": "2e63d7b57a74b5e84b2caa73e6d8452129b146e7cda91f547e317380ce359266",
+      "sof_vest_plate": "1a321abfb76a29a83ad88c57d5315224617c9a9e423aafd64e96f9423dfc15a5",
+      "sof_vest_plate_heavy": "f25eb1839db427f1ebbee4212fbd30f930c058fc55ff745f839c21ae862ab856",
+      "sof_vest_alt": "1fa74008258efce37be9d87062fcfaf0df5d639371cf8eb77bc6e88432263a33",
+      "upp_armor_army_brown": "cf94b9fb7f290475944345d6d2ed91967e388d991cc492bc0255c6ecebcb4f90",
+      "upp_generic_ballistic_armor": "f6c005915234e0aa2c13981c713d53d922554154daac78f8dca49bf8cd6e65a0",
+      "upp_ballistic_armor": "5a00e02a13892d0ba3c5ad29425b6e5c9271e7fc3649694c3068ac19e4d5ec06"
+    },
+    "icons/obj/items/clothing/cm_hats.dmi": {
+      "upp_helmet_frogmen": "a84d000c2147244ef7d0366a2327704bd823cb6e5d723037de708854ba23ec8a",
+      "sof_helmet": "61c1a3bd61613e3bb7a368d0b4d33b70ffcb131c3129e8df7b1ad0a67675f38a",
+      "sof_beret": "e5471b8d9934abfaef8a50bb2d2317f51f55a76e323a6006ede942e63b7e550c",
+      "sec_helmet": "4e91d9c878637d8612d4953b6ce3119ce4771cda7ee8210b21b0b0ac53ddbf43"
+    },
+    "icons/obj/items/clothing/cm_suits.dmi": {
+      "wy_rc_labcoat": "124d2ea3c0cd18477f70ecba7c9d9578f938109f09f83b495463057f2b54fc69",
+      "wy_rc_labcoat_open": "b80e48c685e3d84a6a1db36618ab45dd9095a761def5b2c70972bb8ed71df7ba",
+      "sof_vest": "bf1caa7336192aee42ce86a587ab428ff27b6d0edcd195eb7aebb9adc5b7f5ba",
+      "sof_vest_plate": "94c56c68b5109c4f218974ec739a13c46518e973a968503ed6021652f3c2afa1",
+      "sof_vest_plate_heavy": "14767b35e502cc7358467c1de0e96b69a8c6c055dbd9cd7582ae5a6a22e1367c",
+      "sof_vest_alt": "8be97d9312d799fa1847424e19dd58a6ec1922803111edf173f925d60778bde7",
+      "upp_armor_army_brown": "30363bc2325228ba45ea63fdc39625bdebb2056c98764c03d906ba1c6072065b",
+      "upp_generic_ballistic_armor": "c0157e34b73690dab4f5ffbb83c27c6b7a54f3f9637d8919d866cfa53431345c",
+      "upp_ballistic_armor": "20ec64b8a618c290eceb5b172e3897f3258cca13d01c9241264bb16ff8140ada"
+    },
+    "icons/obj/items/clothing/suits.dmi": {
+      "webbing_black": "24f7f263202aa835e8cd08f7d60133f085b0d88c91b1e3be194cfe708b0e2fbe"
+    },
+    "icons/obj/items/weapons/guns/guns_by_faction/upp.dmi": {
+      "ak4047": "0fdff7bbb1f5be8a4ae4f8120517ace39153a16d35e3fd6f00205acb213fdbcf",
+      "ak4047_e": "bf602dc0c843a0a7cf33ffa39cd521cf1509b8fd7dc8a434d98fd7a242cfe1d7"
+    },
+    "icons/obj/items/weapons/guns/ammo_by_faction/upp.dmi": {
+      "ak4047": "be3fde98c6e158776d225e65ad3ad3ec6e804edfbf78281f24a6b49783548a72",
+      "ak4047_e": "bd1ef0573fe8a75c8b1e580ad6ea5958a6243a2af558b6162e0f9afd19ec4e36",
+      "+ak4047_band": "85f09361bd3931e6a751c6aefe1c684c22695e2d31792aa7672b98fdafd5043f",
+      "+ak4047_band_e": "604fb136bca6ca1827d674ce4a0f3e10ecd9f1da0fce6d84aa1ea4b3a62b7c6a",
+      "ak4047_w_overlay": "fba5f065e5a60878c8098f664a4d6bfa9403684bc443578ab41ba515c388427b",
+      "ak4047_overlay": "3a3c22a25a796bca648bfed2366197fde3b0b08b2aac20b13169c652736a74ad",
+      "ak4047_r_overlay": "5789e36482fe69c415cb8cc0b216c281cc1a5d3d939bd29157fb96949ca92919",
+      "ak4047_r_w_overlay": "320afe6b5efd29290fa37558e7563b396a62a3dcba5d3a599b448708cf0e9eea"
+    },
+    "icons/obj/items/weapons/guns/attachments/stock.dmi": {
+      "ak4047_folding": "c4204b1ce328efce9433d81361d63a4bc38df1fb15dbe7325ec6843b59e53b73",
+      "ak4047_folding_on": "4ffed32543d3d443daa6a69199a4a2911fc9507a7a1fa1656ac5f8aad84d8f4e",
+      "ak4047_folding_a": "92826deee47f789b4631787caffad333cba8366b5556e4aad2057a8a47dcf1df",
+      "ak4047_folding_a_on": "d88e950765e5ecc0723a41960cd0d6a6e8f7c06409d6c95f5f40abdbccf8cd6f"
+    },
+    "icons/mob/humans/onmob/items_lefthand_1.dmi": {
+      "ak4047": "dc40fa48d0d156e24dc2a4938d34ebe2f06358909003ccdbb551ab15adfe3a47",
+      "ak4047_w": "f8a0ed86c92bad0b8ffb3167853062d609a0604e5920c7ffa003951e91db9c40",
+      "ak4047_e": "4046edf8142dea45bf50753dae9abe5417e8dd2b728c7eb3fe9a1cc2bec0673b",
+      "ak4047_e_w": "b7058bc36486437ac3fccea4efa5e3c853037262f1b6ba080f519146b21af916"
+    },
+    "icons/mob/humans/onmob/items_righthand_1.dmi": {
+      "ak4047": "711c624d92d172a0ed81d2458116a0df0c9fd775ddf2abc8d0623645f4300af0",
+      "ak4047_w": "7c0464e4dfd6f38d9b83d17b7bd503f783ed9905ecd8a041dd3eef7b8b8cd4b3",
+      "ak4047_e": "856d32dfa45084bddc91fdff86f1c8171182a49b280d41505278bfa6ca352630",
+      "ak4047_e_w": "495bc20097cf3160e9693874701f85f10bebfe4dd81f45fb33354401a54dbae2"
+    },
+    "icons/mob/humans/onmob/back.dmi": {
+      "ak4047": "0f2d63812d22c90c120647694607ec8dcd676078f742f3a89b78be688cdc8cdd"
+    },
+    "icons/mob/humans/onmob/suit_slot.dmi": {
+      "ak4047": "793fce09f80605ba30376694186f7475e2d9e81539191435b1e3f2b256325aa3",
+      "ak4047_e": "0e8551417f108f6b9cd218c1b0494fdae37b86d68c1261fe5a2150f2847c8de6"
+    },
+    "icons/obj/items/weapons/guns/lineart.dmi": {
+      "ak4047": "40e35b6ebb5e7beec33de18ceebc66eb63010d3427df10f811e12491fbf0824d"
+    }
+  }
+}

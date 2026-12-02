@@ -46,3 +46,5 @@
 #include "marsoc/_marsoc.dme"
 
 #include "pmc_minigun/_pmc_minigun.dme"
+
+#include "sorokyne_assets/_sorokyne_assets.dme"
