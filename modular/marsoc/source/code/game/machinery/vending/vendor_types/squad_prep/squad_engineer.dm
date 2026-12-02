@@ -1,4 +1,10 @@
 GLOBAL_LIST_INIT(cm_vending_gear_engi_marsoc, list(
+		list("HELMET (CHOOSE 1)", 0, null, null, null),
+		list("M09 Custom Helmet", 0, /obj/item/clothing/head/helmet/marine/sof, MARINE_CAN_BUY_HELMET, VENDOR_ITEM_REGULAR),
+
+		list("BACKPACK (CHOOSE 1)", 0, null, null, null),
+		list("MARSOC Backpack", 0, /obj/item/storage/backpack/marine/marsoc, MARINE_CAN_BUY_BACKPACK, VENDOR_ITEM_REGULAR),
+
 		list("ENGINEER SET (MANDATORY)", 0, null, null, null),
 		list("Essential Engineer Set", 0, /obj/effect/essentials_set/marsoc, MARINE_CAN_BUY_ESSENTIALS, VENDOR_ITEM_MANDATORY),
 

@@ -3,6 +3,9 @@
 
 /obj/item/storage/box/m56_system/marsoc/Initialize()
 	. = ..()
+	for(var/obj/item/clothing/suit/storage/marine/smartgunner/armor in contents)
+		qdel(armor)
+	new /obj/item/clothing/suit/storage/marine/smartgunner/black(src)
 	new /obj/item/clothing/accessory/storage/webbing/m56(src)
 	new /obj/item/clothing/accessory/storage/webbing/m56/grenade(src)
 	new /obj/item/storage/large_holster/machete/smartgunner/full(src)
@@ -39,7 +42,7 @@
 
 /obj/item/storage/box/m56_system_suppressed/Initialize()
 	. = ..()
-	new /obj/item/clothing/suit/marine/smartgunner(src)
+	new /obj/item/clothing/suit/storage/marine/smartgunner/black(src)
 	new /obj/item/weapon/gun/smartgun/silenced(src)
 	new /obj/item/clothing/accessory/storage/webbing/m56(src)
 	new /obj/item/clothing/accessory/storage/webbing/m56/grenade(src)

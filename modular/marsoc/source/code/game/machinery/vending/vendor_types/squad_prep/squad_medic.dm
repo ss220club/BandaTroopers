@@ -4,6 +4,9 @@
 	vendor_role = list(JOB_SQUAD_SARC_MARSOC)
 
 GLOBAL_LIST_INIT(cm_vending_clothing_marsoc_medic, list(
+		list("HELMET (CHOOSE 1)", 0, null, null, null),
+		list("M09 Custom Helmet", 0, /obj/item/clothing/head/helmet/marine/sof, MARINE_CAN_BUY_HELMET, VENDOR_ITEM_REGULAR),
+
 		list("ARMOR PAINT (CHOOSE 1)", 0, null, null, null),
 		list("Red Cross Paint", 0, /obj/item/clothing/accessory/paint/medic, MARINE_CAN_BUY_PAINT, VENDOR_ITEM_RECOMMENDED),
 		list("Cross Paint", 0, /obj/item/clothing/accessory/paint/cross, MARINE_CAN_BUY_PAINT, VENDOR_ITEM_RECOMMENDED),
@@ -13,6 +16,7 @@ GLOBAL_LIST_INIT(cm_vending_clothing_marsoc_medic, list(
 		list("Mark 4 Battle Medic sight (NVG)", 0, /obj/item/clothing/glasses/night/medhud/no_wallhacks, MARINE_CAN_BUY_GLASSES, VENDOR_ITEM_REGULAR),
 
 		list("BACKPACK (CHOOSE 1)", 0, null, null, null),
+		list("MARSOC Backpack", 0, /obj/item/storage/backpack/marine/marsoc, MARINE_CAN_BUY_BACKPACK, VENDOR_ITEM_REGULAR),
 		list("Logistics IMP Backpack", 0, /obj/item/storage/backpack/marine/satchel/big, MARINE_CAN_BUY_BACKPACK, VENDOR_ITEM_RECOMMENDED),
 		list("Medical Backpack", 0, /obj/item/storage/backpack/marine/medic, MARINE_CAN_BUY_BACKPACK, VENDOR_ITEM_REGULAR),
 		list("Medical Satchel", 0, /obj/item/storage/backpack/marine/satchel/medic, MARINE_CAN_BUY_BACKPACK, VENDOR_ITEM_REGULAR),

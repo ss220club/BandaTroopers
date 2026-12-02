@@ -66,8 +66,7 @@
 		list("Shoulder Holster", round(max(1,(scale * 0.5))), /obj/item/clothing/accessory/storage/holster, VENDOR_ITEM_REGULAR),
 
 		list("ARMOR", -1, null, null),
-		list("M11 Pattern Marine Helmet", floor(scale * 15), /obj/item/clothing/head/helmet/marine/leader, VENDOR_ITEM_REGULAR),
-		list("M10 Pattern Marine Helmet", floor(scale * 15), /obj/item/clothing/head/helmet/marine, VENDOR_ITEM_REGULAR),
+		list("M09 Custom Helmet", floor(scale * 15), /obj/item/clothing/head/helmet/marine/sof, VENDOR_ITEM_REGULAR),
 		list("B12 Pattern Chestpiece", round(scale * 10), /obj/item/clothing/suit/marine/leader, VENDOR_ITEM_REGULAR),
 		list("M3 Pattern Chestpiece", round(scale * 10), /obj/item/clothing/suit/marine, VENDOR_ITEM_REGULAR),
 		list("M3 Pattern Ridged Chestpiece", round(scale * 10), /obj/item/clothing/suit/marine/lines, VENDOR_ITEM_REGULAR),
@@ -80,6 +79,7 @@
 		list("M3 Pattern Gorget", round(scale * 15), /obj/item/clothing/accessory/pads/neckguard, VENDOR_ITEM_REGULAR),
 
 		list("BACKPACK", -1, null, null, null),
+		list("MARSOC Backpack", floor(scale * 15), /obj/item/storage/backpack/marine/marsoc, VENDOR_ITEM_REGULAR),
 		list("Logistics IMP Backpack", floor(scale * 15), /obj/item/storage/backpack/marine/satchel/big, VENDOR_ITEM_REGULAR),
 		list("Lightweight IMP Backpack", floor(scale * 15), /obj/item/storage/backpack/marine, VENDOR_ITEM_REGULAR),
 		list("Technician Backpack", floor(scale * 15), /obj/item/storage/backpack/marine/tech, VENDOR_ITEM_REGULAR),
