@@ -18,6 +18,7 @@
 		selected.close_panel()
 	selected = null
 	pending_transfer = null
+	pending_logistics = null
 	player = null
 	return ..()
 
@@ -31,6 +32,8 @@
 		if(world.time <= transfer_expires && ishuman(target) && target:client && !QDELETED(transferring) && transferring.transfer_to(player, target))
 			return
 		to_chat(player, SPAN_WARNING("Передача отменена: нужен видимый игрок с Leadership 1; приказ должен отдавать текущий командир."))
+		return
+	if(logistics_point(target))
 		return
 	var/datum/dima_bot/controller
 	if(ishuman(target))
@@ -58,65 +61,56 @@
 	keyDown("Y")
 	keyUp("Y")
 
+/datum/dima_bot/proc/order_menu_entries()
+	var/list/commands = list(list("id" = "follow", "label" = "Пошли за мной"), list("id" = "hold", "label" = "Стой тут"), list("id" = "guard", "label" = "Охраняй территорию"), list("id" = "share_ammo", "label" = "Поделись боеприпасами"), list("id" = "resupply", "label" = "Пополни припасы"), list("id" = "haul", "label" = "Перенеси ящик"), list("id" = "status", "label" = "Как ты?"))
+	commands += list(list("id" = "carry_wounded", "label" = "Возьми раненого"))
+	if(carried_wounded && bot.pulling == carried_wounded && bot.grab_level == GRAB_CARRY)
+		commands += list(list("id" = "drop_wounded", "label" = "Положи раненого"))
+	if(role == "medic")
+		commands += list(list("id" = "heal", "label" = "Подлатай меня"))
+	if(role == "technician")
+		commands += list(list("id" = "build", "label" = "Построй баррикады"), list("id" = "repair", "label" = "Почини баррикады"), list("id" = "reinforce", "label" = "Укрепи позицию и поставь турель"))
+	if(haul_target && bot.pulling == haul_target)
+		commands += list(list("id" = "drop_cargo", "label" = "Поставить ящик"))
+	commands += list(list("id" = "transfer", "label" = "Отправить в подчинение"))
+	return commands
+
 /datum/dima_bot/proc/open_panel(mob/living/carbon/human/player)
 	if(player != commander || !can_take_command(player) || !player.client)
 		to_chat(player, SPAN_WARNING("Бот должен видеть командира с Leadership 1."))
 		return
-	close_panel()
 	panel_user = player
-	var/list/commands = list("follow" = "Пошли за мной", "hold" = "Стой тут", "guard" = "Охраняй эту территорию", "share_ammo" = "Поделись боеприпасами")
-	if(role == "medic")
-		commands["heal"] = "Подлатай меня"
-	if(role == "technician")
-		commands["build"] = "Построй кады"
-		commands["repair"] = "Почини баррикады"
-	commands["transfer"] = "Отправить в подчинение"
-	commands["close"] = "Закрыть"
-	var/row = 3
-	for(var/command in commands)
-		var/atom/movable/screen/dima_bot_order/button = new
-		button.controller = src
-		button.command = command
-		button.name = commands[command]
-		button.screen_loc = "CENTER-3,CENTER[row >= 0 ? "+" : ""][row]"
-		button.maptext = "<div style='text-align:center;padding-top:7px;font-size:13px;font-weight:bold;color:white'>[commands[command]]</div>"
-		panel_buttons += button
-		player.client.screen += button
-		row--
+	tgui_interact(player)
 
 /datum/dima_bot/proc/close_panel()
-	for(var/atom/movable/screen/dima_bot_order/button in panel_buttons)
-		if(panel_user?.client)
-			panel_user.client.screen -= button
-		qdel(button)
-	panel_buttons.Cut()
+	SStgui.close_uis(src)
 	panel_user = null
 
-/atom/movable/screen/dima_bot_order
-	layer = ABOVE_HUD_LAYER
-	plane = ABOVE_HUD_PLANE
-	alpha = 195
-	mouse_opacity = 2
-	maptext_width = 224
-	maptext_height = 32
-	var/datum/dima_bot/controller
-	var/command
+/datum/dima_bot/ui_state(mob/user)
+	return GLOB.always_state
 
-/atom/movable/screen/dima_bot_order/Initialize(mapload)
+/datum/dima_bot/ui_status(mob/user, datum/ui_state/state)
+	return user == commander && ishuman(user) && can_take_command(user) ? UI_INTERACTIVE : UI_CLOSE
+
+/datum/dima_bot/tgui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "DimaBotOrders", "Приказы боту")
+		ui.open()
+
+/datum/dima_bot/ui_data(mob/user)
+	return list("bot_name" = bot?.real_name, "commands" = order_menu_entries())
+
+/datum/dima_bot/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
-	var/icon/background = icon('icons/effects/alphacolors.dmi', "green")
-	background.Scale(224, 32)
-	background.Blend("#183020", ICON_MULTIPLY)
-	icon = background
-
-/atom/movable/screen/dima_bot_order/Click(location, control, params)
-	if(!controller || QDELETED(controller) || usr != controller.panel_user)
+	if(.)
 		return
-	if(command == "close")
-		controller.close_panel()
-	else
-		controller.issue_order(usr, command)
-
-/atom/movable/screen/dima_bot_order/Destroy()
-	controller = null
-	return ..()
+	var/mob/living/carbon/human/player = ui.user
+	if(player != commander)
+		return FALSE
+	if(action == "close")
+		close_panel()
+		return TRUE
+	if(action == "order")
+		return issue_order(player, params["order"])
+	return FALSE

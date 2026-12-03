@@ -235,7 +235,7 @@
 		finish_work("Помощь оказана.")
 		return
 	if(!bot.Adjacent(commander))
-		brain.move_to_next_turf(get_turf(commander))
+		move_for_order(get_turf(commander))
 		return
 	working = TRUE
 	var/generation = order_generation

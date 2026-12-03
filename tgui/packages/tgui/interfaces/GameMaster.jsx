@@ -406,6 +406,20 @@ const DimaBotPanel = (props, context) => {
           Приказы: следовать, стоять, охранять 5 тайлов; лечение у медика,
           оборона у техника.
         </Stack.Item>
+        <Stack.Item>
+          <Section title="Готовые пресеты">
+            <Button onClick={() => act('dima_choose_preset')}>Выбрать пресет</Button>
+            <Button onClick={() => act('dima_default_equipment')}>По роли</Button>
+          </Section>
+        </Stack.Item>
+        <Stack.Item>
+          <Section title="Собственные комплекты — между раундами">
+            <Button onClick={() => act('dima_save_custom')}>Сохранить с бота</Button>
+            <Button onClick={() => act('dima_choose_custom')}>Выбрать</Button>
+            <Button color="bad" onClick={() => act('dima_delete_custom')}>Удалить</Button>
+          </Section>
+        </Stack.Item>
+        <Stack.Item>Комплект: {data.dima_equipment_name || 'По роли'}</Stack.Item>
         <Stack.Item>Активных ботов: {data.dima_bot_count}</Stack.Item>
       </Stack>
     </Section>

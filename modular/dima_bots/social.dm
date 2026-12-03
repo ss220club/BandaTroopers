@@ -3,6 +3,8 @@
 	var/list/gunfire_watchers = list()
 	var/next_social_tick = 0
 	var/next_idle_line = 0
+	var/next_extra_idle_line = 0
+	var/list/remaining_extra_idle = list()
 	var/next_smoke = 0
 	var/next_gunfire_watch = 0
 	var/next_gunfire_line = 0
@@ -19,6 +21,9 @@
 	var/list/idle_bank = GLOB.dima_voice_lines["idle"]
 	remaining_idle_lines = idle_bank.Copy()
 	next_idle_line = world.time + 10 MINUTES
+	next_extra_idle_line = world.time + 20 MINUTES
+	var/list/extra = GLOB.dima_voice_lines["idle_extra"]
+	remaining_extra_idle = extra.Copy()
 	next_smoke = world.time + rand(30 MINUTES, 40 MINUTES)
 	randomize_identity()
 	configure_voice()
@@ -104,8 +109,8 @@
 	if(working || !brain.primary_weapon || world.time < next_ammo_pickup)
 		return FALSE
 	next_ammo_pickup = world.time + 5 SECONDS
-	for(var/obj/item/ammo_magazine/magazine in view(1, bot))
-		if(!isturf(magazine.loc) || !bot.Adjacent(magazine) || magazine.current_rounds <= 0 || !magazine.gun_type || !istype(brain.primary_weapon, magazine.gun_type) || magazine.GetComponent(/datum/component/dima_donated_ammo))
+	for(var/obj/item/magazine in view(1, bot))
+		if(!isturf(magazine.loc) || !bot.Adjacent(magazine) || !compatible_supply(magazine) || magazine.GetComponent(/datum/component/dima_donated_ammo))
 			continue
 		for(var/obj/item/storage/storage in owned_items())
 			if(!storage.can_be_inserted(magazine, bot, TRUE))
@@ -114,12 +119,32 @@
 				brain.appraise_inventory()
 				say_bank("ammo_pickup")
 				return TRUE
+	if(grenade_stock() < 4)
+		var/checked = 0
+		for(var/obj/source in view(1, bot))
+			if(++checked > 128)
+				break
+			if(!valid_supply_source(source) || !bot.Adjacent(source))
+				continue
+			for(var/obj/item/explosive/grenade/grenade in supply_contents(source))
+				if(!compatible_grenade(grenade))
+					continue
+				for(var/obj/item/storage/storage in owned_items())
+					if(storage.can_be_inserted(grenade, bot, TRUE))
+						if(istype(grenade.loc, /obj/item/storage))
+							var/obj/item/storage/previous = grenade.loc
+							previous.remove_from_storage(grenade, get_turf(bot))
+						if(storage.handle_item_insertion(grenade, TRUE, bot))
+							brain.appraise_inventory()
+							source.update_icon()
+							return TRUE
 	return FALSE
 
 /datum/dima_bot/proc/social_tick()
 	if(!bot || QDELETED(bot) || bot.client || bot.stat != CONSCIOUS || world.time < next_social_tick)
 		return
 	next_social_tick = world.time + 2 SECONDS
+	remember_visible_hostile()
 	watch_gunfire()
 	announce_contact()
 	if(repair_in_progress && order == "follow" && commander && get_dist(bot, commander) > 3)
@@ -128,11 +153,16 @@
 		if(self_care_kind || repair_in_progress)
 			bot.resisting = TRUE
 		return
-	if(working || casualty || rescue_stage)
+	if(working || casualty || carried_wounded || rescue_stage || (order in list("resupply", "haul", "reinforce")))
 		return
 	if(world.time >= next_idle_line && length(remaining_idle_lines))
 		next_idle_line = world.time + 10 MINUTES
 		bot.say(take_idle_line())
+	if(world.time >= next_extra_idle_line && length(remaining_extra_idle))
+		next_extra_idle_line = world.time + 20 MINUTES
+		var/extra = pick(remaining_extra_idle)
+		remaining_extra_idle -= extra
+		bot.say(extra)
 	if(pickup_compatible_ammo())
 		return
 	if(bot.nutrition + bot.reagents.get_reagent_amount("nutriment") * 25 < NUTRITION_LOW)

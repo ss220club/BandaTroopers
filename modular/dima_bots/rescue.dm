@@ -19,7 +19,8 @@
 
 /datum/dima_bot/proc/pain_line()
 	if(bot && !QDELETED(bot) && bot.stat == CONSCIOUS)
-		bot.say(pick("Сука!", "Агх!", "Меня задело!", "Сученышь!", "Ааа!"))
+		var/list/pain_lines = list("Сука!", "Агх!", "Меня задело!", "Сученышь!", "Ааа!") + GLOB.dima_voice_lines["pain_extra"]
+		bot.say(pick(pain_lines))
 
 /datum/dima_bot/proc/is_ally(mob/living/carbon/human/human)
 	return human && (human.faction == FACTION_MARINE || (human.faction in brain.friendly_factions))
@@ -29,6 +30,10 @@
 		return FALSE
 	if(order == "hold")
 		return get_turf(bot) == get_turf(destination)
+	if(order == "reinforce")
+		return defense_origin && defense_origin.z == destination.z && get_dist(destination, defense_origin) <= 5
+	if(order == "resupply")
+		return resupply_center && resupply_center.z == destination.z && get_dist(destination, resupply_center) <= 5
 	if(order == "repair")
 		return repair_center && repair_center.z == destination.z && get_dist(destination, repair_center) <= 10
 	return order != "guard" || (guard_center && guard_center.z == destination.z && get_dist(destination, guard_center) <= 5)
@@ -62,7 +67,7 @@
 
 /// Slow, bounded local perception. Healthy soldiers do not scan the entire world.
 /datum/dima_bot/proc/update_rescue()
-	if(world.time < next_rescue_scan || working)
+	if(world.time < next_rescue_scan || working || carried_wounded || (order in list("haul", "resupply", "reinforce", "carry_wounded")))
 		return
 	next_rescue_scan = world.time + 2 SECONDS
 	if(casualty && (QDELETED(casualty) || casualty.stat == DEAD || !needs_treatment(casualty) || casualty.z != bot.z || world.time > rescue_deadline))
@@ -122,7 +127,7 @@
 		if(bot.Adjacent(nearby_medic))
 			medical_call(list("Санитар я ранен!", "Врач помоги.", "Мне требуется медицинская помощь.", "Меня бы подлатать."))
 		else
-			brain.move_to_next_turf(get_turf(nearby_medic))
+			move_for_order(get_turf(nearby_medic))
 		return
 	if(!casualty || QDELETED(casualty) || casualty.stat == DEAD)
 		clear_rescue()
@@ -133,11 +138,11 @@
 			bot.stop_pulling()
 		medical_call(list("Медик сюда!", "У нас раненный.", "У меня трех сотник,нужен медик!", "Прикрываю лечи."))
 		if(!bot.Adjacent(casualty) && order != "hold")
-			brain.move_to_next_turf(get_turf(casualty))
+			move_for_order(get_turf(casualty))
 		return
 	if(!bot.Adjacent(casualty))
 		if(order != "hold" && within_orders(casualty))
-			brain.move_to_next_turf(get_turf(casualty))
+			move_for_order(get_turf(casualty))
 		return
 	if(role != "medic" && rescue_stage != "treat")
 		medical_call(list("У меня ранненый!", "Мне нужен санитар!", "Врача ко мне!"), TRUE)
@@ -145,9 +150,11 @@
 			evacuation_goal = pick_evacuation_goal()
 		if(order != "hold" && evacuation_goal && get_dist(casualty, casualty_origin) < 5)
 			if(bot.pulling != casualty && !casualty.pulledby)
+				pause_hand_actions()
+				brain.clear_main_hand()
 				bot.start_pulling(casualty)
 			if(bot.pulling == casualty)
-				brain.move_to_next_turf(evacuation_goal)
+				move_for_order(evacuation_goal)
 				return
 		if(bot.pulling == casualty)
 			bot.stop_pulling()
@@ -187,7 +194,9 @@
 	action_flags = ACTION_USING_LEGS|ACTION_USING_HANDS
 
 /datum/ai_action/dima_medical_lock/get_weight(datum/human_ai_brain/brain)
-	return brain.dima_controller?.working ? 100 : 0
+	var/datum/dima_bot/controller = brain.dima_controller
+	return controller?.working ? 100 : 0
 
 /datum/ai_action/dima_medical_lock/trigger_action()
-	return brain?.dima_controller?.working ? ONGOING_ACTION_UNFINISHED : ONGOING_ACTION_COMPLETED
+	var/datum/dima_bot/controller = brain?.dima_controller
+	return controller?.working ? ONGOING_ACTION_UNFINISHED : ONGOING_ACTION_COMPLETED

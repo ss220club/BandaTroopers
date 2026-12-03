@@ -11,21 +11,23 @@
 	SIGNAL_HANDLER
 	if(shooter != bot || bot.client)
 		return
-	if(working || (casualty && bot.pulling == casualty) || !safe_firing_line(get_turf(bot), target))
+	if(carried_wounded && bot.grab_level == GRAB_CARRY && !istype(source, /obj/item/weapon/gun/pistol) && !istype(source, /obj/item/weapon/gun/revolver))
+		return COMPONENT_HARD_CANCEL_GUN_BEFORE_FIRE
+	if(working || (haul_target && bot.pulling == haul_target) || (casualty && bot.pulling == casualty) || !safe_firing_line(get_turf(bot), target, TRUE))
 		return COMPONENT_HARD_CANCEL_GUN_BEFORE_FIRE
 
-/datum/dima_bot/proc/safe_firing_line(turf/origin, atom/target)
+/datum/dima_bot/proc/safe_firing_line(turf/origin, atom/target, projectile_path = FALSE)
 	var/turf/destination = get_turf(target)
-	if(!origin || !destination || origin.z != destination.z || get_dist(origin, destination) > brain.view_distance + 1)
+	if(!origin || !destination || origin.z != destination.z || get_dist(origin, destination) > (projectile_path ? 31 : brain.view_distance + 1))
 		return FALSE
 	var/list/line = get_line(origin, destination, include_start_atom = FALSE)
-	if(length(line) > 12)
+	if(length(line) > (projectile_path ? 32 : 12))
 		return FALSE
 	var/index = 0
 	for(var/turf/tile in line)
 		index++
 		if(tile.density || tile.opacity)
-			return FALSE
+			return projectile_path
 		var/list/check_tiles = list(tile)
 		if(index > 2)
 			for(var/turf/nearby in range(1, tile))
@@ -53,5 +55,5 @@
 			if(order == "guard" && (!guard_center || get_dist(candidate, guard_center) > 5))
 				continue
 			if(safe_firing_line(candidate, target))
-				return brain.move_to_next_turf(candidate)
+				return move_for_order(candidate)
 	return FALSE

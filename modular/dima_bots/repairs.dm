@@ -30,7 +30,7 @@
 				return list("tool" = nailgun, "material" = material)
 
 /datum/dima_bot/proc/repair_available()
-	if(role != "technician" || working || brain.in_combat || brain.current_target || casualty || rescue_stage || (order in list("build", "heal")))
+	if(carried_wounded || role != "technician" || working || brain.in_combat || brain.current_target || casualty || rescue_stage || (order in list("build", "heal", "reinforce", "resupply", "haul")))
 		return FALSE
 	if(order != "repair" && order == "follow" && commander && get_dist(bot, commander) > 3)
 		return FALSE
@@ -67,7 +67,7 @@
 	var/obj/structure/barricade/cade = repair_target
 	if(!bot.Adjacent(cade))
 		if(order != "hold")
-			brain.move_to_next_turf(get_turf(cade))
+			move_for_order(get_turf(cade))
 		return
 	var/list/supplies = repair_supplies(cade, owned_items())
 	if(!supplies)

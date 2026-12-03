@@ -11,6 +11,7 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 
 /datum/dima_bot_registry/New()
 	. = ..()
+	load_equipment_templates()
 	RegisterSignal(SSdcs, COMSIG_GLOB_MOB_LOGGED_IN, PROC_REF(bind_player))
 	for(var/client/player in GLOB.clients)
 		bind_player(null, player.mob)
@@ -82,7 +83,6 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 	var/list/build_plan = list()
 	var/build_index = 1
 	var/build_failures = 0
-	var/list/panel_buttons = list()
 	var/mob/panel_user
 	var/list/guarded_guns = list()
 	var/next_notice = 0
@@ -97,7 +97,7 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 	brain.hold_position = FALSE
 	brain.grenading_allowed = FALSE
 	brain.action_whitelist = null
-	brain.action_blacklist = GLOB.AI_actions.Copy() - list(/datum/ai_action/fire_at_target, /datum/ai_action/select_primary, /datum/ai_action/reload, /datum/ai_action/resist_burning, /datum/ai_action/dima_orders, /datum/ai_action/dima_awareness, /datum/ai_action/dima_rescue, /datum/ai_action/dima_medical_lock, /datum/ai_action/dima_repairs)
+	brain.action_blacklist = GLOB.AI_actions.Copy() - list(/datum/ai_action/fire_at_target, /datum/ai_action/dima_launcher, /datum/ai_action/select_primary, /datum/ai_action/reload, /datum/ai_action/resist_burning, /datum/ai_action/dima_orders, /datum/ai_action/dima_awareness, /datum/ai_action/dima_rescue, /datum/ai_action/dima_medical_lock, /datum/ai_action/dima_repairs, /datum/ai_action/dima_tactics, /datum/ai_action/dima_cargo_hands, /datum/ai_action/dima_escape_fire)
 	RegisterSignal(bot, COMSIG_PARENT_QDELETING, PROC_REF(on_bot_deleted))
 	RegisterSignal(bot, COMSIG_MOB_DEATH, PROC_REF(on_bot_death))
 	RegisterSignal(bot, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(check_move))
@@ -137,6 +137,9 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 	clear_commander()
 
 /datum/dima_bot/proc/clear_commander()
+	clear_wounded_carry()
+	clear_logistics()
+	clear_position_defense()
 	if(commander)
 		UnregisterSignal(commander, list(COMSIG_PARENT_QDELETING, COMSIG_MOB_DEATH, COMSIG_MOB_LOGOUT))
 		var/datum/component/dima_bot_controls/controls = commander.GetComponent(/datum/component/dima_bot_controls)
@@ -166,11 +169,14 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 		return FALSE
 	close_panel()
 	clear_rescue()
+	clear_logistics()
+	clear_position_defense()
 	repair_target = null
 	repair_center = null
 	bot.resisting = TRUE
 	clear_commander()
 	commander = player
+	reset_tactics()
 	RegisterSignal(player, COMSIG_PARENT_QDELETING, PROC_REF(on_commander_lost))
 	RegisterSignal(player, COMSIG_MOB_DEATH, PROC_REF(on_commander_lost))
 	RegisterSignal(player, COMSIG_MOB_LOGOUT, PROC_REF(on_commander_lost))
@@ -188,7 +194,7 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 	select_initial_weapon()
 	brain.hold_position = TRUE
 	brain.action_whitelist = null
-	brain.action_blacklist = GLOB.AI_actions.Copy() - list(/datum/ai_action/fire_at_target, /datum/ai_action/select_primary, /datum/ai_action/reload, /datum/ai_action/resist_burning, /datum/ai_action/dima_orders, /datum/ai_action/dima_support, /datum/ai_action/dima_rescue, /datum/ai_action/dima_medical_lock, /datum/ai_action/dima_awareness, /datum/ai_action/dima_repairs)
+	brain.action_blacklist = GLOB.AI_actions.Copy() - list(/datum/ai_action/fire_at_target, /datum/ai_action/dima_launcher, /datum/ai_action/select_primary, /datum/ai_action/reload, /datum/ai_action/resist_burning, /datum/ai_action/dima_orders, /datum/ai_action/dima_support, /datum/ai_action/dima_rescue, /datum/ai_action/dima_medical_lock, /datum/ai_action/dima_awareness, /datum/ai_action/dima_repairs, /datum/ai_action/dima_tactics, /datum/ai_action/dima_cargo_hands, /datum/ai_action/dima_escape_fire)
 	bot.face_atom(player)
 	if(announce)
 		bot.say(pick("Перехожу под ваше командование.", "Что от меня требуется.", "А?", "Слушаю сэр."))
@@ -205,8 +211,14 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 	if(player != commander || !can_take_command(player))
 		to_chat(player, SPAN_WARNING("Бот должен видеть вас; для приказов нужен Leadership 1."))
 		return FALSE
-	if(!(new_order in list("follow", "hold", "guard", "heal", "build", "share_ammo", "repair", "transfer")) || (new_order == "heal" && role != "medic") || ((new_order in list("build", "repair")) && role != "technician"))
+	if(!(new_order in list("follow", "hold", "guard", "heal", "build", "share_ammo", "repair", "transfer", "reinforce", "resupply", "haul", "status", "drop_cargo", "carry_wounded", "drop_wounded")) || (new_order == "heal" && role != "medic") || ((new_order in list("build", "repair", "reinforce")) && role != "technician"))
 		return FALSE
+	if(new_order == "drop_wounded")
+		return drop_wounded()
+	if(new_order == "status")
+		return report_status()
+	if(new_order == "drop_cargo")
+		return drop_cargo()
 	if(new_order == "transfer")
 		return request_transfer(player)
 	var/datum/component/dima_bot_controls/controls = player.GetComponent(/datum/component/dima_bot_controls)
@@ -215,12 +227,18 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 	if(new_order == "share_ammo")
 		close_panel()
 		return share_ammo()
+	if(carried_wounded && !(new_order in list("follow", "hold", "carry_wounded")))
+		clear_wounded_carry()
 	clear_rescue()
+	clear_logistics()
+	clear_position_defense()
 	repair_target = null
 	repair_center = null
 	bot.resisting = TRUE
 	order_generation++
 	order = new_order
+	reset_tactics()
+	reset_order_navigation()
 	brain.hold_position = order == "hold"
 	brain.clear_navigation_path()
 	patrol_goal = null
@@ -228,7 +246,18 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 	build_plan.Cut()
 	build_index = 1
 	build_failures = 0
-	if(order == "follow")
+	if(order == "resupply")
+		resupply_center = get_turf(bot)
+		say_bank("resupply")
+		arm_logistics_point("resupply")
+	else if(order == "haul")
+		arm_logistics_point("haul")
+	else if(order == "carry_wounded")
+		arm_logistics_point("carry_wounded")
+	else if(order == "reinforce")
+		begin_position_defense()
+		bot.say("Укрепляю позицию и готовлю турель.")
+	else if(order == "follow")
 		say_bank("follow")
 	else if(order == "repair")
 		repair_center = get_turf(bot)
@@ -250,9 +279,13 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 	SIGNAL_HANDLER
 	if(bot.client)
 		return
+	if(fire_at(get_turf(new_location)))
+		return COMPONENT_CANCEL_MOVE
+	if(fire_at(get_turf(bot)) || (bot.pulledby && bot.pulledby.grab_level == GRAB_CARRY))
+		return
 	if(order == "hold")
 		return COMPONENT_CANCEL_MOVE
-	var/turf/limit_center = order == "guard" ? guard_center : order == "repair" ? repair_center : null
+	var/turf/limit_center = order == "guard" ? guard_center : order == "repair" ? repair_center : order == "resupply" ? resupply_center : order == "reinforce" ? defense_origin : null
 	var/radius = order == "repair" ? 10 : 5
 	if(limit_center)
 		var/turf/next = get_turf(new_location)
@@ -285,6 +318,8 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 	return result
 
 /datum/dima_bot/proc/finish_work(message)
+	clear_logistics()
+	clear_position_defense()
 	if(message && bot && world.time >= next_notice)
 		bot.say(message)
 		next_notice = world.time + 3 SECONDS
@@ -305,11 +340,17 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 		return 0
 	if(brain.current_target && !controller.safe_firing_line(get_turf(brain.tied_human), brain.current_target))
 		return 5
-	return (controller.order in list("follow", "guard")) ? 3 : 0
+	return (controller.order in list("follow", "guard", "haul", "carry_wounded")) ? 3 : 0
 
 /datum/ai_action/dima_orders/trigger_action()
 	var/datum/dima_bot/controller = brain?.dima_controller
 	if(!controller || !controller.commander || controller.order == "hold")
+		return ONGOING_ACTION_COMPLETED
+	if(controller.order == "carry_wounded")
+		controller.wounded_carry_step()
+		return ONGOING_ACTION_COMPLETED
+	if(controller.order == "haul")
+		controller.haul_step()
 		return ONGOING_ACTION_COMPLETED
 	if(brain.current_target && !controller.safe_firing_line(get_turf(brain.tied_human), brain.current_target))
 		controller.flank(brain.current_target)
@@ -318,7 +359,7 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 		if(controller.commander.stat == DEAD || controller.commander.z != controller.bot.z)
 			controller.finish_work("Ожидаю новых приказов.")
 		else if(get_dist(controller.bot, controller.commander) > 2)
-			brain.move_to_next_turf(get_turf(controller.commander))
+			controller.move_for_order(get_turf(controller.commander))
 	else if(controller.order == "guard")
 		controller.patrol()
 	return ONGOING_ACTION_COMPLETED
@@ -327,7 +368,7 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 	if(!guard_center || bot.z != guard_center.z)
 		return
 	if(get_dist(bot, guard_center) > 5)
-		brain.move_to_next_turf(guard_center)
+		move_for_order(guard_center)
 		return
 	if(brain.current_target)
 		return
@@ -340,7 +381,7 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 				patrol_goal = candidate
 				break
 	if(patrol_goal)
-		brain.move_to_next_turf(patrol_goal)
+		move_for_order(patrol_goal)
 
 /datum/ai_action/dima_support
 	name = "Dima Bot Specialist Work"
@@ -348,19 +389,23 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 
 /datum/ai_action/dima_support/get_weight(datum/human_ai_brain/brain)
 	var/datum/dima_bot/controller = brain.dima_controller
-	if(!controller || !controller.commander || brain.current_target || brain.in_combat || !(controller.order in list("heal", "build")))
+	if(!controller || !controller.commander || brain.current_target || brain.in_combat || !(controller.order in list("heal", "build", "reinforce", "resupply")))
 		return 0
 	return 6
 
 /datum/ai_action/dima_support/trigger_action()
 	var/datum/dima_bot/controller = brain?.dima_controller
-	if(!controller || !(controller.order in list("heal", "build")))
+	if(!controller || !(controller.order in list("heal", "build", "reinforce", "resupply")))
 		return ONGOING_ACTION_COMPLETED
 	if(brain.current_target || brain.in_combat)
 		return ONGOING_ACTION_COMPLETED
 	if(!controller.working)
 		if(controller.order == "heal")
 			controller.medical_step()
+		else if(controller.order == "resupply")
+			controller.resupply_step()
+		else if(controller.order == "reinforce")
+			controller.position_defense_step()
 		else
 			controller.construction_step()
 	return ONGOING_ACTION_COMPLETED

@@ -112,7 +112,7 @@
 	if(working || order != "build")
 		return
 	if(build_index > length(build_plan))
-		finish_work("Оборона готова. Больше проходов не вижу.")
+		position_defense_step()
 		return
 	var/list/job = build_plan[build_index]
 	var/turf/tile = job["tile"]
@@ -123,7 +123,7 @@
 		finish_work("Материалы закончились.")
 		return
 	if(get_dist(bot, tile) > 1)
-		brain.move_to_next_turf(tile)
+		move_for_order(tile)
 		if(++build_failures >= 60)
 			build_index++
 			build_failures = 0
