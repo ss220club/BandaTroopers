@@ -24,7 +24,7 @@ Share ammunition: an authenticated Y command drops one loaded compatible spare m
 
 Technician repairs use real carried welding fuel, filled sandbags or a nailgun with matching sheets. Outside combat automatic repair searches five tiles; «Почини баррикады» searches ten tiles around the command position. Stay/Guard movement limits still apply and combat interrupts work.
 
-New bots are male, with randomized Russian names and natural hair colors. Nearby actual gunfire, hostile human/xeno contact, hugs, gifts and injury have separate response banks. The original idle bank runs every ten minutes, with a separate extra bank every twenty minutes, without repetition. Hungry bots open and consume real carried ration food. Smoking checks run every 30–40 minutes using actual cigarettes and ignition supplies. After requested supplies arrive, one cigarette is worn and lit and the donated packet with the rest is dropped. No food, cigarettes or medicine is created by these behaviors.
+New bots are male, with randomized English names written in Cyrillic and natural hair colors. Nearby actual gunfire, hostile human/xeno contact, hugs, gifts and injury have separate response banks. The original idle bank runs every ten minutes, with a separate extra bank every twenty minutes, without repetition. Hungry bots open and consume real carried ration food. Smoking checks run every 30–40 minutes using actual cigarettes and ignition supplies. After requested supplies arrive, one cigarette is worn and lit and the donated packet with the rest is dropped. No food, cigarettes or medicine is created by these behaviors.
 
 ## Additional orders
 
