@@ -20,7 +20,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	":o" = RADIO_CHANNEL_COLONY, ".o" = RADIO_CHANNEL_COLONY, "#o" = RADIO_CHANNEL_PMC_CCT,
 	":p" = RADIO_CHANNEL_MP , ".p" = RADIO_CHANNEL_MP , "#p" = RADIO_CHANNEL_PMC_GEN,
 	":q" = RADIO_CHANNEL_ROYAL_MARINE, ".q" = RADIO_CHANNEL_ROYAL_MARINE, "#q" = RADIO_CHANNEL_ROYAL_MARINE,
-	"#r" = RADIO_CHANNEL_YAUTJA, //r .r and :r reserved for Right hand
+	":r" = RADIO_CHANNEL_FREELANCER, ".r" = RADIO_CHANNEL_FREELANCER, "#r" = RADIO_CHANNEL_YAUTJA, // SS220 EDIT: Rust Rat freelancer radio prefix; keep #r for Yautja
 	":s" = RADIO_CHANNEL_US_ARMY, ".s" = RADIO_CHANNEL_US_ARMY, "#s" = RADIO_CHANNEL_US_ARMY,
 	":t" = RADIO_CHANNEL_INTEL, ".t" = RADIO_CHANNEL_INTEL, "#t" = RADIO_CHANNEL_UPP_KDO,
 	":u" = RADIO_CHANNEL_REQ, ".u" = RADIO_CHANNEL_REQ, "#u" = RADIO_CHANNEL_UPP_GEN,
@@ -34,7 +34,9 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	":2" = RADIO_CHANNEL_REBEL_UA, ".2" = RADIO_CHANNEL_REBEL_UA, "#2" = RADIO_CHANNEL_REBEL_UA,
 	":3" = RADIO_CHANNEL_REBEL_TWE, ".3" = RADIO_CHANNEL_REBEL_TWE, "#3" = RADIO_CHANNEL_REBEL_TWE,
 	":4" = RADIO_CHANNEL_UPP_RCN, ".4" = RADIO_CHANNEL_UPP_RCN, "#4" = RADIO_CHANNEL_UPP_RCN,
-	//5-9 available, CLF not in use, channels available for overwrite.
+	":5" = RADIO_CHANNEL_IASF, ".5" = RADIO_CHANNEL_IASF, "#5" = RADIO_CHANNEL_IASF,
+	"#6" = RADIO_CHANNEL_FREELANCER, // SS220 EDIT: dedicated key for the Rust Rat channel
+	//6-9 available, CLF not in use, channels available for overwrite.
 ))
 
 /proc/channel_to_prefix(channel)

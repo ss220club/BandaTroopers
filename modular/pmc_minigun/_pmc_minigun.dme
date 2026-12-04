@@ -1,0 +1,2 @@
+#include "pmc_minigun.dm"
+#include "tests.dm"

@@ -20,6 +20,9 @@
 		/datum/squad/marine/pmc/small,
 		/datum/squad/marine/forecon,
 		/datum/squad/marine/rmc,
+		/datum/squad/marine/iasf,
+		/datum/squad/marine/rust_rat,
+		/datum/squad/marine/marsoc,
 		/datum/squad/marine/halo/unsc/alpha,
 		/datum/squad/marine/halo/odst/alpha,
 	)
@@ -56,6 +59,12 @@
 	platoon_type = normalize_ship_platoon_type(platoon_type)
 	if(!platoon_type)
 		return null
+	if(platoon_type == /datum/squad/marine/marsoc) // MARSOC ship profile
+		return new /datum/modular_ship_platoon_profile/marsoc()
+	if(platoon_type == /datum/squad/marine/rust_rat)
+		return new /datum/modular_ship_platoon_profile/rust_rat()
+	if(platoon_type == /datum/squad/marine/iasf)
+		return new /datum/modular_ship_platoon_profile/iasf()
 
 	var/datum/modular_ship_platoon_profile/halo/halo_profile = get_halo_ship_platoon_profile_datum(platoon_type)
 	if(halo_profile)

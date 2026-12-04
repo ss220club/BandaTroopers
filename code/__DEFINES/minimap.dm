@@ -19,7 +19,8 @@
 // SS220 EDIT - START: HALO Minimap Fix - UNSC and Covenant faction flags
 #define MINIMAP_FLAG_UNSC (1<<17)
 #define MINIMAP_FLAG_COVENANT (1<<18)
-#define MINIMAP_FLAG_ALL (1<<19) - 1
+#define MINIMAP_FLAG_FREELANCER (1<<19)
+#define MINIMAP_FLAG_ALL (1<<20) - 1
 // SS220 EDIT - END
 
 ///The minimap zoom scale
@@ -33,7 +34,15 @@
 
 GLOBAL_LIST_INIT(all_minimap_flags, bitfield2list(MINIMAP_FLAG_ALL))
 
+#define MINIMAP_DRAWING_BLACK "#000000"
+#define MINIMAP_DRAWING_GREEN "#67d692"
+#define MINIMAP_DRAWING_RED "#ff0000"
+#define MINIMAP_DRAWING_YELLOW "#FFFF00"
+#define MINIMAP_DRAWING_PURPLE "#A020F0"
+#define MINIMAP_DRAWING_BLUE "#0000FF"
+
 //Turf colors
+#define MINIMAP_BLACK "#111111d0"
 #define MINIMAP_SOLID "#ebe5e5ee"
 #define MINIMAP_DOOR "#451e5eb8"
 #define MINIMAP_FENCE "#8d2294ad"
@@ -57,6 +66,8 @@ GLOBAL_LIST_INIT(all_minimap_flags, bitfield2list(MINIMAP_FLAG_ALL))
 #define MINIMAP_AREA_COMMAND "#2d3fa2ee"
 #define MINIMAP_AREA_COMMAND_CAVE "#132242ee"
 #define MINIMAP_AREA_CAVES "#3f3c3cef"
+#define MINIMAP_AREA_CAVES_DEEP "#272525ef"
+#define MINIMAP_AREA_CAVES_STRUCTURE "#5b5757"
 #define MINIMAP_AREA_JUNGLE "#2b5b2bee"
 #define MINIMAP_AREA_COLONY "#6c6767d8"
 #define MINIMAP_AREA_LZ "#ebe5e5e3"
@@ -74,6 +85,8 @@ GLOBAL_LIST_INIT(all_minimap_flags, bitfield2list(MINIMAP_FLAG_ALL))
 #define MINIMAP_SQUAD_UPP "#B22222"
 #define MINIMAP_SQUAD_RMC "#aa740f"
 #define MINIMAP_SQUAD_PMC "#ccffe9"
+#define MINIMAP_SQUAD_ARMY "#349c30"
+#define MINIMAP_SQUAD_CLF "#6f679c"
 
 #define MINIMAP_ICON_BACKGROUND_CIVILIAN "#7D4820"
 #define MINIMAP_ICON_BACKGROUND_CIC "#3f3f3f"
@@ -110,3 +123,15 @@ GLOBAL_LIST_INIT(all_minimap_flags, bitfield2list(MINIMAP_FLAG_ALL))
 #define MINIMAP_AREA_DERELICT "#920190ee"
 #define MINIMAP_AREA_OOB "#3a3a3a"
 #define MINIMAP_AREA_COMMS "#00b3ffe7"
+
+// Abyssal
+#define MINIMAP_AREA_SPACE "#1a1a1a"
+
+// Ceiling colors
+#define MINIMAP_CEILING_TIER_GLASS "#b2e6f19a"
+#define MINIMAP_CEILING_TIER_1 "#606060a2"
+#define MINIMAP_CEILING_TIER_2 "#404040a2"
+#define MINIMAP_CEILING_TIER_3 "#202020a2"
+#define MINIMAP_CEILING_TIER_4 "#000000a2"
+#define MINIMAP_AREA_GLASS "#80a0b0ee" // SS220 EDIT: mapped glass-sector color used by Con-Am 81.
+#define MINIMAP_AREA_MINING "#4d3619e7" // SS220 EDIT: mapped mining color used by new colony areas.

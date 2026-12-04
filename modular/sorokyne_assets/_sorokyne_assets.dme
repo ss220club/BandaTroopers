@@ -1,0 +1,2 @@
+#include "hand_adapters.dm"
+#include "tests.dm"

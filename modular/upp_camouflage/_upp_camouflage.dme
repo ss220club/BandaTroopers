@@ -1,0 +1,2 @@
+#include "camouflage.dm"
+#include "tests.dm"

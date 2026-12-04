@@ -176,7 +176,11 @@ GLOBAL_LIST_INIT(whitelisted_client_procs, list(
 	else if(href_list["MapView"])
 		if(isxeno(mob))
 			return
-		GLOB.uscm_tacmap_status.tgui_interact(mob)
+		var/mob/living/carbon/human/rust_rat_viewer = mob
+		if(istype(rust_rat_viewer?.assigned_squad, /datum/squad/marine/rust_rat))
+			GLOB.rust_rat_tacmap_status.tgui_interact(mob)
+		else
+			open_faction_status_tacmap(mob)
 
 	//NOTES OVERHAUL
 	if(href_list["add_merit_info"])
@@ -797,6 +801,7 @@ GLOBAL_LIST_INIT(whitelisted_client_procs, list(
 				continue
 
 		remove_from_screen(object)
+	render_plates_shown = alist() // SS220 EDIT: invalidate the multiz render relay cache when clearing the screen.
 
 ///opens the particle editor UI for the in_atom object for this client
 /client/proc/open_particle_editor(atom/movable/in_atom)

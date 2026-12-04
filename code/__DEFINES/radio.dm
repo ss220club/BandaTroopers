@@ -64,12 +64,16 @@
 #define RADIO_CHANNEL_UPP_RCN "UPP Recon"
 //WY Comms
 #define RADIO_CHANNEL_WY "WY"
+#define RADIO_CHANNEL_LASALLE_BIONATIONAL "Lasalle Bionational" // SS220 EDIT: Fire Colony survivor radio
 #define RADIO_CHANNEL_PMC_GEN "WY PMC"
 #define RADIO_CHANNEL_PMC_CMD "PMC Command"
 #define RADIO_CHANNEL_PMC_MED "PMC Med"
 #define RADIO_CHANNEL_PMC_ENGI "PMC Engi"
 #define RADIO_CHANNEL_PMC_CCT "PMC CCT"
 #define RADIO_CHANNEL_WY_WO "SpecOps"
+
+//Hyperdyne Comms
+#define RADIO_CHANNEL_HYPERDYNE "Hyperdyne"
 
 //Listening Devices
 #define RADIO_CHANNEL_BUG_A "Listening Device A"
@@ -80,8 +84,10 @@
 #define RADIO_CHANNEL_VAI "VAI"
 #define RADIO_CHANNEL_CMB "CMB"
 #define RADIO_CHANNEL_ROYAL_MARINE "Royal Marine"
+#define RADIO_CHANNEL_IASF "IASF"
 #define RADIO_CHANNEL_CIA "CIA"
 #define RADIO_CHANNEL_MERC "Mercenaries"
+#define RADIO_CHANNEL_FREELANCER "Rust Rat" // SS220 ADD: dedicated Rust Rat squad channel
 #define RADIO_CHANNEL_fil "FIL"
 
 #define RADIO_CHANNEL_YAUTJA "Yautja"
