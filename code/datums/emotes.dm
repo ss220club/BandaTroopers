@@ -88,6 +88,10 @@
 	var/msg = select_message_type(user, message, intentional)
 	if(params && message_param)
 		msg = select_param(user, params)
+	// SS220 EDIT - START: translate generated built-in text, never player-written *me.
+	if(!istype(src, /datum/emote/custom))
+		msg = ru_emote_message(msg)
+	// SS220 EDIT - END
 
 	if(replace_pronouns)
 		msg = replace_pronoun(user, msg)
@@ -175,8 +179,13 @@
  */
 /datum/emote/proc/run_langchat(mob/user, list/group)
 	var/adjusted_message = message
+	// SS220 EDIT - START: keep overhead text consistent with translated emote output.
+	if(!istype(src, /datum/emote/custom))
+		adjusted_message = ru_emote_message(adjusted_message)
+	// SS220 EDIT - END
 	if(replace_pronouns)
-		adjusted_message = replace_pronoun(user, message)
+		// adjusted_message = replace_pronoun(user, message)
+		adjusted_message = replace_pronoun(user, adjusted_message) // SS220 EDIT: use localized text
 	user.langchat_speech(adjusted_message, group, GLOB.all_languages, skip_language_check = TRUE, additional_styles = list("emote", "langchat_small"))
 
 /**

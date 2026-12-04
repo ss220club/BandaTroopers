@@ -104,3 +104,10 @@ GLOBAL_LIST_EMPTY(ru_reagent_names)
 			if(!istype(emote_kb))
 				continue
 			emote_kb.update_to_ru()
+		// Edit Hotkeys data is cached during global initialization, before modpacks.
+		// Refresh only display labels, keeping categories, binding IDs and keys intact.
+		for(var/category in GLOB.ui_data_keybindings)
+			for(var/list/binding as anything in GLOB.ui_data_keybindings[category])
+				var/datum/keybinding/emote/emote_kb = GLOB.keybindings_by_name[binding["name"]]
+				if(istype(emote_kb))
+					binding["full_name"] = emote_kb.full_name
