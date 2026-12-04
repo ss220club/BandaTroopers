@@ -35,16 +35,17 @@
 		return
 	if(logistics_point(target))
 		return
+	select_pointed_bot(target)
+
+/datum/component/dima_bot_controls/proc/select_pointed_bot(atom/target)
 	var/datum/dima_bot/controller
 	if(ishuman(target))
 		var/mob/living/carbon/human/human_target = target
 		var/datum/human_ai_brain/target_brain = human_target.get_ai_brain()
 		controller = target_brain?.dima_controller
 	if(!controller)
-		selected?.close_panel()
-		selected = null
 		return
-	if(!controller.claim(player))
+	if((controller.commander == player && !controller.can_take_command(player)) || (controller.commander != player && !controller.claim(player)))
 		to_chat(player, SPAN_WARNING("Нужны Leadership 1 и видимость. Перехватить занятого бота может только игрок с более высоким Leadership."))
 		return
 	select_bot(controller)

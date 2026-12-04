@@ -1,5 +1,6 @@
 /datum/dima_bot
 	var/next_launcher_shot = 0
+	var/launcher_prepare_deadline = 0
 
 /datum/dima_bot/proc/launcher()
 	var/obj/item/attachable/attachment = brain.primary_weapon?.attachments["under"]
@@ -76,6 +77,12 @@
 	var/mob/living/target = safe_launcher_target()
 	if(!target)
 		return
+	if(!launcher_prepare_deadline)
+		launcher_prepare_deadline = world.time + max(3 SECONDS, gun.wield_delay + 1 SECONDS)
+	if(world.time > launcher_prepare_deadline)
+		next_launcher_shot = world.time + 5 SECONDS
+		launcher_prepare_deadline = 0
+		return
 	brain.unholster_primary()
 	brain.ensure_primary_hand(gun)
 	brain.gun_data.before_fire(gun, bot, brain)
@@ -98,6 +105,7 @@
 		bot.a_intent_change(INTENT_HARM)
 		gun.Fire(target, bot)
 	if(underbarrel.current_rounds + !!underbarrel.in_chamber < before)
+		launcher_prepare_deadline = 0
 		next_launcher_shot = world.time + 8 SECONDS
 		say_bank("launcher")
 	underbarrel.activate_attachment(gun, bot, TRUE)
@@ -106,7 +114,7 @@
 
 /datum/ai_action/dima_launcher
 	name = "Dima Bot Underbarrel"
-	action_flags = ACTION_USING_HANDS
+	action_flags = ACTION_USING_HANDS|ACTION_USING_LEGS
 
 /datum/ai_action/dima_launcher/get_weight(datum/human_ai_brain/brain)
 	var/datum/dima_bot/controller = brain.dima_controller
@@ -115,9 +123,18 @@
 	var/obj/item/attachable/attached_gun/grenade/underbarrel = controller.launcher()
 	if(!underbarrel)
 		return 0
-	if(!underbarrel.current_rounds && !underbarrel.in_chamber)
-		return controller.grenade_stock() ? 20 : 0
-	return controller.safe_launcher_target() ? 20 : 0
+	var/reloading = !underbarrel.current_rounds && !underbarrel.in_chamber
+	if(reloading && !controller.grenade_stock())
+		return 0
+	var/safe_target = controller.safe_launcher_target()
+	if((!reloading && !safe_target) || (reloading && (brain.in_combat || brain.current_target) && !safe_target))
+		controller.launcher_prepare_deadline = 0
+		return 0
+	// The shared scheduler does not preempt ongoing hand actions by weight.
+	// Stop only our firing action; never delete a native asynchronous reload.
+	for(var/datum/ai_action/fire_at_target/dima/firing in brain.ongoing_actions.Copy())
+		qdel(firing)
+	return 20
 
 /datum/ai_action/dima_launcher/trigger_action()
 	brain?.dima_controller?.launcher_step()

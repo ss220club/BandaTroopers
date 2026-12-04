@@ -1,5 +1,6 @@
 #include "phrases.dm"
 #include "controller.dm"
+#include "brain.dm"
 #include "controls.dm"
 #include "authority.dm"
 #include "navigation.dm"
@@ -24,3 +25,5 @@
 #include "tests_firing.dm"
 
 #include "tests_mechanics.dm"
+
+#include "tests_contact.dm"

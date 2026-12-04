@@ -40,7 +40,17 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 	if(!ai?.ai_brain)
 		qdel(bot)
 		return
+	var/datum/human_ai_brain/old_brain = ai.ai_brain
+	ai.ai_brain = null
+	qdel(old_brain)
+	ai.ai_brain = new /datum/human_ai_brain/dima(bot)
 	var/datum/dima_bot/controller = new(bot, ai.ai_brain, role)
+	if(istype(bot.back, /obj/item/storage))
+		var/obj/item/storage/supply_pack = bot.back
+		// Reserve finite capacity for ammo alongside specialist tools/medicine.
+		supply_pack.max_storage_space = max(supply_pack.max_storage_space, 60)
+		if(!isnull(supply_pack.storage_slots))
+			supply_pack.storage_slots = max(supply_pack.storage_slots, 16)
 	if(role == "technician" && istype(bot.back, /obj/item/storage))
 		// Finite construction stock, stored inside the carried pack rather than conjured on demand.
 		var/obj/item/storage/pack = bot.back
@@ -97,7 +107,7 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 	brain.hold_position = FALSE
 	brain.grenading_allowed = FALSE
 	brain.action_whitelist = null
-	brain.action_blacklist = GLOB.AI_actions.Copy() - list(/datum/ai_action/fire_at_target, /datum/ai_action/dima_launcher, /datum/ai_action/select_primary, /datum/ai_action/reload, /datum/ai_action/resist_burning, /datum/ai_action/dima_orders, /datum/ai_action/dima_awareness, /datum/ai_action/dima_rescue, /datum/ai_action/dima_medical_lock, /datum/ai_action/dima_repairs, /datum/ai_action/dima_tactics, /datum/ai_action/dima_cargo_hands, /datum/ai_action/dima_escape_fire)
+	brain.action_blacklist = GLOB.AI_actions.Copy() - list(/datum/ai_action/fire_at_target/dima, /datum/ai_action/dima_launcher, /datum/ai_action/select_primary, /datum/ai_action/reload, /datum/ai_action/resist_burning, /datum/ai_action/dima_orders, /datum/ai_action/dima_awareness, /datum/ai_action/dima_rescue, /datum/ai_action/dima_medical_lock, /datum/ai_action/dima_repairs, /datum/ai_action/dima_tactics, /datum/ai_action/dima_cargo_hands, /datum/ai_action/dima_escape_fire)
 	RegisterSignal(bot, COMSIG_PARENT_QDELETING, PROC_REF(on_bot_deleted))
 	RegisterSignal(bot, COMSIG_MOB_DEATH, PROC_REF(on_bot_death))
 	RegisterSignal(bot, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(check_move))
@@ -194,7 +204,7 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 	select_initial_weapon()
 	brain.hold_position = TRUE
 	brain.action_whitelist = null
-	brain.action_blacklist = GLOB.AI_actions.Copy() - list(/datum/ai_action/fire_at_target, /datum/ai_action/dima_launcher, /datum/ai_action/select_primary, /datum/ai_action/reload, /datum/ai_action/resist_burning, /datum/ai_action/dima_orders, /datum/ai_action/dima_support, /datum/ai_action/dima_rescue, /datum/ai_action/dima_medical_lock, /datum/ai_action/dima_awareness, /datum/ai_action/dima_repairs, /datum/ai_action/dima_tactics, /datum/ai_action/dima_cargo_hands, /datum/ai_action/dima_escape_fire)
+	brain.action_blacklist = GLOB.AI_actions.Copy() - list(/datum/ai_action/fire_at_target/dima, /datum/ai_action/dima_launcher, /datum/ai_action/select_primary, /datum/ai_action/reload, /datum/ai_action/resist_burning, /datum/ai_action/dima_orders, /datum/ai_action/dima_support, /datum/ai_action/dima_rescue, /datum/ai_action/dima_medical_lock, /datum/ai_action/dima_awareness, /datum/ai_action/dima_repairs, /datum/ai_action/dima_tactics, /datum/ai_action/dima_cargo_hands, /datum/ai_action/dima_escape_fire)
 	bot.face_atom(player)
 	if(announce)
 		bot.say(pick("Перехожу под ваше командование.", "Что от меня требуется.", "А?", "Слушаю сэр."))
@@ -237,6 +247,11 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 	bot.resisting = TRUE
 	order_generation++
 	order = new_order
+	if(istype(brain, /datum/human_ai_brain/dima))
+		var/datum/human_ai_brain/dima/dima_brain = brain
+		dima_brain.resume_posture = order != "hold"
+		if(dima_brain.resume_posture)
+			dima_brain.resume_standing()
 	reset_tactics()
 	reset_order_navigation()
 	brain.hold_position = order == "hold"

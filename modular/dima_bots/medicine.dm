@@ -82,6 +82,17 @@
 		return
 	// Use current physical containers: legacy cached original locations can be stale
 	// after NPC hand operations and would silently drop a still-needed tool.
+	if(istype(bot.back, /obj/item/storage))
+		var/obj/item/storage/backpack = bot.back
+		if(item.loc == backpack)
+			return
+		if((item in owned_items()) && backpack.can_be_inserted(item, bot, TRUE))
+			if(istype(item.loc, /obj/item/storage))
+				var/obj/item/storage/previous = item.loc
+				previous.remove_from_storage(item, get_turf(bot))
+			if(backpack.handle_item_insertion(item, TRUE, bot))
+				brain.appraise_inventory()
+				return
 	if(item.loc == bot && bot.is_holding(item))
 		for(var/obj/item/storage/storage in owned_items())
 			if(storage != item && storage.can_be_inserted(item, bot, TRUE) && storage.handle_item_insertion(item, TRUE, bot))
@@ -202,10 +213,20 @@
 			splints.attack(patient, bot)
 			return_medical_item(splints)
 			return TRUE
-	for(var/obj/item/reagent_container/medicine in items)
+	var/list/drugs = list()
+	if(!injectors_only && patient.stat == CONSCIOUS)
+		for(var/obj/item/reagent_container/pill/pill in items)
+			if(istype(pill.loc, /obj/item/storage/pill_bottle))
+				drugs += pill
+	for(var/obj/item/reagent_container/drug in items)
+		drugs |= drug
+	for(var/obj/item/reagent_container/medicine in drugs)
 		var/is_injector = istype(medicine, /obj/item/reagent_container/hypospray/autoinjector)
 		var/is_pill = istype(medicine, /obj/item/reagent_container/pill)
 		if(!is_injector && (!is_pill || injectors_only || patient.stat != CONSCIOUS))
+			continue
+		var/obj/item/storage/pill_bottle/bottle = is_pill && istype(medicine.loc, /obj/item/storage/pill_bottle) ? medicine.loc : null
+		if(bottle && bottle.skilllock && !skillcheck(bot, SKILL_MEDICAL, SKILL_MEDICAL_MEDIC))
 			continue
 		var/dose = is_injector ? min(medicine.amount_per_transfer_from_this, medicine.reagents.total_volume) : medicine.reagents.total_volume
 		if(!appropriate_medicine(patient, medicine.reagents) || !safe_dose(patient, medicine.reagents, dose) || !hold_medical_item(medicine))
@@ -224,6 +245,8 @@
 				bot.drop_inv_item_on_ground(medicine)
 				qdel(medicine)
 		return_medical_item(medicine)
+		if(bottle && !QDELETED(bottle))
+			return_medical_item(bottle)
 		return TRUE
 	return FALSE
 

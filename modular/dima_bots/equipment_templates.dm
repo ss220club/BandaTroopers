@@ -31,7 +31,7 @@
 			return null
 	var/list/record = list("type" = "[item.type]")
 	var/list/state = list()
-	for(var/field in list("name", "desc", "isopened", "opened", "used", "charge", "uses_left", "color"))
+	for(var/field in list("name", "desc", "isopened", "opened", "used", "charge", "uses_left", "color", "max_storage_space", "storage_slots", "max_w_class"))
 		if(!(field in item.vars))
 			continue
 		var/value = item.vars[field]
@@ -170,7 +170,7 @@
 				gun.current_mag.current_rounds++
 				gun.ready_in_chamber()
 	var/list/state = record["state"]
-	for(var/field in list("name", "desc", "isopened", "opened", "used", "charge", "uses_left", "color"))
+	for(var/field in list("name", "desc", "isopened", "opened", "used", "charge", "uses_left", "color", "max_storage_space", "storage_slots", "max_w_class"))
 		if((field in item.vars) && (field in state) && (isnum(state[field]) || istext(state[field])))
 			item.vars[field] = state[field]
 	item.update_icon()

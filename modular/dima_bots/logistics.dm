@@ -80,6 +80,8 @@
 		return FALSE
 	if(istype(source, /obj/structure/magazine_box))
 		var/obj/structure/magazine_box/box = source
+		if(box.holds_grenades)
+			return !box.burning && box.boom_box && !box.boom_box.burning
 		return !box.burning && box.item_box && !box.item_box.handfuls
 	if(istype(source, /obj/item/ammo_box/magazine))
 		var/obj/item/ammo_box/magazine/box = source
@@ -94,7 +96,7 @@
 		return list()
 	if(istype(source, /obj/structure/magazine_box))
 		var/obj/structure/magazine_box/box = source
-		return box.item_box.contents.Copy()
+		return box.holds_grenades ? box.boom_box.contents.Copy() : box.item_box.contents.Copy()
 	return source.contents.Copy()
 
 /datum/dima_bot/proc/find_resupply()
